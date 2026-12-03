@@ -18,7 +18,7 @@ The article separates three questions:
 2. Among all eligible category viewers, how does recorded purchase share accumulate over a week?
 3. Why can the mean purchase time be measured in hours while the median is measured in minutes?
 
-The first and third graphics describe buyers; the second describes all eligible viewers. Every graphic states its denominator. Interactions are local to each figure, so changing one category does not silently rewrite another section or the article's fixed examples.
+The story follows three discoveries: a session misses buyers, buyers are not all viewers, and the average hides the split between early and later purchases. The first graphic can switch between buyers and all eligible viewers while preserving its buyer counts. The second follows all eligible viewers over time. The third returns to buyers only. Every graphic states its denominator. Interactions are local to each figure, so changing one category does not silently rewrite another section or the article's fixed examples.
 
 ## Reproduce
 
@@ -57,7 +57,7 @@ Each category contains `viewers`, `initial`, `later`, `buyers`, `buyers24`, exac
 
 All five categories use the existing complete-seven-day cohort. Purchase-time intervals are right-closed, `(0, 1 hour]`, `(1 hour, 2 hours]`, and so on. The purchase at exactly seven days belongs in the final bin. Initial-session and 24-hour measures are not assumed to be nested because some recorded sessions exceed a day.
 
-The cumulative line shows hourly checkpoints with step-after interpolation. It is not a second-by-second event trace. Both categories share a fixed vertical domain across all pair selections. Changing the histogram zoom keeps the same buyer denominator, displays the excluded portion, and does not clamp an off-screen average onto the plot edge. The vertical axis explicitly rescales for one-minute rather than one-hour bins, so the early distribution remains legible without renormalizing the percentages.
+The cumulative line shows hourly checkpoints with step-after interpolation. It is not a second-by-second event trace. Both categories share a fixed vertical domain across all pair selections. The timing graphic presents four exhaustive, non-overlapping time categories alongside a first-hour histogram with 60 one-minute bins. Their boundaries are one hour, one day, three days, and seven days. The groups have unequal durations and are explicitly labeled as categories, not equal-width time bins. Every timing percentage uses all seven-day buyers. Both panels keep fixed scales across product categories. The exact median is marked in the minute chart; the mean is reported above and explicitly identified as outside the close-up.
 
 No user IDs, session IDs, or event-level records are shipped. The aggregate export contains approximately 11 KB of data. Original event files cover October and November 2019 only. Nothing is represented as a worldwide, causal, or complete holiday-season finding.
 
@@ -65,7 +65,7 @@ No user IDs, session IDs, or event-level records are shipped. The aggregate expo
 
 Confirmed with the user: general readers, an editorial explainer rather than immersive scrollytelling, and a warm editorial aesthetic. The resulting hierarchy uses Newsreader headings, Source Sans 3 body and chart text, a warm white ground, restrained rust and blue, an approximately 680px text measure and wider graphics.
 
-The first graphic uses proportional bars and direct labels, with a selectable count explanation. The comparison uses common scales, line styles and direct category labels rather than requiring a color legend. The third graphic shows the distribution and exact mean/median timeline markers together. Each interaction answers a specific follow-up question, and all central findings are visible by default.
+The first graphic uses proportional bars and direct labels, with a selectable count explanation and a denominator toggle. For example, the same 4,424 later-only furniture buyers are 48.9% of buyers but 1.11% of viewers. The comparison uses common scales, line styles and direct category labels. The third graphic replaces the sparse seven-day histogram with labeled time groups and a visible first-hour distribution, alongside exact mean and median values. No diagonal annotation can be mistaken for a data line. Each interaction answers a specific follow-up question, and all central findings are visible by default.
 
 The methods are expandable, not omitted. The cart analysis was removed from the central story because of unexplained recording differences across months. Brand-price comparisons were omitted because they do not advance this narrative. The reported mean/median differences do not establish motives or active shopping time.
 
@@ -73,7 +73,7 @@ The D3 skill's margin, scale, data-join and responsive-container patterns were a
 
 ## Verification
 
-`test_data.py` checks aggregate reconciliation, exact time boundaries, published findings, fixed zoom denominators, generated copy, and malformed data rejection. `test_browser.py` checks desktop/tablet/mobile rendering, keyboard and touch controls, category selection, hourly checkpoints, histogram zoom, accessible data tables, no-JavaScript defaults, reduced motion, horizontal reflow and the initial payload. It runs axe-core against WCAG A/AA rules and writes the actual results to `qa/browser-results.json`.
+`test_data.py` checks aggregate reconciliation, exact time boundaries, published findings, denominator switching, exhaustive time groups, generated copy, and malformed data rejection. `test_browser.py` checks desktop/tablet/mobile rendering, keyboard and touch controls, denominator switching, category selection, hourly checkpoints, timing-group reconciliation, fixed chart scales, accessible data tables, no-JavaScript defaults, reduced motion, horizontal reflow and the initial payload. It runs axe-core against WCAG A/AA rules and writes the actual results to `qa/browser-results.json`.
 
 Screenshots at 390px, 768px and 1440px, plus chart close-ups, are generated into `qa/` for manual visual inspection. Automated checks are not a claim of usability testing with real readers or full accessibility certification.
 

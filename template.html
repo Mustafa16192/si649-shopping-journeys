@@ -9,10 +9,10 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/newsreader.css">
   <link rel="stylesheet" href="assets/source-sans.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261203-story">
   <script defer src="assets/d3.v7.9.0.min.js"></script>
   <script defer src="data/aggregates.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=20261203-story"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to the article</a>
@@ -25,37 +25,39 @@
   <header class="hero shell">
     <p class="eyebrow">An interactive data story <span class="eyebrow-divider">/</span> Online shopping</p>
     <h1>A visit ends.<br><span>The shopping <span class="keep-together">may not.</span></span></h1>
-    <p class="dek">A single session misses a substantial share of buyers. Following the same recorded users for a week reveals a different picture, and a problem with the “average” shopping journey.</p>
+    <p class="dek">Leaving without buying is not always the end of the story. Follow the same shoppers for a week, and three familiar measures of buying start to look different.</p>
     <div class="byline"><span>Christopher Lee, Mustafa Mirza &amp; Issaram Laouan</span><span>Team 13 · SI 649</span></div>
     <p class="scope">One online store · October–November 2019 · {{events_m}} million event records</p>
     <nav class="chapter-nav" aria-label="Article sections">
-      <a href="#missing"><span>01</span> The missing buyers</a>
-      <a href="#comparison"><span>02</span> Two different questions</a>
-      <a href="#average"><span>03</span> The average trap</a>
+      <a href="#missing"><span>01</span> A session misses buyers</a>
+      <a href="#comparison"><span>02</span> Buyers are not all viewers</a>
+      <a href="#average"><span>03</span> The average hides the split</a>
     </nav>
   </header>
 
   <p id="script-status" class="script-status prose" role="status">Interactive controls are unavailable. The default charts and article are still readable.</p>
 
   <div class="prose introduction">
-    <p>An online shopping session ends without a purchase. Is the shopping over? The records cannot tell us what someone is thinking. But they can tell us whether a purchase appears later.</p>
-    <p><strong>“Not in this session” and “not within the next week” are different observations.</strong> To see the difference, we followed recorded users from their first observed product view in a category for seven complete days. We kept the group fixed, so extending the window did not add new viewers to the comparison.</p>
+    <p class="story-hook">You leave an online store without buying. Did the store lose you, or did we stop counting too soon?</p>
+    <p>We cannot read a shopper’s mind, but we can check whether a purchase appears later. We followed the same recorded users for seven complete days after their first observed product view in a category, using two months of activity from one online store.</p>
+    <p>The central lesson is simple: <strong>a session is not the whole shopping journey, and one average cannot describe that journey.</strong> The evidence unfolds in three steps: look longer, check who is counted, then look beyond the average.</p>
     <p class="definition">A note on counting: here, a <em>viewer</em> is a recorded user within one product category, and a <em>buyer</em> is one with a purchase recorded in that category during the following week. The same user may appear in several categories. A first observed view is not necessarily a first-ever visit.</p>
   </div>
 
   <section id="missing" class="chapter" aria-labelledby="missing-title">
     <div class="prose">
       <p class="section-number">01 / A session is not the whole story</p>
-      <h2 id="missing-title">Some buyers appear<br>only when we look longer.</h2>
+      <h2 id="missing-title">A session misses<br>a substantial share of buyers.</h2>
       <p>Start with furniture. Among the <span>{{f_buyers}}</span> recorded users who bought within a week, <span>{{f_later}}</span> had no purchase in their initial session. That is <strong>{{f_later_pct}}% of the buying group</strong>, almost half. Their purchases would be missing from an initial-session-only measure.</p>
     </div>
     <figure class="graphic shell" aria-labelledby="returns-title">
       <figcaption>
         <p class="chart-kicker">Who gets counted?</p>
-        <h3 id="returns-title">A week’s buyers, split by when they appear</h3>
-        <p>Each full bar = 100% of that category’s seven-day buyers, not all viewers.</p>
+        <h3 id="returns-title">A session-only measure misses {{late_min}}% to {{late_max}}% of the week’s buyers</h3>
+        <p id="returns-denominator">Each full bar = 100% of that category’s seven-day buyers, not all viewers.</p>
       </figcaption>
-      <div class="legend"><span><i class="swatch initial"></i>Purchased in the initial session</span><span><i class="swatch later"></i>Purchased only in later sessions</span></div>
+      <div class="denominator-controls"><fieldset class="segmented"><legend>Who fills each bar?</legend><button type="button" data-denominator="buyers" aria-pressed="true" disabled>Only buyers</button><button type="button" data-denominator="viewers" aria-pressed="false" disabled>All viewers</button></fieldset><p>Switch to all viewers. The buyers stay the same; the group around them grows.</p></div>
+      <div class="legend"><span><i class="swatch initial"></i>Bought in the initial session</span><span><i class="swatch later"></i>Bought only in later sessions</span><span id="no-purchase-key" hidden><i class="swatch no-purchase"></i>No purchase recorded within seven days</span></div>
       <div class="returns-layout">
         <div>
           <p class="interaction-hint">Select a category to see its counts.</p>
@@ -76,13 +78,13 @@
     <div class="prose">
       <p class="section-number">02 / Change the question, check the denominator</p>
       <h2 id="comparison-title">Half the buyers.<br>Not half the visitors.</h2>
-      <p>There is an easy misreading here: if nearly half of furniture buyers appear only later, does that mean nearly half of furniture viewers eventually buy? No. The first chart deliberately looked only at people with an observed purchase.</p>
-      <p>Now put <strong>all eligible viewers</strong> back into the denominator. Furniture’s purchase share rises from <strong>{{f_initial_pct}}% in the initial session to {{f_week_pct}}% within a week</strong>. That nearly doubles the share, but it remains much smaller than the percentage who do not have a purchase recorded in that window.</p>
+      <p>Nearly half of furniture buyers appeared only later. But that does not mean nearly half of the people who viewed furniture bought it. Switch the first chart to “All viewers” to see the difference: the same {{f_later}} later-only buyers are <strong>{{f_later_pct}}% of buyers, but just {{f_later_viewers_pct}}% of all eligible furniture viewers.</strong></p>
+      <p>Including initial-session buyers, <strong>{{f_week_pct}}% of furniture viewers bought within the week</strong>. That is the question a store might actually want to answer: out of everyone we observed, how many purchased? The next chart keeps all viewers in the calculation and shows how that share grows as we wait.</p>
     </div>
     <figure class="graphic shell" aria-labelledby="curve-title">
       <figcaption>
         <p class="chart-kicker">Follow a fixed group</p>
-        <h3 id="curve-title">How many viewers have purchased by this point?</h3>
+        <h3 id="curve-title">More viewers buy as time passes. Most still do not buy within the week.</h3>
         <p>Purchase share among all eligible category viewers. The same group is followed at every hour.</p>
       </figcaption>
       <div class="controls compare-controls">
@@ -96,6 +98,7 @@
         <div class="time-presets" aria-label="Follow-up shortcuts"><button type="button" data-hours="24" disabled>1 day</button><button type="button" data-hours="72" disabled>3 days</button><button type="button" data-hours="168" aria-pressed="true" disabled>7 days</button></div>
       </div>
       <div id="curve-readout" class="curve-readout" aria-live="polite" aria-atomic="true">{{curve_readout}}</div>
+      <p id="curve-takeaway" class="chart-takeaway">After seven days, {{e_week_pct}}% of electronics viewers and {{f_week_pct}}% of furniture viewers have a recorded purchase. Looking longer adds buyers, but neither group approaches half of all viewers.</p>
       <p class="chart-note">The lines show hourly checkpoints, not a smoothed estimate. They start at the first observed category view, not at the end of a session. The initial-session measure is separate because recorded sessions can extend beyond a day.</p>
       <details class="data-disclosure"><summary>Read the selected comparison as a table</summary><div id="curve-table" class="table-wrap" tabindex="0" role="region" aria-label="Purchase comparison data table">{{curve_table}}</div></details>
     </figure>
@@ -109,25 +112,27 @@
     <div class="prose">
       <p class="section-number">03 / One average, very different clocks</p>
       <h2 id="average-title">Seventeen hours.<br>Or less than eight minutes?</h2>
-      <p>Both describe electronics buyers in this analysis. Their <strong>mean</strong> time from first observed view to first purchase is <strong>{{e_mean}} hours</strong>. Their <strong>median</strong> is <strong>{{e_median_minutes}} minutes</strong>: half have purchased by then. The average is not where most of the action is.</p>
+      <p>Imagine describing electronics shopping as a 17-hour journey. That would miss a crucial fact: <strong>half of the observed buyers purchased within {{e_median_minutes}} minutes.</strong> The {{e_mean}}-hour mean and {{e_median_minutes}}-minute median are both correct. They describe different features of the same group.</p>
       <p>The distribution explains the gap. <strong>{{e_first_hour}}% purchased within the first hour</strong>, while <strong>{{e_after_day}}% first purchased more than a day later</strong>. Those later observations pull the mean toward hours, even though many purchases appear within minutes.</p>
     </div>
     <figure class="graphic shell" aria-labelledby="distribution-title">
       <figcaption>
         <p class="chart-kicker">Look beyond the average</p>
-        <h3 id="distribution-title">Most purchases cluster early. Some take days.</h3>
-        <p>Elapsed time to first purchase, among buyers observed within seven days. Not active browsing time.</p>
+        <h3 id="distribution-title">Most buyers purchase early. Later purchases pull the average upward.</h3>
+        <p>Back to buyers only: every percentage below uses all seven-day buyers in the selected category. Elapsed time is not active browsing time.</p>
       </figcaption>
       <div class="controls distribution-controls">
         <label>Product category<select id="distribution-category" aria-label="Product category" disabled>{{options_e}}</select></label>
-        <fieldset class="segmented"><legend>Time window</legend><button type="button" data-window="week" aria-pressed="true" disabled>Full week</button><button type="button" data-window="hour" aria-pressed="false" disabled>First hour</button></fieldset>
       </div>
       <div id="timing-summary" class="timing-summary">{{timing_summary}}</div>
-      <div id="distribution-chart" class="chart-canvas">{{distribution_fallback}}</div>
+      <div class="timing-panels">
+        <section aria-labelledby="timing-groups-title"><h4 id="timing-groups-title">The whole week, in four groups</h4><p class="panel-description">These non-overlapping groups account for every buyer. Bar length shows share of buyers, not length of time.</p><div id="timing-groups-chart" class="chart-canvas">{{timing_groups_fallback}}</div></section>
+        <section aria-labelledby="early-title"><h4 id="early-title">Inside that first hour</h4><p id="early-description" class="panel-description">{{e_first_hour}}% of all seven-day buyers are in this close-up. Each bar covers one minute.</p><div id="distribution-chart" class="chart-canvas">{{distribution_fallback}}</div></section>
+      </div>
       <p id="distribution-detail" class="distribution-detail" aria-live="polite">{{distribution_detail}}</p>
-      <p class="chart-note" id="bin-note">Each bar covers one hour. Use “First hour” to see one-minute bins. Zooming never changes the denominator. Mean and median markers use exact event times, not bin midpoints.</p>
+      <p class="chart-note" id="bin-note">Both panels use the same buyer denominator. The four time groups have different durations; they are categories, not equal-width time bins. The close-up uses one-minute bins and a fixed vertical scale across categories. Its median marker uses the exact event time.</p>
       <p id="bin-readout" class="bin-readout">Point to a bar, or read the table below, for exact interval counts.</p>
-      <details class="data-disclosure"><summary>Read the distribution as a table</summary><div id="distribution-table" class="table-wrap distribution-table" tabindex="0" role="region" aria-label="Purchase time distribution data table">{{distribution_table}}</div></details>
+      <details class="data-disclosure"><summary>Read the time groups and minute counts as tables</summary><div id="timing-groups-table" class="table-wrap" tabindex="0" role="region" aria-label="Purchase time groups data table">{{timing_groups_table}}</div><div id="distribution-table" class="table-wrap distribution-table" tabindex="0" role="region" aria-label="Purchase time distribution data table">{{distribution_table}}</div></details>
     </figure>
     <div class="prose">
       <p>Furniture has the same mean-versus-median problem: <strong>{{f_mean}} hours</strong> versus <strong>{{f_median_minutes}} minutes</strong>. But a longer observed gap is not a measure of difficulty. It can contain time away from the store, and these records do not tell us what happened in between.</p>
@@ -137,9 +142,9 @@
 
   <section class="ending prose" aria-labelledby="ending-title">
     <p class="section-number">The longer view</p>
-    <h2 id="ending-title">Before judging the journey,<br>ask what the clock measures.</h2>
-    <p>These records do not give us a reason why people leave or return. They do show why a session, a week, and an average produce different accounts of buying.</p>
-    <p>Before accepting a purchase statistic, ask three things: <strong>Who is being counted? How long were they observed? What does the distribution hide behind the average?</strong> The answers make the story more precise, without pretending the data can read a shopper’s mind.</p>
+    <h2 id="ending-title">The visit ends.<br>The measurement should not end there.</h2>
+    <p>A session-only measure misses later buyers. A percentage of buyers cannot tell us what share of viewers bought. And a mean purchase time can hide a majority who purchased much earlier. These are three ways to misread the same shopping records.</p>
+    <p>Read them together instead: <strong>follow the group, name the denominator, and show the spread.</strong> That gives a more faithful account of buying without claiming to know why a shopper left or returned.</p>
   </section>
 
   <section class="methods shell" id="methods" aria-labelledby="methods-title">
@@ -148,7 +153,7 @@
       <p>We processed all {{events_full}} events in the October and November 2019 REES46 files linked from Kaggle. One cohort member is one recorded user in one top-level product category, anchored at their first valid observed category view. We chose the five largest category cohorts by eligible viewer count, not by outcome.</p>
       <p>All {{cohort_pairs}} eligible user-category pairs have seven complete days of follow-up, so anchors fall on or before November 23, 2019, UTC. Category counts are not additive counts of distinct people. A purchase is a recorded purchase event in that category, not necessarily a purchase of the first product viewed.</p>
       <p>The initial session is the session ID attached to the anchor view. Both initial-session and later-session purchases are bounded by the same seven days. “Later only” means a purchase in another session and none in the initial session during that window. We excluded {{excluded_ties}} ambiguous timing or session assignments. Binary outcomes and first-event times are unaffected by repeated identical analysis rows.</p>
-      <p>Timing statistics include only seven-day buyers and measure elapsed time to their first observed purchase after the anchor. Histogram intervals are right-closed: a purchase exactly at one hour is in the first hour; exactly at seven days is included. The full-week view has 168 hourly bins; the zoom has 60 one-minute bins.</p>
+      <p>Timing statistics include only seven-day buyers and measure elapsed time to their first observed purchase after the anchor. The four time groups end at one hour, one day, three days, and seven days. Intervals include their upper boundary, not their lower boundary: a purchase exactly at one hour belongs to the first group; exactly at seven days is included. The first-hour close-up has 60 one-minute bins and keeps all seven-day buyers as its denominator. Both panels use fixed scales across category selections.</p>
     </details>
     <details><summary>What is missing, and what we cannot conclude</summary>
       <p>About 32.21% of all events have no category code and are excluded from category analysis. A product-ID lookup did not recover those categories from the other records. Missingness may be selective. Missing session IDs and ambiguous anchor ordering are also excluded.</p>

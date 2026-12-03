@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import unittest
 from export_data import validate, bucket
-from build import build
+from build import build, timing_groups
 
 ROOT=Path(__file__).parent
 
@@ -41,6 +41,21 @@ class ArticleDataTests(unittest.TestCase):
             omitted=c['buyers']-visible
             self.assertEqual(visible+omitted,c['buyers'])
             self.assertGreater(omitted,0)
+
+    def test_time_groups_are_exhaustive(self):
+        for c in self.c.values():
+            groups=timing_groups(c)
+            self.assertEqual(sum(n for _,n in groups),c['buyers'])
+            self.assertEqual(groups[0][1],sum(c['minutes']))
+            self.assertEqual(groups[2][1]+groups[3][1],c['buyers']-c['buyers24'])
+            self.assertTrue(all(n>=0 for _,n in groups))
+
+    def test_denominator_switch_preserves_counts(self):
+        for c in self.c.values():
+            self.assertEqual(c['initial']+c['later'],c['buyers'])
+            self.assertEqual(c['initial']+c['later']+(c['viewers']-c['buyers']),c['viewers'])
+        f=self.c['furniture']
+        self.assertEqual(round(100*f['later']/f['viewers'],2),1.11)
 
     def test_generated_copy(self):
         build()

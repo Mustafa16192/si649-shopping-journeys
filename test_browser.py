@@ -44,7 +44,7 @@ def run(preview=False):
             # Bake no-JavaScript defaults from the actual D3-rendered graphics.
             if width in [1440,390]:
                 suffix='wide' if width==1440 else 'narrow'
-                for key in ['curve','distribution']:
+                for key in ['curve','distribution','timing-groups']:
                     markup=page.locator(f'#{key}-chart svg').evaluate('(el)=>el.outerHTML')
                     markup=markup.replace(f'{key}-chart-',f'{key}-{suffix}-')
                     (ROOT/'assets'/f'{key}-{suffix}.svg').write_text(markup)
@@ -65,6 +65,21 @@ def run(preview=False):
         page.keyboard.press('Enter')
         expect(page.locator('#return-detail')).to_contain_text('4,424 of 9,039')
         results['checks'].append('category selection by click and keyboard')
+        page.get_by_role('button',name='All viewers',exact=True).click()
+        expect(page.locator('#return-detail .detail-number')).to_contain_text('1.11')
+        expect(page.locator('#return-detail')).to_contain_text('4,424 of 399,879')
+        expect(page.locator('#no-purchase-key')).to_be_visible()
+        for row in page.locator('[data-category]').all():
+            widths=row.locator('.bar-segment').evaluate_all('(els)=>els.map(el=>parseFloat(el.style.width))')
+            # CSSOM rounds serialized percentages; integer counts are tested exactly.
+            assert abs(sum(widths)-100)<1e-4, widths
+        page.locator('figure[aria-labelledby="returns-title"]').screenshot(path=str(QA/'all-viewers-1440.png'))
+        page.get_by_role('button',name='Only buyers',exact=True).focus()
+        page.keyboard.press('Enter')
+        expect(page.locator('#return-detail .detail-number')).to_contain_text('48.9')
+        expect(page.locator('#no-purchase-key')).to_be_hidden()
+        assert page.locator('#return-bars').get_attribute('aria-pressed') is None
+        results['checks'].append('denominator switch preserves counts, totals and selected category')
         print('Category selection and keyboard checks passed.',flush=True)
         for name,hours in [('1 day',24),('3 days',72),('7 days',168)]:
             page.get_by_role('button',name=name,exact=True).click()
@@ -83,23 +98,29 @@ def run(preview=False):
         expect(page.locator('#curve-readout')).to_contain_text('5.24%')
         assert page.locator('#category-b option[value="apparel"]').is_disabled()
         results['checks'].append('category pair controls and duplicate-category prevention')
-        page.get_by_role('button',name='First hour',exact=True).click()
-        expect(page.locator('#distribution-detail')).to_contain_text('31.9%')
-        expect(page.locator('#distribution-detail')).to_contain_text('outside this zoom')
+        expect(page.locator('#early-description')).to_contain_text('31.9%')
+        expect(page.locator('#distribution-detail')).to_contain_text('mean falls beyond the first-hour close-up')
         expect(page.locator('#distribution-chart .histogram-bar')).to_have_count(60)
-        assert page.locator('#distribution-chart .marker-label').all_text_contents()==['Median']
+        expect(page.locator('#timing-groups-chart .time-group-bar')).to_have_count(4)
+        assert page.locator('#distribution-chart .marker-label').all_text_contents()==['Median: 7.77 min']
         page.locator('#distribution-chart').screenshot(path=str(QA/'first-hour-electronics.png'))
         page.get_by_label('Product category',exact=True).select_option('furniture')
         expect(page.locator('#timing-summary')).to_contain_text('9,039 buyers')
         expect(page.locator('#distribution-detail')).to_contain_text('58.7%')
-        page.get_by_role('button',name='Full week',exact=True).click()
-        expect(page.locator('#distribution-chart .histogram-bar')).to_have_count(168)
-        results['checks'].append('distribution zoom, category change, fixed denominator and off-screen mean')
+        results['checks'].append('first-hour close-up, category change, fixed denominator and off-screen mean')
+        y_ticks=page.locator('#distribution-chart .grid .tick text').all_text_contents()
+        data=json.loads((ROOT/'data/aggregates.json').read_text())
         for key in ['electronics','appliances','apparel','computers','furniture']:
             page.get_by_label('Product category',exact=True).select_option(key)
-            expect(page.locator('#distribution-chart .histogram-bar')).to_have_count(168)
+            expect(page.locator('#distribution-chart .histogram-bar')).to_have_count(60)
+            expect(page.locator('#timing-groups-chart .time-group-bar')).to_have_count(4)
+            counts=page.locator('#timing-groups-chart .time-group-bar').evaluate_all('(els)=>els.map(el=>+el.dataset.count)')
+            c=next(c for c in data['categories'] if c['id']==key)
+            assert sum(counts)==c['buyers']
+            assert counts[0]==sum(c['minutes'])
+            assert page.locator('#distribution-chart .grid .tick text').all_text_contents()==y_ticks
             assert not page.locator('#distribution-chart').evaluate('(el)=>el.innerHTML.includes("NaN")')
-        results['checks'].append('all distribution categories render without invalid coordinates')
+        results['checks'].append('all time groups reconcile to buyers; minute axis is fixed across categories')
         print('Comparison and distribution controls passed.',flush=True)
         # axe is a test dependency only, never part of the shipped page.
         axe_path=QA/'axe.min.js'
@@ -110,6 +131,8 @@ def run(preview=False):
         audit=page.evaluate('async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa"]}})')
         results['axe_violations']=[{'id':v['id'],'impact':v['impact'],'description':v['description'],'nodes':[n['target'] for n in v['nodes']]} for v in audit['violations']]
         print(f'Accessibility scan: {len(results["axe_violations"])} violations.',flush=True)
+        if results['axe_violations']:
+            print(json.dumps(results['axe_violations'],indent=2),flush=True)
         # Desktop 200% page zoom equivalent: halve CSS viewport, retaining font sizes.
         page.set_viewport_size({'width':720,'height':500});no_overflow(page)
         page.screenshot(path=str(QA/'zoom-200-equivalent.png'),full_page=True)
@@ -123,16 +146,17 @@ def run(preview=False):
             expect(page.locator('#script-status')).to_be_visible()
             expect(page.locator('#curve-chart svg:visible')).to_have_count(1)
             expect(page.locator('#distribution-chart svg:visible')).to_have_count(1)
+            expect(page.locator('#timing-groups-chart svg:visible')).to_have_count(1)
             assert page.get_by_label('Category A',exact=True).is_disabled()
             page.screenshot(path=str(QA/f'no-js-{width}.png'),full_page=True)
             context.close()
         results['checks'].append('mobile and desktop no-JavaScript defaults')
         context=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
         page=context.new_page();ready(page)
-        page.get_by_role('button',name='First hour',exact=True).tap()
+        page.get_by_role('button',name='All viewers',exact=True).tap()
         expect(page.locator('#distribution-chart .histogram-bar')).to_have_count(60)
         page.get_by_role('button',name='Select Appliances',exact=True).tap()
-        expect(page.locator('#return-detail')).to_contain_text('34,653 of 77,881')
+        expect(page.locator('#return-detail')).to_contain_text('34,653 of 993,648')
         context.close();results['checks'].append('touch interaction')
         # Verify relative URLs when hosted under a project subdirectory.
         class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -144,8 +168,8 @@ def run(preview=False):
         page.on('response',lambda response:bad_responses.append(response.url) if response.status>=400 else None)
         page.goto(f'http://127.0.0.1:{server.server_port}/article/',wait_until='load',timeout=120000)
         expect(page.locator('html')).to_have_attribute('data-ready','true')
-        page.get_by_role('button',name='First hour',exact=True).click()
-        expect(page.locator('#bin-note')).to_contain_text('vertical axis rescales')
+        page.get_by_label('Product category',exact=True).select_option('apparel')
+        expect(page.locator('#bin-note')).to_contain_text('fixed vertical scale')
         assert not bad_responses,bad_responses
         results['article_prose_word_count']=page.locator('.prose').evaluate_all('(els)=>els.map(el=>el.innerText).join(" ").split(/\\s+/).filter(Boolean).length')
         context.close();server.shutdown();server.server_close();thread.join(timeout=3)
