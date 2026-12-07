@@ -25,7 +25,7 @@ def check(url, screenshots):
         assert page.locator("figure").count() == 4
         assert "9 minutes 35 seconds" in page.locator("#first-view").inner_text()
         assert page.locator("#hero-dots .on").count() == 71
-        assert page.locator("#action-0 strong").inner_text() == "54.9%"
+        assert page.locator("#action-0 .share-0").inner_text() == "54.9%"
         assert "127,172" in page.locator("#branch-readout").inner_text()
         assert "25,462" in page.locator("#counts").inner_text()
         categories = {r["category"] for r in data["coverage"]}
@@ -33,11 +33,28 @@ def check(url, screenshots):
             assert set(control.locator("option").evaluate_all("els=>els.map(e=>e.value)")) == categories
         ranking = page.locator("#department-ranking .ranking-row")
         assert ranking.count() == len(categories)
+        page.locator("#all-departments summary").click()
         assert ranking.first.inner_text().split() == ["Construction", "390,524"]
         ranking.first.click()
         assert page.locator("#department").input_value() == "construction"
         page.select_option('#flow-figure select[data-pair="1"]', 'Unknown')
         assert "Missing category" in page.locator("#counts").inner_text()
+        # Both plotted positions and printed rates must follow the visible department pair.
+        page.select_option("#department", "accessories")
+        page.select_option('#flow-figure select[data-pair="1"]', "medicine")
+        for month in ["All", *months]:
+            page.select_option("#entry", month)
+            for i, path in enumerate(PATHS):
+                button = page.locator(f"#action-{i}")
+                points = button.locator(".action-point").evaluate_all("els => els.map(el => parseFloat(el.style.left))")
+                labels = button.locator("strong").all_text_contents()
+                for j, cat in enumerate(["accessories", "medicine"]):
+                    rate = 100 * lookup.get((cat, month, path), {"n": 0})["n"] / lookup[cat, month, "All"]["n"]
+                    assert abs(points[j] - rate) < 0.0001 and labels[j] == f"{rate:.1f}%"
+        page.select_option("#entry", "All")
+        assert "1.8 percentage points more common in Medicine" in page.locator("#largest-gap").inner_text()
+        page.select_option("#department", "construction")
+        page.select_option('#flow-figure select[data-pair="1"]', "Unknown")
         page.click("#time")
         assert "Construction" in page.locator("#intro-chart").inner_text()
         page.select_option("#priority-dept", "Unknown")
@@ -72,10 +89,10 @@ def check(url, screenshots):
         page.locator("#months-detail summary").click()
         page.locator('[data-month="2019-11"]').click()
         assert page.locator("#outcome-month").input_value() == "2019-11"
-        assert page.locator("#action-0 strong").inner_text() == "60.7%"
+        assert page.locator("#action-0 .share-0").inner_text() == "60.7%"
         page.locator('[data-month="2019-12"]').press("Enter")
         assert "55.7%" in page.locator("#branch-readout").inner_text()
-        assert page.locator("#action-0 strong").inner_text() == "56.0%"
+        assert page.locator("#action-0 .share-0").inner_text() == "56.0%"
         if screenshots:
             page.locator("#months-detail").screenshot(path=str(screenshots / "months.png"))
         page.locator("#months-detail summary").click()
@@ -125,7 +142,7 @@ def check(url, screenshots):
         assert static.locator("#time").is_disabled()
         assert static.locator("#intro-chart .bar-label").count() == 4
         assert static.locator("#department-ranking .ranking-row").count() == 14
-        assert static.locator("#branches path").count() == 6
+        assert static.locator("#actions .action-point").count() == 12
         assert static.locator("#strips .strip").count() == 2
         response = page.goto(page.locator(".mast a").last.evaluate("a => a.href"), wait_until="networkidle")
         assert not response or response.ok, ("Atlas HTTP status", response.status)

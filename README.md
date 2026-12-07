@@ -2,7 +2,7 @@
 
 Team 13’s SI 649 data journalism article follows shoppers across all 13 recorded top-level departments, with a separate group for missing category labels, from a first product view to a first cart and the item purchased within a week. [Read the article](https://mustafa16192.github.io/si649-shopping-journeys/) · [Explore the 38-view data atlas](https://mustafa16192.github.io/si649-shopping-journeys/eda/).
 
-The opening research comparison ranks the six next-event paths by either the count of shoppers with no storewide purchase within seven days or their rate within each path. The all-department ranking compares the same-item-view path across the store. Choose a focus department and a comparison department in any figure, then follow a path into its outcome breakdown. The classification describes observed journeys and supports choosing a usability study.
+The opening research comparison ranks the six next-event paths by either the count of shoppers with no storewide purchase within seven days or their rate within each path. The all-department ranking compares the same-item-view path across the store. Figures 1 through 3 compare any two departments. Figure 2 plots both shares for every action on the same percentage scale. Select a row to follow both groups into their seven-day purchase outcomes. The classification describes observed journeys and supports choosing a usability study.
 
 ## Open the project
 

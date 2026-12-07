@@ -78,17 +78,35 @@ select {min-height:40px; background:white; border:1px solid #81958c; border-radi
 .time-pin.start span {left:0; transform:none}
 .time-pin.purchase span {left:auto; right:-8px; transform:none}
 .time-axis {margin:0 18px 0 146px}
-.flow {display:grid; grid-template-columns:minmax(100px, .8fr) minmax(80px,1fr) minmax(250px,1.45fr); align-items:center; padding:4px 0}
-#branches {display:block; width:100%; height:288px}
-#origin {border:1px solid #879f93; border-radius:5px; text-align:left; background:#edf2ed; padding:11px; font-size:15px; line-height:1.22}
-#origin span {display:block}
-#origin strong {font:570 clamp(22px,3vw,36px)/1.15 var(--serif)}
-#origin[aria-pressed=true] {outline:2px solid var(--fern)}
-.actions {display:grid; grid-template-rows:repeat(6,48px)}
-.actions button {display:flex; align-items:center; justify-content:space-between; gap:10px; background:transparent; border:0; border-bottom:1px solid #dbe1da; padding:3px 10px; font-size:16px; text-align:left; line-height:1.12}
+.action-key {display:flex; flex-wrap:wrap; gap:6px 24px; padding-bottom:14px}
+.cohort {display:inline-flex; align-items:baseline; gap:6px; font-size:15px}
+.cohort span {color:var(--muted)}
+.cohort i {align-self:center; width:10px; height:10px}
+.cohort i.series-primary,.action-point.series-primary {border-radius:50%}
+.comparison-head,.actions button {display:grid; grid-template-columns:minmax(125px,1.05fr) minmax(110px,2fr) repeat(2,minmax(74px,.53fr)); gap:15px; align-items:center; width:100%; padding:0 10px}
+.comparison-head {min-height:38px; border-bottom:1px solid #a5b5ab; color:var(--muted); font-size:13px; font-weight:650; line-height:1.1}
+.comparison-head>span:nth-last-child(-n+2),.actions strong {text-align:right}
+.share-axis {position:relative; height:1.1em; margin:0 5px}
+.share-axis i {position:absolute; font-style:normal; transform:translateX(-50%); font-size:12px; font-weight:500}
+.share-axis i:nth-child(2) {left:25%}
+.share-axis i:nth-child(3) {left:50%}
+.share-axis i:nth-child(4) {left:75%}
+.share-axis i:nth-child(5) {left:100%}
+.actions button {text-align:left; min-height:43px; background:transparent; border:0; border-bottom:1px solid #dbe1da; line-height:1.14; font-size:16px}
 .actions button[aria-pressed=true] {background:var(--tint); box-shadow:inset 3px 0 var(--fern)}
 .actions button:hover,.month-row:hover {background:#f0f3ee}
-.actions strong {white-space:nowrap; font-variant-numeric:tabular-nums}
+.actions strong {font-variant-numeric:tabular-nums; white-space:nowrap}
+.share-0 {color:var(--fern)}
+.share-1 {color:var(--clay)}
+.action-track {height:32px; position:relative; margin:0 5px; border-right:1px solid #cbd4ce; background:repeating-linear-gradient(90deg,#cbd4ce 0 1px,transparent 1px 25%)}
+.action-bridge {position:absolute; top:15px; height:2px; background:#6f827a}
+.action-point {position:absolute; width:9px; height:9px; margin-left:-4.5px; top:7px}
+.action-point.series-comparison {top:16px}
+.gap-note {font-size:16px; margin:12px 0 0}
+.follow-controls {display:flex; gap:8px 20px; flex-wrap:wrap; align-items:center; margin-top:8px; font-size:15px}
+.follow-controls a {font-weight:650}
+#origin {background:transparent; border:1px solid #98a99f; border-radius:4px; padding:4px 10px; font-size:14px}
+#origin[aria-pressed=true] {background:var(--tint); border-color:var(--fern)}
 .readout {border-left:3px solid var(--fern); padding:4px 0 4px 12px; line-height:1.43; margin:14px 0 4px}
 .month-head,.month-row {width:100%; display:grid; gap:12px; grid-template-columns:74px minmax(44px,1fr) 73px 83px; align-items:center}
 .month-head {font-size:13px; line-height:1.18; font-weight:650}
@@ -102,7 +120,8 @@ select {min-height:40px; background:white; border:1px solid #81958c; border-radi
 .barline {margin:14px 0 18px}
 .barline strong {display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:650; margin-bottom:4px}
 .strip {height:28px; display:flex; background:#f4f5f0; border-radius:3px; overflow:hidden}
-.strip span {height:100%}
+.strip span {height:100%; display:grid; place-items:center; font:bold 13px/1 var(--sans); font-variant-numeric:tabular-nums; color:var(--ink)}
+.strip .outcome1,.strip .outcome2 {color:white}
 .strip span+span {box-shadow:inset 1px 0 var(--surface)}
 .table-scroll {overflow:auto; max-width:100%}
 table {border-collapse:collapse; width:100%; font-size:15px; line-height:1.24; font-variant-numeric:tabular-nums}
@@ -133,10 +152,17 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
   .time-row small {display:inline; margin-left:6px}
   .time-rail {margin-left:6px}
   .time-axis {margin-left:6px}
-  .flow {grid-template-columns:minmax(80px,.65fr) minmax(20px,.4fr) minmax(134px,1.7fr)}
-  #origin {font-size:13px; padding:7px 5px}
-  #origin strong {font-size:17px; white-space:nowrap}
-  .actions button {font-size:14px; padding:3px 5px; gap:4px}
+  .comparison-head,.actions button {grid-template-columns:minmax(75px,1fr) 48px 48px; column-gap:8px; padding:5px 7px}
+  .comparison-head>span:first-child {grid-column:1/-1}
+  .comparison-head {font-size:12px; row-gap:8px}
+  #col-focus,#col-peer {font-size:0; text-align:right}
+  #col-focus::after,#col-peer::after {content:""; display:inline-block; width:9px; height:9px; margin-right:12px; background:var(--fern); border-radius:50%}
+  #col-peer::after {background:var(--clay); border-radius:0}
+  .action-name {grid-column:1/-1; font-size:15px; font-weight:600}
+  .action-track {height:26px}
+  .actions button strong {font-size:14px}
+  .share-axis i:nth-child(even) {display:none}
+  .action-key {gap:3px 14px}
   .month-head,.month-row {grid-template-columns:58px minmax(35px,1fr) 58px 65px; gap:5px}
   .month-head,thead th {font-size:12px}
   th,td {padding:6px 3px}
@@ -179,5 +205,3 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .ranking-track i {height:100%; display:block; background:var(--fern)}
 .month-head,.month-row {grid-template-columns:70px minmax(40px,1fr) minmax(66px,auto) minmax(80px,auto)}
 @media(max-width:600px) {.month-head,.month-row {grid-template-columns:51px minmax(28px,1fr) 62px 65px}}
-
-.priority .paths-heading {font-size:23px; margin:20px 0 3px}

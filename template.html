@@ -32,24 +32,23 @@
   <noscript><p class="static-note">The figures show the full-period comparison. Enable JavaScript to change the month, measure or shopping path.</p></noscript>
   <div class="prose opening">
     <p>Suppose you run the furniture department and can study just one path through the store. You might start with shoppers who look at a different product after adding one to their cart. Nearly 72% of them have no recorded purchase in the next week. But how many people take that path?</p>
-    <p>We compared all 13 named departments at one online marketplace, from October 2019 through April 2020. Furniture and electronics illustrate how the choice of measure changes the decision. Ranking the same paths two ways changes where we would start looking.</p>
+    <p>We compared all 13 named departments at one online marketplace, from October 2019 through April 2020. Electronics has more shoppers who saw their carted item again and made no recorded purchase that week. Yet that sequence is more common per 1,000 furniture carts. Which department to study depends on how the team will use its research time. You can choose any two departments in the figures.</p>
   </div>
   <figure class="figure priority" id="research-priority" aria-labelledby="priority-title">
     <figcaption><h2 id="priority-title">Which cart path should the team study first?</h2></figcaption>
     <div class="filters"><label>Department<select id="priority-dept" data-pair="0"></select></label>
-    <label>Compare with<select data-pair="1"></select></label>
     <label>Month of first cart<select id="priority-month">__MONTH_OPTIONS__</select></label>
     <label>Rank paths by<select id="priority-sort"><option value="count">Number of shoppers</option><option value="rate">No-purchase rate</option></select></label></div>
-    <p class="scope">Each row follows shoppers from their first cart to their next recorded event. The two bars answer different questions over the same seven days.</p>
-    <details id="all-departments" open><summary>Which department has the most same-item views followed by no purchase?</summary>
-    <p class="fine">The next event after each qualifying cart was a view of the item just added. Each bar counts shoppers on that path with no storewide purchase recorded within seven days. Choose a row to explore all six paths for that department.</p><div id="department-ranking"></div>
-    <p class="fine">Missing category groups records without a department label. A shopper can qualify in more than one department.</p></details>
-    <h3 class="paths-heading">Compare the six paths in the selected department</h3>
+    <p class="scope">Each row follows shoppers from their first cart to their next recorded event. Sort by count to find the largest group with no recorded purchase. Sort by rate to see how often a path ended without a purchase.</p>
+
     <div id="priority-chart"></div>
     <p class="research-readout" id="priority-readout" aria-live="polite"></p>
     <p class="figure-note">“No later event” has a 100% no-purchase rate by definition. A purchase as the next event guarantees a 0% rate. Select a path name to see what its shoppers bought.</p>
+    <details id="all-departments"><summary>Which department has the most same-item views followed by no purchase?</summary>
+    <p class="fine">The next event after each qualifying cart was a view of the item just added. Each bar counts shoppers on that path with no storewide purchase recorded within seven days. Choose a row to explore all six paths for that department.</p><div id="department-ranking"></div>
+    <p class="fine">Missing category groups records without a department label. A shopper can qualify in more than one department.</p></details>
   </figure>
-  <div class="prose"><p>In furniture, a view of the carted item accounts for over five times as many shoppers with no recorded purchase as a view of a different item. The same-item path ranked first by count in every observed month in both departments. Across all named departments, construction has the largest such group (390,524), followed by electronics (306,618) and appliances (268,091). Furniture accounts for 83,541. For a team auditing an equal number of cart records, furniture is the denser sample. Per 1,000 qualifying first carts, 361 in furniture showed this sequence and no purchase, compared with 317 in electronics.</p>
+  <div class="prose"><p>In furniture, a view of the carted item accounts for over five times as many shoppers with no recorded purchase as a view of a different item. The same-item path ranked first by count in every observed month in both furniture and electronics. Across all named departments, construction has the largest such group (390,524), followed by electronics (306,618) and appliances (268,091). Furniture accounts for 83,541. For a team auditing an equal number of cart records, furniture is the denser sample. Per 1,000 qualifying first carts, 361 in furniture showed this sequence and no purchase, compared with 317 in electronics.</p>
   <p>That gives the team a place to look. To understand what it might find there, first step back to the product view, then follow the item forward.</p></div>
   <section id="first-view">
     <div class="prose"><h2>Fewer furniture viewers reach the cart</h2>
@@ -70,24 +69,28 @@
   </section>
   <section id="next-action">
     <div class="prose"><h2>The cart often leads back to the item</h2>
-      <p>Now start the clock at the first cart addition. This brings in people whose earlier browsing we may never have seen. We follow the specific product they added and look for the next recorded action anywhere in the store.</p>
+      <p>Now start a new seven-day clock at the first cart addition. This brings in people whose earlier browsing we may never have seen. We follow the specific product they added and look for the next recorded action anywhere in the store.</p>
       <p>For <strong>__F_REVIEW_COUNT__</strong> of __F_TOTAL__ qualifying furniture carts, the next event was a view of that same product. Half of these views appeared within <strong>__MEDIAN__ seconds</strong> of the cart addition. That is a short enough interval to raise a practical question. Does the shopper reopen the page, or does the interface itself record a view?</p>
     </div>
     <figure class="figure" id="flow-figure">
-      <figcaption><span class="figure-num">Figure 2</span><h3>Follow the next recorded action</h3></figcaption>
+      <figcaption><span class="figure-num">Figure 2</span><h3>What happened next in each department?</h3></figcaption>
       <div class="filters"><label>Cart department<select id="department" data-pair="0"></select></label>
       <label>Compare with<select data-pair="1"></select></label>
       <label>Month of first cart<select id="entry">__MONTH_OPTIONS__</select></label></div>
-      <p class="scope">Select a branch to follow those shoppers into Figure 3. A wider branch represents a larger share of first carts.</p>
-      <div class="flow"><button id="origin" aria-pressed="false"></button><svg id="branches" viewBox="0 0 260 288" preserveAspectRatio="none" aria-hidden="true"></svg><div id="actions" class="actions" role="group" aria-label="Next recorded action"></div></div>
+      <p class="scope">Of every 100 qualifying first carts in each department, how many had each action next? Select a row to follow those shoppers into Figure 3.</p>
+      <div id="action-key" class="action-key"></div>
+      <div class="comparison-head"><span>Next recorded action</span><div class="share-axis" aria-hidden="true"><i>0%</i><i>25%</i><i>50%</i><i>75%</i><i>100%</i></div><span id="col-focus"></span><span id="col-peer"></span></div>
+      <div id="actions" class="actions" role="group" aria-label="Select a next action to follow into Figure 3"></div>
+      <p id="largest-gap" class="gap-note"></p>
       <p id="branch-readout" class="readout" aria-live="polite"></p>
+      <div class="follow-controls"><a href="#outcome-figure">See seven-day outcomes for this group ↓</a><button id="origin" aria-pressed="false">Include all first carts</button></div>
       <details id="months-detail"><summary>Compare this action month by month</summary>
         <p class="fine">Each point shows the share of its department’s first carts. Choose a month to update Figures 2 and 3.</p>
         <div id="month-chart"></div>
       </details>
     </figure>
     <div class="prose">
-      <p>The pooled result hides a change across months. In November the same item appeared next for <strong>__NOV_F__</strong> of furniture carts and <strong>__NOV_E__</strong> of electronics carts. In December the departments were almost even, at __DEC_F__ and __DEC_E__. Category labels were also missing more often in November. A single storewide average would hide both the changing gap and the difference in who could be counted.</p>
+      <p>The pooled result hides a change across months. In November the same item appeared next for <strong>__NOV_F__</strong> of furniture carts and <strong>__NOV_E__</strong> of electronics carts. In December furniture and electronics were almost even, at __DEC_F__ and __DEC_E__. Category labels were also missing more often in November. A single storewide average would hide both the changing gap and the difference in who could be counted.</p>
     </div>
   </section>
   <section id="outcomes">
@@ -102,10 +105,10 @@
       <div id="strips"></div><div id="counts" class="table-scroll"></div>
       <p class="figure-note">Buying the carted item counts in the first group even if the shopper also bought something else. Percentages may sum to 100.1% or 99.9% after rounding.</p>
     </figure>
-    <div class="prose"><p>Choose <strong>All qualifying first carts</strong> to widen the lens. __ALL_F_SAME__ of furniture shoppers bought the carted item within the week, compared with __ALL_E_SAME__ in electronics. Changing the branch changes who we are comparing. The lower purchase share among people with another item view cannot tell us what would happen if the store removed that view.</p></div>
+    <div class="prose"><p>For the full-period furniture and electronics comparison, choose <strong>All qualifying first carts</strong> to widen the lens. __ALL_F_SAME__ of furniture shoppers bought the carted item within the week, compared with __ALL_E_SAME__ in electronics. Changing the branch changes who we are comparing. The lower purchase share among people with another item view cannot tell us what would happen if the store removed that view.</p></div>
   </section>
   <section class="prose conclusion"><h2>Run a test before changing the cart</h2>
-    <p>With one storewide research slot and reach as the selection criterion, start by replaying the construction cart flow. More shoppers there followed the same-item-view path with no recorded purchase than in any other named department. Check whether electronics and furniture log the same sequence. Give the furniture team the same research question. When a carted item appears again seconds later, what triggered the view? Start with a bookcase. Add it to the cart on a test account, leave the screen alone, then deliberately reopen the item. Compare the events that the store logs in each case. If the two sequences look identical, give automatic loads and shopper-initiated views separate event labels. That would make this common branch interpretable.</p>
+    <p>If the store can audit one department, start with construction. It has the most shoppers whose carted item appeared again and who made no recorded purchase that week. The audit question is concrete. Can the storefront generate that second view on its own? The furniture team can run the same check with a bookcase. Add it to the cart on a test account, leave the screen alone, then deliberately reopen the item. Compare the events that the store logs in each case. If the two sequences look identical, give automatic loads and shopper-initiated views separate event labels. That would make this common branch interpretable.</p>
     <p>If shoppers really are reopening the item, watch a few people choose furniture for a specific room and delivery window. See what they look for. If they repeatedly go back for dimensions or delivery details, test showing that information beside the carted item. Randomly assign eligible shoppers to the current cart or the prototype. Measure correct fit and delivery decisions in usability sessions. In the store, compare seven-day same-item purchase rates across the assigned groups and monitor any-item purchases for substitution. Only that prospective test could estimate the effect of the change. The historical shopper count sizes the audience for investigation.</p>
   </section>
   <footer class="methods">
