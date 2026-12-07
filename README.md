@@ -2,6 +2,8 @@
 
 Team 13’s SI 649 data journalism article follows furniture and electronics shoppers from a first product view to a first cart and the item purchased within a week. [Read the article](https://mustafa16192.github.io/si649-shopping-journeys/) · [Explore the 38-view data atlas](https://mustafa16192.github.io/si649-shopping-journeys/eda/).
 
+The opening research comparison ranks the six next-event paths by either the count of shoppers with no storewide purchase within seven days or their rate within each path. Select a month and department, then follow a path into its outcome breakdown. The classification describes observed journeys and supports choosing a usability study.
+
 ## Open the project
 
 Open `index.html` in a browser or serve this directory with `python3 -m http.server 8000`. All fonts, chart code and aggregated data are included. The default figures also work with JavaScript disabled.
@@ -20,7 +22,7 @@ python test_data.py
 python test_browser.py
 ```
 
-`template.html` contains the article. `app.js` draws the three figures and links the controls. `styles.css` handles layout. The build uses Chromium to render the initial charts into ordinary HTML. To check a deployment, run `python test_browser.py --url https://mustafa16192.github.io/si649-shopping-journeys/`.
+`template.html` contains the article. `app.js` draws the four figures and links the controls. `styles.css` handles layout. The build uses Chromium to render the initial charts into ordinary HTML. To check a deployment, run `python test_browser.py --url https://mustafa16192.github.io/si649-shopping-journeys/`.
 
 ## Recalculate from the event files
 

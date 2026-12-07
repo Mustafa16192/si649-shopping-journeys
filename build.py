@@ -28,7 +28,7 @@ def render(root=ROOT):
     values = {
         "DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c"),
         "MONTH_OPTIONS": "".join(options), "F_TOTAL": f"{total:,}", "F_REVIEW_COUNT": f"{furniture['n']:,}",
-        "HERO_WHOLE": round(share("furniture", "All", same)), "MEDIAN": round(furniture["median_next"] * 3600),
+        "HERO_WHOLE": round(100 * (furniture["n"] - furniture["buyers"]) / (total - rows["furniture", "All", "All"]["buyers"])), "MEDIAN": round(furniture["median_next"] * 3600),
     }
     for key, value in zip(["SAME_WHOLE", "OTHER_WHOLE", "NONE_WHOLE"], groups):
         values[key] = round(100 * value / furniture["n"])
@@ -53,6 +53,7 @@ def render(root=ROOT):
                 for (const select of document.querySelectorAll('select'))
                     for (const option of select.options) option.toggleAttribute('selected', option.selected);
                 document.querySelectorAll('button,select').forEach(el => el.disabled = true);
+                document.querySelectorAll("#priority-chart a").forEach(link => link.replaceWith(link.textContent));
                 delete document.documentElement.dataset.ready;
             }""")
             result = page.content()

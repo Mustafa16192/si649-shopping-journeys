@@ -146,3 +146,26 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
   .figure {break-inside:avoid}
   section {margin:20px 0}
 }
+
+.priority {border-top-color:var(--ink)}
+.priority h2 {font-size:clamp(27px,3.5vw,42px)}
+.priority caption {caption-side:top; font-weight:600; padding:4px 0 12px}
+.priority table {table-layout:fixed}
+.priority th,.priority td {padding:9px 8px}
+.priority th:first-child {width:31%}
+.priority td {vertical-align:top}
+.priority td strong {font-size:18px}
+.priority-track {height:8px; background:#e8ede7; margin:5px 0 3px}
+.priority-track i {height:100%; display:block}
+.priority-track .volume {background:var(--fern)}
+.priority-track .rate {background:#9a533e}
+.research-readout {border-left:3px solid var(--fern); background:#eef3ee; padding:10px 14px; font-size:18px; line-height:1.45}
+@media(max-width:600px) {
+  .priority th,.priority td {padding:8px 3px}
+  .priority .filters {gap:8px}
+  .priority label,.priority th {line-height:1.2}
+  .priority td strong {font-size:16px}
+  .priority table {font-size:14px}
+}
+
+.read-chart {display:inline-block; margin-top:12px; font-size:16px; font-weight:650}

@@ -251,9 +251,70 @@
     drawOutcomes(period);
   }
 
+  // Each qualifying first cart appears in exactly one branch.
+  function drawPriority() {
+    const cat = byId("priority-dept").value;
+    const period = byId("priority-month").value;
+    const sort = byId("priority-sort").value;
+    const total = row(cat, period, "All");
+    const withoutPurchase = total.n - total.buyers;
+    const paths = Array.from(pathNames, ([path, label]) => {
+      const r = row(cat, period, path);
+      const n = r.n - r.buyers;
+      return {path, label, n, base: r.n, rate: r.n ? n / r.n : null};
+    });
+    const byCount = (a, b) => b.n - a.n || a.label.localeCompare(b.label);
+    paths.sort(byCount);
+    const largest = paths[0];
+    if (sort === "rate") paths.sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || byCount(a, b));
+    const el = table(["Next event", "Shoppers with no purchase", "No-purchase rate within path"],
+      monthName(period) + " · " + capital(cat) + " · " + count(total.n) + " qualifying first carts");
+    for (const item of paths) {
+      const tr = newTableRow(el, "");
+      const link = node("a", "", item.label);
+      link.href = "#outcome-figure";
+      link.onclick = () => {
+        currentPath = item.path;
+        byId("department").value = cat;
+        byId("entry").value = period;
+        drawLinked();
+        byId("outcome-figure").focus({preventScroll: true});
+      };
+      // Without scripts the saved chart is readable; the printed labels are plain text.
+      tr.cells[0].append(link);
+      const quant = tr.insertCell();
+      const rate = tr.insertCell();
+      for (const [cell, label, fraction, color] of [
+        [quant, count(item.n), largest.n ? item.n / largest.n : 0, "volume"],
+        [rate, percent(item.n, item.base), item.rate ?? 0, "rate"]
+      ]) {
+        cell.append(node("strong", "", label));
+        const track = node("div", "priority-track");
+        track.setAttribute("aria-hidden", "true");
+        const bar = node("i", color);
+        bar.style.width = 100 * fraction + "%";
+        track.append(bar);
+        cell.append(track);
+      }
+      rate.append(node("small", "", "of " + count(item.base) + " shoppers"));
+    }
+    byId("priority-chart").replaceChildren(el);
+    const comparisonDept = departments.find(other => other !== cat);
+    const comparisonPath = row(comparisonDept, period, largest.path);
+    const comparisonBase = row(comparisonDept, period, "All");
+    const comparisonCount = comparisonPath.n - comparisonPath.buyers;
+    byId("priority-readout").textContent = monthName(period) + " · " + capital(cat) + ". Of " + count(withoutPurchase)
+      + " shoppers with no purchase recorded, " + count(largest.n) + " (" + percent(largest.n, withoutPurchase)
+      + ") followed the “" + largest.label + "” path. In " + comparisonDept + ", the same path accounts for "
+      + count(comparisonCount) + " shoppers (" + percent(comparisonCount, comparisonBase.n - comparisonBase.buyers)
+      + " of that department’s no-purchase group).";
+  }
+
   const dots = byId("hero-dots");
   dots.replaceChildren();
-  const rounded = Math.round(100 * row("furniture", "All", "Viewed carted item").n / row("furniture", "All", "All").n);
+  const repeated = row("furniture", "All", "Viewed carted item");
+  const allFurniture = row("furniture", "All", "All");
+  const rounded = Math.round(100 * (repeated.n - repeated.buyers) / (allFurniture.n - allFurniture.buyers));
   for (let i = 0; i < 100; i++) dots.append(node("i", i < rounded ? "on" : ""));
   const options = byId("outcome-action");
   options.replaceChildren(new Option("All qualifying first carts", "All"));
@@ -275,6 +336,8 @@
   byId("outcome-month").onchange = () => { byId("entry").value = byId("outcome-month").value; drawLinked(); };
   // The build pre-renders the default state and disables its controls for offline, script-free reading.
   document.querySelectorAll("button:disabled, select:disabled").forEach(el => { el.disabled = false; });
+  for (const id of ["priority-dept", "priority-month", "priority-sort"]) byId(id).onchange = drawPriority;
+  drawPriority();
   funnelTable();
   drawFunnel("reach");
   drawLinked();

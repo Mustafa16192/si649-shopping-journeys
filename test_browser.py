@@ -22,12 +22,26 @@ def check(url, screenshots):
         page.on("requestfailed", lambda request: errors.append(request.url))
         page.goto(url, wait_until="networkidle")
         page.wait_for_selector('html[data-ready="true"]')
-        assert page.locator("figure").count() == 3
+        assert page.locator("figure").count() == 4
         assert "9 minutes 35 seconds" in page.locator("#first-view").inner_text()
-        assert page.locator("#hero-dots .on").count() == 55
+        assert page.locator("#hero-dots .on").count() == 71
         assert page.locator("#action-0 strong").inner_text() == "54.9%"
         assert "127,172" in page.locator("#branch-readout").inner_text()
         assert "25,462" in page.locator("#counts").inner_text()
+        priority = page.locator("#priority-chart tbody tr")
+        assert priority.first.locator("a").inner_text() == "Viewed the carted item"
+        assert "83,541" in priority.first.inner_text()
+        assert "71.2%" in page.locator("#priority-readout").inner_text()
+        page.select_option("#priority-sort", "rate")
+        assert priority.first.locator("a").inner_text() == "No later event"
+        page.select_option("#priority-dept", "electronics")
+        page.select_option("#priority-month", "2019-12")
+        priority.filter(has_text="Viewed another item").locator("a").click()
+        assert page.locator("#outcome-month").input_value() == "2019-12"
+        assert page.locator("#outcome-action").input_value() == "Viewed another item"
+        assert page.locator("#department").input_value() == "electronics"
+        page.goto(url, wait_until="networkidle")
+        page.wait_for_selector('html[data-ready="true"]')
         if screenshots:
             screenshots.mkdir(exist_ok=True, parents=True)
             page.screenshot(path=str(screenshots / "opening.png"))
