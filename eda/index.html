@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shopping behavior | Exploratory atlas</title>
+    <meta
+      name="description"
+      content="Explore seven months of recorded shopping behavior through activity, products, prices, sessions, cohorts and data-quality views."
+    />
+    <link rel="icon" href="../assets/favicon.svg" />
+    <link rel="stylesheet" href="../assets/source-sans.css" />
+    <link rel="stylesheet" href="../assets/newsreader.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to charts</a>
+    <header class="masthead">
+      <a href="../" class="brand"
+        >SHOPPING JOURNEYS <span>Exploratory atlas</span></a
+      ><a href="../">Read the article ↗</a>
+    </header>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">TEAM 13 · SI 649 · EXPLORATORY DATA ANALYSIS</p>
+        <h1>A wider view of<br /><em>the shopping journey.</em></h1>
+        <p class="intro">
+          Start with what happened. Compare the people, products and patterns
+          behind it. Check the limits before choosing the story.
+        </p>
+      </div>
+      <aside class="coverage">
+        <span class="eyebrow">THE FULL AVAILABLE PERIOD</span
+        ><strong>Oct 2019<br />to Apr 2020</strong>
+        <p>
+          Seven months, spanning two calendar years. The source does not provide
+          a full year.
+        </p>
+        <span class="coverage-bottom"
+          >31 exploratory views · no row sampling</span
+        >
+      </aside>
+    </div>
+    <section class="filters" aria-label="Explore the data">
+      <div>
+        <label for="period">Focus month</label
+        ><select id="period">
+          <option value="All">All seven months</option>
+        </select>
+      </div>
+      <div>
+        <label for="category">Product category</label
+        ><select id="category">
+          <option value="All">All categories</option>
+        </select>
+      </div>
+      <div>
+        <label for="activity">Traffic measure</label
+        ><select id="activity">
+          <option value="events">All events</option>
+          <option value="views">Product views</option>
+          <option value="carts">Add-to-cart events</option>
+          <option value="purchases">Purchase events</option>
+        </select>
+      </div>
+      <button id="reset" class="quiet">Reset filters</button>
+    </section>
+    <p class="filter-note">
+      Each chart states its filter scope. Traffic measure changes daily activity
+      and calendar charts. Monthly comparisons show all seven months; session
+      and cohort views use all categories.
+    </p>
+    <section
+      id="metrics"
+      class="metrics"
+      aria-label="Selected data summary"
+    ></section>
+    <div class="workspace">
+      <nav id="sections" aria-label="Analysis sections"></nav>
+      <main id="main" tabindex="-1">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow" id="section-count"></p>
+            <h2 id="section-title"></h2>
+            <p id="section-intro"></p>
+          </div>
+          <button id="print" class="quiet">Print this view</button>
+        </div>
+        <div id="charts" aria-live="polite"></div>
+        <p id="status" role="status">Loading verified aggregates…</p>
+      </main>
+    </div>
+    <section class="methods">
+      <p class="eyebrow">READ THE MEASURE BEFORE THE MESSAGE</p>
+      <h2>What the records can tell us.</h2>
+      <div class="method-grid">
+        <div>
+          <h3>Events, people and sessions</h3>
+          <p>
+            One row is a product event. People are recorded user IDs. Sessions
+            are user-and-session-ID pairs. Repeated events remain recorded
+            events; they are not silently treated as additional people or
+            orders.
+          </p>
+        </div>
+        <div>
+          <h3>Prices are recorded values</h3>
+          <p>
+            Purchase-event value sums recorded prices. It is not verified
+            revenue: order IDs, quantities, refunds and costs are unavailable.
+            Currency is not clearly documented, so charts use recorded price
+            units.
+          </p>
+        </div>
+        <div>
+          <h3>Observed does not mean first-ever</h3>
+          <p>
+            A cohort starts when a user ID first appears in these files. Session
+            duration is elapsed recorded time, not active browsing. Future
+            months outside the files are unobserved, never zero retention.
+          </p>
+        </div>
+        <div>
+          <h3>Explore, then investigate</h3>
+          <p>
+            Differences may reflect product mix, logging changes or missing
+            labels. Associations do not establish causes. Seven months cannot
+            establish recurring annual seasonality or represent every online
+            store.
+          </p>
+        </div>
+      </div>
+      <details>
+        <summary>Method, source provenance and reproducibility</summary>
+        <div id="source-detail"></div>
+        <p>
+          Design framework: Munzner (2014),
+          <em>Visualization Analysis and Design</em>. Every card identifies what
+          is represented, why the comparison matters and how the encoding
+          supports it. These are analytical design rationales, not claims of
+          usability testing.
+        </p>
+        <p>
+          Sources: Kechinov (n.d.),
+          <a
+            href="https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store"
+            >eCommerce behavior data from multi category store</a
+          >; <a href="https://rees46.com/">REES46</a>. The author links the
+          seven monthly archives.
+          <a
+            href="https://github.com/Mustafa16192/si649-shopping-journeys/tree/main/eda"
+            >Analysis code and definitions</a
+          >.
+        </p>
+      </details>
+    </section>
+    <footer>
+      Christopher Lee · Mustafa Mirza · Issaram Laouan
+      <span
+        >Analysis and implementation developed with AI assistance. Raw user and
+        session identifiers are not published.</span
+      >
+    </footer>
+    <noscript
+      ><p class="error">
+        This exploratory dashboard requires JavaScript. The
+        <a href="../">narrative article</a> has readable default charts without
+        it.
+      </p></noscript
+    >
+    <script src="../assets/d3.v7.9.0.min.js"></script>
+    <script src="data/eda.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

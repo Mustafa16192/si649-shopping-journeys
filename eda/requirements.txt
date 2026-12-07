@@ -1,0 +1,5 @@
+duckdb==1.4.3
+requests==2.34.2
+pandas==2.3.3
+pyarrow==23.0.1
+playwright==1.65.3
