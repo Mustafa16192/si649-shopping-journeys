@@ -1,4 +1,5 @@
 """Render a self-contained default reading state and hydrate it with app.js."""
+import hashlib
 import json
 import re
 from datetime import date
@@ -26,6 +27,8 @@ def render(root=ROOT):
         label = date.fromisoformat(month + "-01").strftime("%b %Y")
         options.append(f'<option value="{month}">{label}</option>')
     values = {
+        "STYLE_VERSION": hashlib.sha256((root / "styles.css").read_bytes()).hexdigest()[:12],
+        "APP_VERSION": hashlib.sha256((root / "app.js").read_bytes()).hexdigest()[:12],
         "DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c"),
         "MONTH_OPTIONS": "".join(options), "F_TOTAL": f"{total:,}", "F_REVIEW_COUNT": f"{furniture['n']:,}",
         "HERO_WHOLE": round(100 * (furniture["n"] - furniture["buyers"]) / (total - rows["furniture", "All", "All"]["buyers"])), "MEDIAN": round(furniture["median_next"] * 3600),

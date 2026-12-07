@@ -5,7 +5,6 @@
   const departments = ["furniture", "electronics"];
   const categories = data.funnel.map(r => r.category);
   const seriesClass = cat => departments.indexOf(cat) === 0 ? "series-primary" : "series-comparison";
-  const seriesColor = cat => departments.indexOf(cat) === 0 ? "#156256" : "#954129";
   let funnelMode = "reach";
   const pathNames = new Map([
     ["Viewed carted item", "Viewed the carted item"],
@@ -46,15 +45,6 @@
     for (const label of labels) el.append(node("span", "", label));
     return el;
   }
-  function departmentKey() {
-    const key = node("div", "key");
-    for (const cat of departments) {
-      const label = node("span");
-      label.append(node("i", seriesClass(cat)), document.createTextNode(capital(cat)));
-      key.append(label);
-    }
-    return key;
-  }
   function table(headings, caption) {
     const el = node("table");
     el.createCaption().textContent = caption;
@@ -80,74 +70,59 @@
     const host = byId("intro-chart");
     host.replaceChildren();
     for (const key of ["reach", "time"]) byId(key).setAttribute("aria-pressed", String(key === mode));
-    const byDepartment = departments.map(cat => data.funnel.find(r => r.category === cat));
+    const r = data.funnel.find(record => record.category === departments[0]);
     if (mode === "reach") {
-      const maxReach = Math.max(120, ...data.funnel.map(r => 40 * Math.ceil(25 * r.carted / r.viewers)));
-      byId("intro-scope").textContent = "Across all seven months, out of every 1,000 first-view shoppers in each department, how many reached each step within seven days?";
-      host.append(departmentKey());
-      for (const [field, label] of [["carted", "Reached cart"], ["bought", "Then purchased"]]) {
+      byId("intro-scope").textContent = capital(r.category) + " · All seven months. Follow 1,000 first-view shoppers for seven days.";
+      for (const [field, label] of [["viewers", "First view"], ["carted", "Reached cart"], ["bought", "Then purchased"]]) {
         const stage = node("div", "stage");
-        stage.append(node("span", "stage-name", label));
-        const bars = node("div", "reach-bars");
-        for (const r of byDepartment) {
-          const value = r[field] * 1000 / r.viewers;
-          const line = node("div", "reach-line");
-          const bar = node("div", "reach-bar " + seriesClass(r.category));
-          bar.style.width = value / maxReach * 100 + "%";
-          const exact = capital(r.category) + ", " + label.toLowerCase() + ", " + Math.round(value) + " per 1,000 viewers";
-          line.setAttribute("role", "img");
-          line.setAttribute("aria-label", exact);
-          line.title = exact + " (" + count(r[field]) + " of " + count(r.viewers) + ")";
-          bar.append(node("span", "bar-label", Math.round(value)));
-          line.append(bar);
-          bars.append(line);
-        }
-        stage.append(bars);
+        const value = 1000 * r[field] / r.viewers;
+        const line = node("div", "reach-line");
+        const bar = node("div", "reach-bar series-primary");
+        bar.style.width = value / 10 + "%";
+        bar.append(node("span", "bar-label", count(Math.round(value))));
+        line.append(bar);
+        stage.append(node("span", "stage-name", label), line);
         host.append(stage);
       }
-      host.append(axis([0, 1, 2, 3, 4].map(i => i * maxReach / 4), "reach-axis"));
-      byId("intro-note").textContent = "Both stages use the original viewers as their base. A purchase here follows a cart in the same department. The products can differ.";
+      host.append(axis(["0", "250", "500", "750", "1,000"], "reach-axis"));
+      byId("intro-note").textContent = "Each stage includes shoppers who reached every earlier stage. The cart and purchase can involve different products in this department.";
     } else {
       byId("intro-scope").textContent = "Across all seven months, mean hours from the first department view among shoppers who completed the three steps in order within seven days.";
       const maxHours = Math.max(18, ...data.funnel.map(r => 6 * Math.ceil(r.mean_purchase / 6)));
-      for (const r of byDepartment) {
-        const band = node("div", "time-row");
-        const label = node("strong", "", capital(r.category));
-        label.append(node("small", "", count(r.bought) + " buyers"));
-        const seconds = Math.round(r.median_purchase_seconds);
-        label.append(node("small", "", "Median to purchase: " + Math.floor(seconds / 60) + "m " + seconds % 60 + "s"));
-        const rail = node("div", "time-rail");
-        rail.style.color = seriesColor(r.category);
-        const track = node("div", "time-track");
-        track.style.width = 100 * r.mean_purchase / maxHours + "%";
-        rail.append(track);
-        for (const [token, hours, text] of [
-          ["start", 0, "View 0"],
-          ["cart", r.mean_cart, "Cart " + r.mean_cart.toFixed(2) + " h"],
-          ["purchase", r.mean_purchase, "Purchase " + r.mean_purchase.toFixed(2) + " h"]
-        ]) {
-          const pin = node("span", "time-pin " + token);
-          pin.style.left = 100 * hours / maxHours + "%";
-          pin.append(node("span", "", text));
-          rail.append(pin);
-        }
-        band.append(label, rail);
-        host.append(band);
+      const band = node("div", "time-row");
+      const label = node("strong", "", capital(r.category));
+      label.append(node("small", "", count(r.bought) + " buyers"));
+      const seconds = Math.round(r.median_purchase_seconds);
+      label.append(node("small", "", "Median to purchase: " + Math.floor(seconds / 60) + "m " + seconds % 60 + "s"));
+      const rail = node("div", "time-rail");
+      const track = node("div", "time-track");
+      track.style.width = 100 * r.mean_purchase / maxHours + "%";
+      rail.append(track);
+      for (const [token, hours, text] of [
+        ["start", 0, "View 0"],
+        ["cart", r.mean_cart, "Cart " + r.mean_cart.toFixed(2) + " h"],
+        ["purchase", r.mean_purchase, "Purchase " + r.mean_purchase.toFixed(2) + " h"]
+      ]) {
+        const pin = node("span", "time-pin " + token);
+        pin.style.left = 100 * hours / maxHours + "%";
+        pin.append(node("span", "", text));
+        rail.append(pin);
       }
+      band.append(label, rail);
+      host.append(band);
       host.append(axis([0, 1, 2, 3].map(i => i * maxHours / 3 + " h"), "time-axis"));
-      byId("intro-note").textContent = "The same completers contribute to each landmark within a department. Elapsed time includes time between visits.";
+      byId("intro-note").textContent = "Both averages use these same shoppers. Elapsed time includes time between visits.";
     }
   }
   function funnelTable() {
     const el = table(["Department", "First viewers", "Reached cart", "Then purchased", "Mean to cart", "Mean to purchase", "Median to purchase"],
       "Seven-day stage counts and elapsed times among completed journeys");
-    departments.forEach(cat => {
-      const r = data.funnel.find(record => record.category === cat);
-      const tr = newTableRow(el, capital(cat));
-      [count(r.viewers), count(r.carted), count(r.bought), r.mean_cart.toFixed(2) + " h", r.mean_purchase.toFixed(2) + " h",
-        Math.floor(r.median_purchase_seconds / 60) + "m " + Math.round(r.median_purchase_seconds % 60) + "s"]
-        .forEach(value => { tr.insertCell().textContent = value; });
-    });
+    const cat = departments[0];
+    const r = data.funnel.find(record => record.category === cat);
+    const tr = newTableRow(el, capital(cat));
+    const seconds = Math.round(r.median_purchase_seconds);
+    [count(r.viewers), count(r.carted), count(r.bought), r.mean_cart.toFixed(2) + " h", r.mean_purchase.toFixed(2) + " h",
+      Math.floor(seconds / 60) + "m " + seconds % 60 + "s"].forEach(value => { tr.insertCell().textContent = value; });
     byId("funnel-table").replaceChildren(el);
   }
 
@@ -193,39 +168,44 @@
   }
 
   function drawOutcomes(period) {
-    const branches = currentPath === "All" ? "all qualifying first carts" : "shoppers on the “" + pathNames.get(currentPath) + "” branch";
-    byId("outcome-scope").textContent = monthName(period) + ". Each department’s bar follows " + branches + " for seven days from the cart.";
+    const cat = departments[0];
+    const r = row(cat, period, currentPath);
     byId("outcome-action").value = currentPath;
     byId("outcome-month").value = period;
-    const strips = byId("strips");
-    strips.replaceChildren();
-    const el = table(["Department", "Carted item", "Only other items", "No recorded purchase"], "Share and number of shoppers in each outcome");
-    for (const cat of departments) {
-      const r = row(cat, period, currentPath);
-      const outcomes = [r.same_buyers, r.buyers - r.same_buyers, r.n - r.buyers];
-      const band = node("div", "barline");
-      const label = node("strong", "", capital(cat));
-      label.append(node("small", "", count(r.n) + " shoppers"));
-      const bar = node("div", "strip");
-      bar.setAttribute("aria-hidden", "true");
-      for (const [i, value] of outcomes.entries()) {
-        const part = node("span", "outcome" + (i + 1));
-        const share = r.n ? 100 * value / r.n : 0;
-        part.style.width = share + "%";
-        if (share >= 18) part.textContent = percent(value, r.n);
-        bar.append(part);
+    byId("outcome-scope").textContent = capital(cat) + " · " + monthName(period) + ". " +
+      (r.n ? "Each shopper follows one branch according to purchases within seven days of the first cart." :
+        "No qualifying shoppers took this path during this period.");
+    const source = byId("trace-source");
+    source.replaceChildren(node("strong", "", count(r.n) + " shoppers"),
+      node("span", "", currentPath === "All" ? "All qualifying first carts" : "Next action: " + pathNames.get(currentPath)));
+    const ribbons = byId("outcome-ribbons");
+    const labels = byId("counts");
+    ribbons.replaceChildren();
+    labels.replaceChildren();
+    // Stack the source bands once. Keep their thickness constant as they fan out.
+    const bandHeight = 48;
+    let sourceY = (192 - bandHeight) / 2;
+    const outcomes = [
+      ["Bought the carted item", r.same_buyers],
+      ["Bought only other items", r.buyers - r.same_buyers],
+      ["No recorded purchase", r.n - r.buyers]
+    ];
+    outcomes.forEach(([label, value], i) => {
+      const height = r.n ? bandHeight * value / r.n : 0;
+      const endY = 32 + 64 * i - height / 2;
+      if (height > 0) {
+        const ribbon = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        const bottom = sourceY + height;
+        ribbon.setAttribute("d", "M0 " + sourceY + " C95 " + sourceY + " 105 " + endY + " 200 " + endY +
+          " v" + height + " C105 " + (endY + height) + " 95 " + bottom + " 0 " + bottom + " Z");
+        ribbon.setAttribute("class", "outcome" + (i + 1));
+        ribbons.append(ribbon);
+        sourceY = bottom;
       }
-      band.append(label, bar);
-      if (!r.n) band.append(node("small", "", "No shoppers on this branch in this month."));
-      strips.append(band);
-      const tr = newTableRow(el, capital(cat));
-      for (const value of outcomes) {
-        const td = tr.insertCell();
-        td.textContent = percent(value, r.n);
-        td.append(node("small", "", count(value)));
-      }
-    }
-    byId("counts").replaceChildren(el);
+      const end = node("div", "trace-end");
+      end.append(node("span", "", label), node("strong", "", percent(value, r.n)), node("small", "", count(value) + " shoppers"));
+      labels.append(end);
+    });
   }
 
   function drawLinked() {
@@ -267,7 +247,7 @@
       button.replaceChildren(node("span", "action-name", label), track,
         ...shares.map((share, j) => node("strong", "share-" + j, share)));
       button.setAttribute("aria-pressed", String(path === currentPath));
-      button.setAttribute("aria-label", label + ". " + names[0] + " " + shares[0] + ", " + names[1] + " " + shares[1] + ". Follow these shoppers into Figure 3.");
+      button.setAttribute("aria-label", label + ". " + names[0] + " " + shares[0] + ", " + names[1] + " " + shares[1] + ". Follow the " + names[0] + " group into Figure 4.");
     });
     const note = byId("largest-gap");
     note.replaceChildren();
@@ -278,7 +258,7 @@
         (gap < 0.05 ? "less than 0.1" : gap.toFixed(1)) + (gap.toFixed(1) === "1.0" ? " percentage point" : " percentage points") + " more common in " + higher + "." :
         "Both departments had the same share on every action.");
     }
-    let text = "Figure 3 follows all qualifying first carts in both departments.";
+    let text = "Figure 4 now follows all qualifying first carts in " + names[0] + ".";
     if (currentPath !== "All") {
       const samples = departments.map((cat, j) => {
         const branch = row(cat, period, currentPath);

@@ -22,7 +22,8 @@ def check(url, screenshots):
         page.on("requestfailed", lambda request: errors.append(request.url))
         page.goto(url, wait_until="networkidle")
         page.wait_for_selector('html[data-ready="true"]')
-        assert page.locator("figure").count() == 4
+        assert page.locator("figure .figure-num").all_text_contents() == [f"Figure {i}" for i in range(1, 5)]
+        assert page.locator('select[data-pair="1"]').count() == 1
         assert "9 minutes 35 seconds" in page.locator("#first-view").inner_text()
         assert page.locator("#hero-dots .on").count() == 71
         assert page.locator("#action-0 .share-0").inner_text() == "54.9%"
@@ -38,7 +39,8 @@ def check(url, screenshots):
         ranking.first.click()
         assert page.locator("#department").input_value() == "construction"
         page.select_option('#flow-figure select[data-pair="1"]', 'Unknown')
-        assert "Missing category" in page.locator("#counts").inner_text()
+        assert "Missing category" in page.locator("#action-key").inner_text()
+        assert "Construction" in page.locator("#outcome-scope").inner_text()
         # Both plotted positions and printed rates must follow the visible department pair.
         page.select_option("#department", "accessories")
         page.select_option('#flow-figure select[data-pair="1"]', "medicine")
@@ -81,11 +83,11 @@ def check(url, screenshots):
             for id_, name in [("funnel-figure", "funnel"), ("flow-figure", "flow"), ("outcome-figure", "outcome")]:
                 page.locator("#" + id_).screenshot(path=str(screenshots / (name + ".png")))
         page.click("#time")
-        assert all(t in page.locator("#intro-chart").inner_text() for t in ("15.95 h", "16.31 h", "67,164", "308,700"))
+        assert all(t in page.locator("#intro-chart").inner_text() for t in ("15.95 h", "67,164", "9m 35s"))
         if screenshots:
             page.locator("#funnel-figure").screenshot(path=str(screenshots / "timeline.png"))
         page.click("#reach")
-        assert page.locator("#intro-chart .bar-label").all_inner_texts() == ["69", "111", "30", "56"]
+        assert page.locator("#intro-chart .bar-label").all_inner_texts() == ["1,000", "69", "30"]
         page.locator("#months-detail summary").click()
         page.locator('[data-month="2019-11"]').click()
         assert page.locator("#outcome-month").input_value() == "2019-11"
@@ -104,11 +106,19 @@ def check(url, screenshots):
             assert page.locator("#entry").input_value() == month
             for path in ["All", *PATHS]:
                 page.select_option("#outcome-action", path)
-                for i, cat in enumerate(CATS):
+                for cat in CATS:
+                    page.select_option("#department", cat)
                     entry = lookup.get((cat, month, path), {"n": 0, "buyers": 0, "same_buyers": 0})
                     counts = [entry["same_buyers"], entry["buyers"] - entry["same_buyers"], entry["n"] - entry["buyers"]]
-                    cells = page.locator("#counts tbody tr").nth(i).locator("small").all_text_contents()
-                    assert cells == [f"{n:,}" for n in counts], (cat, month, path)
+                    cells = page.locator("#counts small").all_text_contents()
+                    assert cells == [f"{n:,} shoppers" for n in counts], (cat, month, path)
+        # A missing path has no denominator or drawable ribbons.
+        empty_cat, empty_month, empty_path = next((c, m, path) for c in sorted(categories) for m in months for path in PATHS if not lookup.get((c, m, path), {}).get("n"))
+        page.select_option("#department", empty_cat)
+        page.select_option("#entry", empty_month)
+        page.select_option("#outcome-action", empty_path)
+        assert page.locator("#outcome-ribbons path").count() == 0
+        assert page.locator("#counts strong").all_inner_texts() == ["n/a"] * 3
         page.select_option("#department", "electronics")
         page.select_option("#entry", "All")
         page.locator("#action-0").press("Enter")
@@ -140,10 +150,10 @@ def check(url, screenshots):
         assert "127,172" in static.locator("#branch-readout").inner_text()
         assert "25,462" in static.locator("#counts").inner_text()
         assert static.locator("#time").is_disabled()
-        assert static.locator("#intro-chart .bar-label").count() == 4
+        assert static.locator("#intro-chart .bar-label").count() == 3
         assert static.locator("#department-ranking .ranking-row").count() == 14
         assert static.locator("#actions .action-point").count() == 12
-        assert static.locator("#strips .strip").count() == 2
+        assert static.locator("#outcome-ribbons path").count() == 3
         response = page.goto(page.locator(".mast a").last.evaluate("a => a.href"), wait_until="networkidle")
         assert not response or response.ok, ("Atlas HTTP status", response.status)
         page.wait_for_selector('html[data-ready="true"]')
