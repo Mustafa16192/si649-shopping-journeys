@@ -27,7 +27,8 @@ def funnel_rows(database):
                          (first_purchase IS NULL OR first_cart < first_purchase)) carted,
                    count(*) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) bought,
                    avg(cart_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_cart,
-                   avg(delay_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_purchase
+                   avg(delay_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_purchase,
+                   median(delay_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) median_purchase_seconds
             FROM j_metrics WHERE category IN (?, ?) GROUP BY category ORDER BY category
         """, CATEGORIES)
 

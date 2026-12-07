@@ -60,6 +60,7 @@ def check_published():
     for f in data["funnel"]:
         assert f["viewers"] >= f["carted"] >= f["bought"] > 0
         assert 0 < f["mean_cart"] < f["mean_purchase"] < 168
+        assert f["median_purchase_seconds"] == {"electronics": 473, "furniture": 575}[f["category"]]
     keys = {(r["category"], r["path"]): r for r in rows if r["period"] == "All"}
     audited = {"furniture": (231597, 114221, 127172, 43631, 25462), "electronics": (967958, 503576, 476278, 169660, 104160)}
     for cat, totals in audited.items():

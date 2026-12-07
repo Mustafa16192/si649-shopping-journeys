@@ -33,6 +33,9 @@ def render(root=ROOT):
     for key, value in zip(["SAME_WHOLE", "OTHER_WHOLE", "NONE_WHOLE"], groups):
         values[key] = round(100 * value / furniture["n"])
     for cat, short in [("furniture", "F"), ("electronics", "E")]:
+        f = next(r for r in bundle["funnel"] if r["category"] == cat)
+        minutes, seconds = divmod(round(f["median_purchase_seconds"]), 60)
+        values["MEDIAN_" + short] = f"{minutes} minutes {seconds} seconds"
         all_carts = rows[cat, "All", "All"]
         values["ALL_" + short + "_SAME"] = f"{100 * all_carts['same_buyers'] / all_carts['n']:.1f}%"
         for month, name in [("2019-11", "NOV"), ("2019-12", "DEC")]:

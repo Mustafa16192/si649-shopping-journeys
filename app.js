@@ -129,12 +129,13 @@
     }
   }
   function funnelTable() {
-    const el = table(["Department", "First viewers", "Reached cart", "Then purchased", "Mean to cart", "Mean to purchase"],
-      "Seven-day counts and elapsed means among completed journeys");
+    const el = table(["Department", "First viewers", "Reached cart", "Then purchased", "Mean to cart", "Mean to purchase", "Median to purchase"],
+      "Seven-day stage counts and elapsed times among completed journeys");
     departments.forEach(cat => {
       const r = data.funnel.find(record => record.category === cat);
       const tr = newTableRow(el, capital(cat));
-      [count(r.viewers), count(r.carted), count(r.bought), r.mean_cart.toFixed(2) + " h", r.mean_purchase.toFixed(2) + " h"]
+      [count(r.viewers), count(r.carted), count(r.bought), r.mean_cart.toFixed(2) + " h", r.mean_purchase.toFixed(2) + " h",
+        Math.floor(r.median_purchase_seconds / 60) + "m " + Math.round(r.median_purchase_seconds % 60) + "s"]
         .forEach(value => { tr.insertCell().textContent = value; });
     });
     byId("funnel-table").replaceChildren(el);
