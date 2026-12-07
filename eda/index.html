@@ -37,7 +37,7 @@
           a full year.
         </p>
         <span class="coverage-bottom"
-          >31 exploratory views · no row sampling</span
+          >38 exploratory views · no row sampling</span
         >
       </aside>
     </div>
@@ -134,6 +134,15 @@
         <summary>Method, source provenance and reproducibility</summary>
         <div id="source-detail"></div>
         <p>
+          Seven-day journey views use first recorded view cohorts with seven
+          complete days of follow-up. Their month filter means entry month.
+          Prices come from the entry view; exact-product purchases are tracked
+          separately from category-level outcomes. Same-second ordering remains
+          unresolved. Sensitivity comparisons restrict these original cohorts
+          without shifting entry times. See the analysis code for full
+          definitions.
+        </p>
+        <p>
           Design framework: Munzner (2014),
           <em>Visualization Analysis and Design</em>. Every card identifies what
           is represented, why the comparison matters and how the encoding
@@ -170,6 +179,8 @@
     >
     <script src="../assets/d3.v7.9.0.min.js"></script>
     <script src="data/eda.js"></script>
+    <script src="data/journeys.js"></script>
+    <script src="journey-views.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

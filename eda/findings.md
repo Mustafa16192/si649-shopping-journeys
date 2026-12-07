@@ -12,7 +12,13 @@ These are descriptive findings from all seven author-provided monthly archives, 
 
 5. **A visit can be followed by activity months later.** Among the 3,022,290 IDs first observed in October, 1,401,758, or 46.4%, appear in November, and 719,230, or 23.8%, appear in April. By the end of April, 777,335, or 25.7%, have a recorded purchase at some point in the available files. These are first-observed cohorts, not confirmed newly acquired customers. See People and cohorts, views 23 and 26. Later cohorts have shorter follow-up and must be compared at matching observed ages.
 
-All counts and denominators are available in the dashboard's CSV exports and [aggregate bundle](data/eda.json). The source notes and reproducible processing steps are in [README.md](README.md).
+6. **Most first-view users have no purchase recorded within seven days, while buyers have a very skewed wait.** Across the available files, 995,707 of 15,069,247 eligible first-view users, or 6.6%, purchase within a complete seven-day follow-up window. Among those buyers, the median elapsed time is 9.3 minutes and the mean is 18.69 hours. Of those same buyers, 665,545, or 66.8%, purchase within the first hour; 206,629, or 20.8%, first purchase after 24 hours. These are elapsed times from the first view in these files, not active browsing time or necessarily the start of a person's shopping process. Views 32 and 33 let readers compare equal follow-up windows and switch between all-viewer and buyers-only denominators.
+
+7. **An initial-session-only measure misses a substantial share of observed buyers.** Among 995,595 seven-day buyers with an unambiguous initial session ID, 413,019, or 41.5%, have no purchase recorded under that initial ID during the window. View 34 compares both measures on the same 15,042,008 eligible users with unambiguous initial IDs. View 35 separately counts session IDs through the first purchase and reports missing-ID exclusions. IDs do not establish distinct physical visits, and these comparisons do not estimate the causal effect of returning.
+
+8. **Quality restrictions change the population enough to matter.** Applying all the displayed data-quality restrictions together retains 3,272,483 first-view users, or 21.7% of the baseline cohort, with a seven-day purchase reach of 5.2%, versus 6.6% for the baseline. The combined conditions require known and stable entry-product labels, an unambiguous initial session lasting at most 24 observed hours, and no flagged recording date in the follow-up window. View 38 exposes the retained counts and each individual rule. The difference is a comparison of selected populations, not proof that one rate is the corrected truth.
+
+All counts and denominators are available in the dashboard's CSV exports, the [original aggregate bundle](data/eda.json), and the [seven-day journey bundle](data/journeys.json). The source notes and reproducible processing steps are in [README.md](README.md).
 
 ## Sources
 

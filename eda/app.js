@@ -2,7 +2,8 @@
 "use strict";
 (() => {
   const D = window.EDA_DATA;
-  if (!D) {
+  const J = window.JOURNEY_DATA;
+  if (!D || !J || !window.registerJourneyViews) {
     document.querySelector("#status").textContent =
       "The aggregate data did not load. Reload the page or open the complete dashboard folder.";
     return;
@@ -16,6 +17,11 @@
     mix: "share",
     brand: "purchases",
     duration: "log",
+    journeyCompare: "none",
+    journeyDenominator: "viewers",
+    journeyHorizon: "week",
+    journeyTransitions: "share",
+    journeySensitivity: "reach",
   };
   const colors = [
     "#286b76",
@@ -188,6 +194,13 @@
         "Inspect missing labels, recording differences and identifiers before turning patterns into claims.",
     },
   ];
+  sections.push({
+    id: "journeys",
+    title: "What happens after the first view?",
+    label: "Seven-day journeys",
+    intro:
+      "Compare journeys with seven full days of follow-up. Focus month means the month of first observed view. These are recorded journeys, not confirmed first-ever visits.",
+  });
   const cards = [];
   function el(tag, cls, text) {
     const e = document.createElement(tag);
@@ -438,7 +451,13 @@
     series,
     xLabel,
     yLabel,
-    { date = false, percent = false, domain = null, height = 330 } = {},
+    {
+      date = false,
+      dateFormat = "%b %d",
+      percent = false,
+      domain = null,
+      height = 330,
+    } = {},
   ) {
     const values = series
       .flatMap((d) => d.values)
@@ -478,7 +497,7 @@
         d3
           .axisBottom(x)
           .ticks(Math.max(3, Math.floor(width / 120)))
-          .tickFormat(date ? d3.utcFormat("%b %d") : d3.format("~g")),
+          .tickFormat(date ? d3.utcFormat(dateFormat) : d3.format("~g")),
       );
     series.forEach((srs, i) => {
       const col = srs.color || colors[i % colors.length];
@@ -2294,15 +2313,88 @@
     { scope: () => month(state.period) + " · all categories", wide: true },
   );
 
+  window.registerJourneyViews({
+    J,
+    D,
+    state,
+    add,
+    svg,
+    axText,
+    legend,
+    readout,
+    caveat,
+    table,
+    empty,
+    lines,
+    bars,
+    heat,
+    controls,
+    render,
+    month,
+    title,
+    n,
+    pct,
+    dec,
+    ratio,
+    colors,
+  });
+
   function render() {
     const s = summary();
+    const j = J.summary.find(
+      (r) => r.period === state.period && r.category === state.category,
+    );
+    const cover = J.coverage.find(
+      (r) => r.period === state.period && r.category === state.category,
+    );
+    const stats =
+      state.section === "journeys"
+        ? [
+            [
+              "Eligible first-view users",
+              n(j?.viewers || 0),
+              "Seven complete days of follow-up",
+            ],
+            [
+              "Seven-day buyers",
+              n(j?.buyers || 0),
+              "Recorded purchase in the chosen scope",
+            ],
+            [
+              "Seven-day purchase reach",
+              pct(ratio(j?.buyers, j?.viewers)),
+              "Buyers / eligible first-view users",
+            ],
+            [
+              "Late entries excluded",
+              n((cover?.first_viewers || 0) - (cover?.eligible || 0)),
+              "Insufficient follow-up before May 1",
+            ],
+          ]
+        : [
+            [
+              "Recorded events",
+              n(s.events),
+              "Repeated interactions are retained",
+            ],
+            [
+              "Distinct active users",
+              n(s.users),
+              "Within this period and category",
+            ],
+            [
+              "Recorded buyers",
+              n(s.buyers),
+              "Distinct IDs with a purchase event",
+            ],
+            [
+              "Buyer reach",
+              pct(ratio(s.buyers, s.users)),
+              "Buyers / active users",
+            ],
+          ];
     $("#metrics").replaceChildren();
-    for (const [label, value, note] of [
-      ["Recorded events", n(s.events), "Repeated interactions are retained"],
-      ["Distinct active users", n(s.users), "Within this period and category"],
-      ["Recorded buyers", n(s.buyers), "Distinct IDs with a purchase event"],
-      ["Buyer reach", pct(ratio(s.buyers, s.users)), "Buyers / active users"],
-    ]) {
+    for (const [label, value, note] of stats) {
       const div = el("div", "metric");
       div.append(
         el("span", "", label),
@@ -2316,11 +2408,11 @@
       active?.title || "The complete exploratory atlas";
     $("#section-intro").textContent =
       active?.intro ||
-      "All 31 views, with their measurement definitions, design rationale and data tables. Each view states its filter scope.";
+      "All views, with their measurement definitions, design rationale and data tables. Each view states its filter scope.";
     $("#section-count").textContent =
       state.section === "all"
-        ? "31 VIEWS · WHAT / WHY / HOW"
-        : `${String(sections.indexOf(active) + 1).padStart(2, "0")} / 07 · ${cards.filter((c) => c.section === state.section).length} VIEWS`;
+        ? `${cards.length} VIEWS · WHAT / WHY / HOW`
+        : `${String(sections.indexOf(active) + 1).padStart(2, "0")} / ${String(sections.length).padStart(2, "0")} · ${cards.filter((c) => c.section === state.section).length} VIEWS`;
     $("#sections")
       .querySelectorAll("button")
       .forEach((b) =>
@@ -2344,7 +2436,7 @@
       createCard(card);
     }
     $("#status").textContent =
-      `Showing ${state.section === "all" ? 31 : cards.filter((c) => c.section === state.section).length} views. Focus: ${month(state.period)}, ${title(state.category)}. Each chart states its own scope.`;
+      `Showing ${state.section === "all" ? cards.length : cards.filter((c) => c.section === state.section).length} views. Focus: ${month(state.period)}, ${title(state.category)}. Each chart states its own scope.`;
     document.documentElement.dataset.ready = "true";
   }
   for (const m of D.months) {
@@ -2366,7 +2458,7 @@
         "span",
         "",
         section.id === "all"
-          ? "31"
+          ? String(cards.length)
           : String(cards.filter((c) => c.section === section.id).length),
       ),
     );
