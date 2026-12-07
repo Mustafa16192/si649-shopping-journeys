@@ -23,6 +23,7 @@ def check(url, screenshots):
         page.goto(url, wait_until="networkidle")
         page.wait_for_selector('html[data-ready="true"]')
         assert page.locator("figure").count() == 3
+        assert "9 minutes 35 seconds" in page.locator("#first-view").inner_text()
         assert page.locator("#hero-dots .on").count() == 55
         assert page.locator("#action-0 strong").inner_text() == "54.9%"
         assert "127,172" in page.locator("#branch-readout").inner_text()
@@ -95,9 +96,13 @@ def check(url, screenshots):
         assert static.locator("#intro-chart .bar-label").count() == 4
         assert static.locator("#branches path").count() == 6
         assert static.locator("#strips .strip").count() == 2
-        page.goto(page.locator(".mast a").last.evaluate("a => a.href"), wait_until="networkidle")
+        response = page.goto(page.locator(".mast a").last.evaluate("a => a.href"), wait_until="networkidle")
+        assert not response or response.ok, ("Atlas HTTP status", response.status)
         page.wait_for_selector('html[data-ready="true"]')
         assert page.locator("#v01").count()
+        back = page.get_by_role("link", name="Read the article", exact=False).first
+        back.click()
+        page.wait_for_selector("#funnel-figure")
         browser.close()
     print("Passed article controls, all 112 branch/month/department outcomes, responsive layouts, static fallbacks and atlas link.", url)
 
