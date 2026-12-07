@@ -3,7 +3,10 @@
 (() => {
   const data = JSON.parse(document.getElementById("article-data").textContent);
   const departments = ["furniture", "electronics"];
-  const colors = { furniture: "#156256", electronics: "#954129" };
+  const categories = data.funnel.map(r => r.category);
+  const seriesClass = cat => departments.indexOf(cat) === 0 ? "series-primary" : "series-comparison";
+  const seriesColor = cat => departments.indexOf(cat) === 0 ? "#156256" : "#954129";
+  let funnelMode = "reach";
   const pathNames = new Map([
     ["Viewed carted item", "Viewed the carted item"],
     ["Purchase", "Purchased an item"],
@@ -19,7 +22,7 @@
   const byId = id => document.getElementById(id);
   const count = n => n.toLocaleString("en-US");
   const percent = (n, total) => total ? (100 * n / total).toFixed(1) + "%" : "n/a";
-  const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const capital = s => s === "Unknown" ? "Missing category" : (s.charAt(0).toUpperCase() + s.slice(1)).replaceAll("_", " ");
   const formatMonth = new Intl.DateTimeFormat("en-US", {month: "short", year: "numeric", timeZone: "UTC"});
   const monthName = p => p === "All" ? "All seven months" : formatMonth.format(new Date(p + "-01T00:00:00Z"));
   let currentPath = "Viewed carted item";
@@ -45,7 +48,7 @@
     const key = node("div", "key");
     for (const cat of departments) {
       const label = node("span");
-      label.append(node("i", cat), document.createTextNode(capital(cat)));
+      label.append(node("i", seriesClass(cat)), document.createTextNode(capital(cat)));
       key.append(label);
     }
     return key;
@@ -71,11 +74,13 @@
   }
 
   function drawFunnel(mode) {
+    funnelMode = mode;
     const host = byId("intro-chart");
     host.replaceChildren();
     for (const key of ["reach", "time"]) byId(key).setAttribute("aria-pressed", String(key === mode));
     const byDepartment = departments.map(cat => data.funnel.find(r => r.category === cat));
     if (mode === "reach") {
+      const maxReach = Math.max(120, ...byDepartment.map(r => 40 * Math.ceil(25 * r.carted / r.viewers)));
       byId("intro-scope").textContent = "Out of every 1,000 first-view shoppers in each department, how many reached each step within seven days?";
       host.append(departmentKey());
       for (const [field, label] of [["carted", "Reached cart"], ["bought", "Then purchased"]]) {
@@ -85,8 +90,8 @@
         for (const r of byDepartment) {
           const value = r[field] * 1000 / r.viewers;
           const line = node("div", "reach-line");
-          const bar = node("div", "reach-bar " + r.category);
-          bar.style.width = value / 120 * 100 + "%";
+          const bar = node("div", "reach-bar " + seriesClass(r.category));
+          bar.style.width = value / maxReach * 100 + "%";
           const exact = capital(r.category) + ", " + label.toLowerCase() + ", " + Math.round(value) + " per 1,000 viewers";
           line.setAttribute("role", "img");
           line.setAttribute("aria-label", exact);
@@ -98,18 +103,19 @@
         stage.append(bars);
         host.append(stage);
       }
-      host.append(axis(["0", "30", "60", "90", "120"], "reach-axis"));
+      host.append(axis([0, 1, 2, 3, 4].map(i => i * maxReach / 4), "reach-axis"));
       byId("intro-note").textContent = "Both stages use the original viewers as their base. A purchase here follows a cart in the same department. The products can differ.";
     } else {
       byId("intro-scope").textContent = "Average elapsed hours from the first category view among shoppers who completed the three steps in order within seven days.";
+      const maxHours = Math.max(18, ...byDepartment.map(r => 6 * Math.ceil(r.mean_purchase / 6)));
       for (const r of byDepartment) {
         const band = node("div", "time-row");
         const label = node("strong", "", capital(r.category));
         label.append(node("small", "", count(r.bought) + " buyers"));
         const rail = node("div", "time-rail");
-        rail.style.color = colors[r.category];
+        rail.style.color = seriesColor(r.category);
         const track = node("div", "time-track");
-        track.style.width = 100 * r.mean_purchase / 18 + "%";
+        track.style.width = 100 * r.mean_purchase / maxHours + "%";
         rail.append(track);
         for (const [token, hours, text] of [
           ["start", 0, "View 0"],
@@ -117,14 +123,14 @@
           ["purchase", r.mean_purchase, "Purchase " + r.mean_purchase.toFixed(2) + " h"]
         ]) {
           const pin = node("span", "time-pin " + token);
-          pin.style.left = 100 * hours / 18 + "%";
+          pin.style.left = 100 * hours / maxHours + "%";
           pin.append(node("span", "", text));
           rail.append(pin);
         }
         band.append(label, rail);
         host.append(band);
       }
-      host.append(axis(["0 h", "6 h", "12 h", "18 h"], "time-axis"));
+      host.append(axis([0, 1, 2, 3].map(i => i * maxHours / 3 + " h"), "time-axis"));
       byId("intro-note").textContent = "The same completers contribute to each landmark within a department. Elapsed time includes time between visits.";
     }
   }
@@ -149,7 +155,7 @@
       return;
     }
     const header = node("div", "month-head");
-    ["Entry", "Share of carts (0–100%)", "Furniture", "Electronics"].forEach(name => header.append(node("span", "", name)));
+    ["Entry", "Share of carts (0–100%)", ...departments.map(capital)].forEach(name => header.append(node("span", "", name)));
     host.append(header);
     for (const m of months) {
       const button = node("button", "month-row");
@@ -157,21 +163,25 @@
       button.setAttribute("aria-pressed", String(m === period));
       const track = node("span", "month-track");
       track.setAttribute("aria-hidden", "true");
-      const values = departments.map(cat => 100 * row(cat, m, currentPath).n / row(cat, m, "All").n);
+      const values = departments.map(cat => {
+        const total = row(cat, m, "All").n;
+        return total ? 100 * row(cat, m, currentPath).n / total : null;
+      });
+      const shown = values.map(v => v === null ? "n/a" : v.toFixed(1) + "%");
       const connector = node("i", "month-line");
       connector.style.left = Math.min(...values) + "%";
       connector.style.width = Math.abs(values[0] - values[1]) + "%";
-      track.append(connector);
+      if (values.every(v => v !== null)) track.append(connector);
       for (const [i, cat] of departments.entries()) {
-        const point = node("i", "month-point " + cat);
+        if (values[i] === null) continue;
+        const point = node("i", "month-point " + seriesClass(cat));
         point.style.left = values[i] + "%";
         track.append(point);
       }
-      button.append(node("span", "", monthName(m)), track, ...values.map(v => node("span", "", v.toFixed(1) + "%")));
-      button.setAttribute("aria-label", monthName(m) + ", furniture " + values[0].toFixed(1) + "%, electronics " + values[1].toFixed(1) + "%. Filter to this month.");
+      button.append(node("span", "", monthName(m)), track, ...shown.map(value => node("span", "", value)));
+      button.setAttribute("aria-label", monthName(m) + ", " + departments.map((cat, i) => capital(cat) + " " + shown[i]).join(", ") + ". Filter to this month.");
       button.onclick = () => {
-        byId("entry").value = m;
-        drawLinked();
+        choosePeriod(m);
         host.querySelector('[data-month="' + m + '"]').focus({preventScroll: true});
       };
       host.append(button);
@@ -229,32 +239,71 @@
       const dest = 48 * i + 24 - w / 2;
       // Keep each ribbon's thickness proportional from source to destination.
       const d = ["M", 3, start, "C", 125, start, 135, dest, 260, dest, "v", w, "C", 135, dest + w, 125, start + w, 3, start + w, "Z"].join(" ");
-      svgMark(svg, "path", { d, fill: path === currentPath ? colors[cat] : "#bccdc3" });
+      svgMark(svg, "path", { d, fill: path === currentPath ? seriesColor(cat) : "#bccdc3" });
       start += w;
       const button = byId("action-" + i);
       button.setAttribute("aria-pressed", String(path === currentPath));
       button.lastElementChild.textContent = percent(branch.n, total);
     });
-    svgMark(svg, "rect", {x: 0, y: (288 - width) / 2, width: 4, height: width, fill: colors[cat]});
+    svgMark(svg, "rect", {x: 0, y: (288 - width) / 2, width: 4, height: width, fill: seriesColor(cat)});
     let text = "The outcome chart now follows all qualifying first carts in each department.";
     if (currentPath !== "All") {
       const branch = row(cat, period, currentPath);
       const other = departments.find(d => d !== cat);
-      text = count(branch.n) + " of " + count(total) + " qualifying " + cat + " carts followed this branch (" + percent(branch.n, total) + ").";
+      text = count(branch.n) + " of " + count(total) + " qualifying carts in " + capital(cat) + " followed this branch (" + percent(branch.n, total) + ").";
       if (currentPath === "Viewed carted item" && branch.median_next !== null) {
         text += " Median time to the next view was " + Math.round(3600 * branch.median_next) + " seconds.";
       }
-      text += " In " + other + ", " + percent(row(other, period, currentPath).n, row(other, period, "All").n) + " followed the same branch.";
+      text += " In " + capital(other) + ", " + percent(row(other, period, currentPath).n, row(other, period, "All").n) + " followed the same branch.";
     }
     byId("branch-readout").textContent = text;
     drawMonthly(period);
     drawOutcomes(period);
   }
 
+  function chooseDepartment(slot, category) {
+    const previous = departments[slot];
+    if (departments[1 - slot] === category) departments[1 - slot] = previous;
+    departments[slot] = category;
+    for (const select of document.querySelectorAll("select[data-pair]")) {
+      select.value = departments[Number(select.dataset.pair)];
+    }
+    drawPriority();
+    drawLinked();
+    drawFunnel(funnelMode);
+    funnelTable();
+  }
+
+  function drawDepartmentRanking(period) {
+    const host = byId("department-ranking");
+    host.replaceChildren();
+    const entries = categories.map(category => {
+      const path = row(category, period, "Viewed carted item");
+      return {category, count: path.n - path.buyers};
+    }).sort((a,b) => b.count - a.count || a.category.localeCompare(b.category));
+    const maximum = entries[0].count;
+    for (const e of entries) {
+      const button = node("button", "ranking-row");
+      button.setAttribute("aria-pressed", String(e.category === departments[0]));
+      const track = node("span", "ranking-track");
+      track.setAttribute("aria-hidden", "true");
+      const bar = node("i");
+      bar.style.width = (maximum ? 100 * e.count / maximum : 0) + "%";
+      track.append(bar);
+      button.append(node("span", "", capital(e.category)), track, node("strong", "", count(e.count)));
+      button.onclick = () => {
+        chooseDepartment(0, e.category);
+        byId("priority-dept").focus({preventScroll: true});
+      };
+      host.append(button);
+    }
+  }
+
   // Each qualifying first cart appears in exactly one branch.
   function drawPriority() {
     const cat = byId("priority-dept").value;
     const period = byId("priority-month").value;
+    drawDepartmentRanking(period);
     const sort = byId("priority-sort").value;
     const total = row(cat, period, "All");
     const withoutPurchase = total.n - total.buyers;
@@ -299,13 +348,17 @@
       rate.append(node("small", "", "of " + count(item.base) + " shoppers"));
     }
     byId("priority-chart").replaceChildren(el);
+    if (!withoutPurchase) {
+      byId("priority-readout").textContent = total.n ? "Every shopper in this selection had a purchase recorded within seven days." : "No qualifying first carts were recorded in this department and month.";
+      return;
+    }
     const comparisonDept = departments.find(other => other !== cat);
     const comparisonPath = row(comparisonDept, period, largest.path);
     const comparisonBase = row(comparisonDept, period, "All");
     const comparisonCount = comparisonPath.n - comparisonPath.buyers;
     byId("priority-readout").textContent = monthName(period) + " · " + capital(cat) + ". Of " + count(withoutPurchase)
       + " shoppers with no purchase recorded, " + count(largest.n) + " (" + percent(largest.n, withoutPurchase)
-      + ") followed the “" + largest.label + "” path. In " + comparisonDept + ", the same path accounts for "
+      + ") followed the “" + largest.label + "” path. In " + capital(comparisonDept) + ", the same path accounts for "
       + count(comparisonCount) + " shoppers (" + percent(comparisonCount, comparisonBase.n - comparisonBase.buyers)
       + " of that department’s no-purchase group).";
   }
@@ -331,12 +384,25 @@
   byId("origin").onclick = () => { currentPath = "All"; drawLinked(); };
   byId("reach").onclick = () => drawFunnel("reach");
   byId("time").onclick = () => drawFunnel("time");
-  byId("department").onchange = byId("entry").onchange = drawLinked;
+  function choosePeriod(period) {
+    byId("entry").value = byId("priority-month").value = period;
+    drawPriority();
+    drawLinked();
+  }
+  byId("entry").onchange = () => choosePeriod(byId("entry").value);
   byId("outcome-action").onchange = () => { currentPath = options.value; drawLinked(); };
-  byId("outcome-month").onchange = () => { byId("entry").value = byId("outcome-month").value; drawLinked(); };
+  byId("outcome-month").onchange = () => choosePeriod(byId("outcome-month").value);
   // The build pre-renders the default state and disables its controls for offline, script-free reading.
   document.querySelectorAll("button:disabled, select:disabled").forEach(el => { el.disabled = false; });
-  for (const id of ["priority-dept", "priority-month", "priority-sort"]) byId(id).onchange = drawPriority;
+  const sortedCategories = [...categories].sort((a,b) => (a === "Unknown") - (b === "Unknown") || capital(a).localeCompare(capital(b)));
+  for (const select of document.querySelectorAll("select[data-pair]")) {
+    const slot = Number(select.dataset.pair);
+    select.replaceChildren(...sortedCategories.map(cat => new Option(capital(cat), cat)));
+    select.value = departments[slot];
+    select.onchange = () => chooseDepartment(slot, select.value);
+  }
+  byId("priority-month").onchange = () => choosePeriod(byId("priority-month").value);
+  byId("priority-sort").onchange = drawPriority;
   drawPriority();
   funnelTable();
   drawFunnel("reach");

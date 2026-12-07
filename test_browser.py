@@ -28,6 +28,22 @@ def check(url, screenshots):
         assert page.locator("#action-0 strong").inner_text() == "54.9%"
         assert "127,172" in page.locator("#branch-readout").inner_text()
         assert "25,462" in page.locator("#counts").inner_text()
+        categories = {r["category"] for r in data["coverage"]}
+        for control in page.locator("select[data-pair]").all():
+            assert set(control.locator("option").evaluate_all("els=>els.map(e=>e.value)")) == categories
+        ranking = page.locator("#department-ranking .ranking-row")
+        assert ranking.count() == len(categories)
+        assert ranking.first.inner_text().split() == ["Construction", "390,524"]
+        ranking.first.click()
+        assert page.locator("#department").input_value() == "construction"
+        page.select_option('#flow-figure select[data-pair="1"]', 'Unknown')
+        assert "Missing category" in page.locator("#counts").inner_text()
+        page.click("#time")
+        assert "Construction" in page.locator("#intro-chart").inner_text()
+        page.select_option("#priority-dept", "Unknown")
+        assert page.locator('#flow-figure select[data-pair="1"]').input_value() == "construction"
+        page.reload(wait_until="networkidle")
+        page.wait_for_selector('html[data-ready="true"]')
         priority = page.locator("#priority-chart tbody tr")
         assert priority.first.locator("a").inner_text() == "Viewed the carted item"
         assert "83,541" in priority.first.inner_text()
@@ -108,6 +124,7 @@ def check(url, screenshots):
         assert "25,462" in static.locator("#counts").inner_text()
         assert static.locator("#time").is_disabled()
         assert static.locator("#intro-chart .bar-label").count() == 4
+        assert static.locator("#department-ranking .ranking-row").count() == 14
         assert static.locator("#branches path").count() == 6
         assert static.locator("#strips .strip").count() == 2
         response = page.goto(page.locator(".mast a").last.evaluate("a => a.href"), wait_until="networkidle")

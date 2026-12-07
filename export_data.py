@@ -7,7 +7,6 @@ from pathlib import Path
 import duckdb
 
 ROOT = Path(__file__).resolve().parent
-CATEGORIES = ("electronics", "furniture")
 MONTHS = [date(2019, month, 1) for month in (10, 11, 12)] + [
     date(2020, month, 1) for month in (1, 2, 3, 4)
 ]
@@ -29,8 +28,8 @@ def funnel_rows(database):
                    avg(cart_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_cart,
                    avg(delay_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_purchase,
                    median(delay_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) median_purchase_seconds
-            FROM j_metrics WHERE category IN (?, ?) GROUP BY category ORDER BY category
-        """, CATEGORIES)
+            FROM j_metrics WHERE category <> 'All' GROUP BY category ORDER BY category
+        """)
 
 
 def cart_paths(con, events, end):
@@ -38,10 +37,10 @@ def cart_paths(con, events, end):
     con.from_parquet([str(path) for _, path in events]).create_view("all_events", replace=True)
     con.execute("""
         CREATE TEMP TABLE anchors AS
-        SELECT user_id, split_part(category_code, '.', 1) category, min(ts) t
-        FROM all_events WHERE event_type='cart' AND split_part(category_code,'.',1) IN (?,?)
+        SELECT user_id, coalesce(nullif(split_part(category_code, '.', 1), ''), 'Unknown') category, min(ts) t
+        FROM all_events WHERE event_type='cart'
         GROUP BY user_id,category
-    """, CATEGORIES)
+    """)
     coverage = records(con, """
         SELECT category, count(*) first_carts, count(*) FILTER (WHERE t + INTERVAL '7 days' <= ?::TIMESTAMP) eligible
         FROM anchors GROUP BY category ORDER BY category

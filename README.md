@@ -1,8 +1,8 @@
 # What happens after “Add to cart”?
 
-Team 13’s SI 649 data journalism article follows furniture and electronics shoppers from a first product view to a first cart and the item purchased within a week. [Read the article](https://mustafa16192.github.io/si649-shopping-journeys/) · [Explore the 38-view data atlas](https://mustafa16192.github.io/si649-shopping-journeys/eda/).
+Team 13’s SI 649 data journalism article follows shoppers across all 13 recorded top-level departments, with a separate group for missing category labels, from a first product view to a first cart and the item purchased within a week. [Read the article](https://mustafa16192.github.io/si649-shopping-journeys/) · [Explore the 38-view data atlas](https://mustafa16192.github.io/si649-shopping-journeys/eda/).
 
-The opening research comparison ranks the six next-event paths by either the count of shoppers with no storewide purchase within seven days or their rate within each path. Select a month and department, then follow a path into its outcome breakdown. The classification describes observed journeys and supports choosing a usability study.
+The opening research comparison ranks the six next-event paths by either the count of shoppers with no storewide purchase within seven days or their rate within each path. The all-department ranking compares the same-item-view path across the store. Choose a focus department and a comparison department in any figure, then follow a path into its outcome breakdown. The classification describes observed journeys and supports choosing a usability study.
 
 ## Open the project
 

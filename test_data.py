@@ -60,7 +60,13 @@ def check_published():
     for f in data["funnel"]:
         assert f["viewers"] >= f["carted"] >= f["bought"] > 0
         assert 0 < f["mean_cart"] < f["mean_purchase"] < 168
-        assert f["median_purchase_seconds"] == {"electronics": 473, "furniture": 575}[f["category"]]
+        assert 0 < f["median_purchase_seconds"] < 168 * 3600
+        medians = {"electronics": 473, "furniture": 575}
+        if f["category"] in medians:
+            assert f["median_purchase_seconds"] == medians[f["category"]]
+    categories = {r["category"] for r in data["coverage"]}
+    assert len(categories) == 14 and "Unknown" in categories
+    assert categories == {r["category"] for r in rows} == {r["category"] for r in data["funnel"]}
     keys = {(r["category"], r["path"]): r for r in rows if r["period"] == "All"}
     audited = {"furniture": (231597, 114221, 127172, 43631, 25462), "electronics": (967958, 503576, 476278, 169660, 104160)}
     for cat, totals in audited.items():
@@ -72,4 +78,4 @@ def check_published():
 if __name__ == "__main__":
     check_calendar_boundary()
     check_published()
-    print("Validated both departments, every branch and month, and the cross-month calendar fixture.")
+    print("Validated all recorded departments, every branch and month, and the cross-month calendar fixture.")

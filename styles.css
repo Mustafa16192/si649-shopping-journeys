@@ -55,8 +55,8 @@ select {min-height:40px; background:white; border:1px solid #81958c; border-radi
 .key {display:flex; flex-wrap:wrap; gap:5px 22px; font-size:15px; color:var(--ink)}
 .key span {display:inline-flex; align-items:center; gap:7px}
 .key i {display:inline-block; width:13px; height:13px; border-radius:2px}
-.furniture, .outcome1 {background:var(--fern)}
-.electronics {background:var(--clay)}
+.series-primary, .outcome1 {background:var(--fern)}
+.series-comparison {background:var(--clay)}
 .outcome2 {background:var(--other)}
 .outcome3 {background:var(--unbought)}
 .stage {display:grid; grid-template-columns:145px 1fr; align-items:center; margin:15px 0; gap:10px; line-height:1.2}
@@ -98,7 +98,7 @@ select {min-height:40px; background:white; border:1px solid #81958c; border-radi
 .month-track {height:18px; position:relative}
 .month-line {position:absolute; top:8px; height:2px; background:#7d8c84}
 .month-point {position:absolute; top:4px; width:10px; height:10px; margin-left:-5px; border-radius:50%}
-.month-point.electronics {width:7px; height:7px; top:5.5px; margin-left:-3.5px; border-radius:0; box-shadow:0 0 0 1px var(--surface)}
+.month-point.series-comparison {width:7px; height:7px; top:5.5px; margin-left:-3.5px; border-radius:0; box-shadow:0 0 0 1px var(--surface)}
 .barline {margin:14px 0 18px}
 .barline strong {display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-weight:650; margin-bottom:4px}
 .strip {height:28px; display:flex; background:#f4f5f0; border-radius:3px; overflow:hidden}
@@ -169,3 +169,15 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 }
 
 .read-chart {display:inline-block; margin-top:12px; font-size:16px; font-weight:650}
+
+.pair-controls {margin-bottom:12px}
+#all-departments {margin-bottom:20px}
+.ranking-row {width:100%; display:grid; grid-template-columns:minmax(95px,.8fr) 2fr minmax(58px,.5fr); align-items:center; gap:9px; padding:4px 7px; background:transparent; border:0; border-bottom:1px solid var(--rule); text-align:left; font-size:15px; color:var(--ink)}
+.ranking-row[aria-pressed=true],.ranking-row:hover {background:var(--tint)}
+.ranking-row strong {text-align:right; font-variant-numeric:tabular-nums}
+.ranking-track {height:8px; background:#e9eee8}
+.ranking-track i {height:100%; display:block; background:var(--fern)}
+.month-head,.month-row {grid-template-columns:70px minmax(40px,1fr) minmax(66px,auto) minmax(80px,auto)}
+@media(max-width:600px) {.month-head,.month-row {grid-template-columns:51px minmax(28px,1fr) 62px 65px}}
+
+.priority .paths-heading {font-size:23px; margin:20px 0 3px}
