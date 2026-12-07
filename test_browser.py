@@ -54,7 +54,8 @@ def check(url, screenshots):
                     rate = 100 * lookup.get((cat, month, path), {"n": 0})["n"] / lookup[cat, month, "All"]["n"]
                     assert abs(points[j] - rate) < 0.0001 and labels[j] == f"{rate:.1f}%"
         page.select_option("#entry", "All")
-        assert "1.8 percentage points more common in Medicine" in page.locator("#largest-gap").inner_text()
+        page.click("#action-1")
+        assert "1.8 percentage points more common in Medicine" in page.locator("#selected-gap").inner_text()
         page.select_option("#department", "construction")
         page.select_option('#flow-figure select[data-pair="1"]', "Unknown")
         page.click("#time")
@@ -67,8 +68,8 @@ def check(url, screenshots):
         assert priority.first.locator("a").inner_text() == "Viewed the carted item"
         assert "83,541" in priority.first.inner_text()
         assert "71.2%" in page.locator("#priority-readout").inner_text()
-        page.select_option("#priority-sort", "rate")
-        assert priority.first.locator("a").inner_text() == "No later event"
+        assert priority.count() == page.locator("#priority-chart .priority-track").count() == 6
+        assert "by definition" in priority.filter(has_text="No later event").inner_text()
         page.select_option("#priority-dept", "electronics")
         page.select_option("#priority-month", "2019-12")
         priority.filter(has_text="Viewed another item").locator("a").click()
@@ -88,7 +89,8 @@ def check(url, screenshots):
             page.locator("#funnel-figure").screenshot(path=str(screenshots / "timeline.png"))
         page.click("#reach")
         assert page.locator("#intro-chart .bar-label").all_inner_texts() == ["1,000", "69", "30"]
-        page.locator("#months-detail summary").click()
+        assert page.locator("#months-detail").get_attribute("open") is not None
+        assert "67.6%" in page.locator('[data-month="2019-11"] .coverage-note').inner_text()
         page.locator('[data-month="2019-11"]').click()
         assert page.locator("#outcome-month").input_value() == "2019-11"
         assert page.locator("#action-0 .share-0").inner_text() == "60.7%"
@@ -101,24 +103,36 @@ def check(url, screenshots):
         for i, path in enumerate(PATHS):
             page.click(f"#action-{i}")
             assert page.locator("#outcome-action").input_value() == path
-        for month in ["All", *months]:
-            page.select_option("#outcome-month", month)
-            assert page.locator("#entry").input_value() == month
-            for path in ["All", *PATHS]:
-                page.select_option("#outcome-action", path)
-                for cat in CATS:
-                    page.select_option("#department", cat)
-                    entry = lookup.get((cat, month, path), {"n": 0, "buyers": 0, "same_buyers": 0})
-                    counts = [entry["same_buyers"], entry["buyers"] - entry["same_buyers"], entry["n"] - entry["buyers"]]
-                    cells = page.locator("#counts small").all_text_contents()
-                    assert cells == [f"{n:,} shoppers" for n in counts], (cat, month, path)
-        # A missing path has no denominator or drawable ribbons.
-        empty_cat, empty_month, empty_path = next((c, m, path) for c in sorted(categories) for m in months for path in PATHS if not lookup.get((c, m, path), {}).get("n"))
-        page.select_option("#department", empty_cat)
-        page.select_option("#entry", empty_month)
-        page.select_option("#outcome-action", empty_path)
-        assert page.locator("#outcome-ribbons path").count() == 0
-        assert page.locator("#counts strong").all_inner_texts() == ["n/a"] * 3
+        check_trees = page.evaluate("""() => {
+          const select = (id, value) => {
+            const control = document.getElementById(id);
+            control.value = value;
+            control.dispatchEvent(new Event('change'));
+          };
+          const options = id => Array.from(document.getElementById(id).options, o => o.value);
+          const trees = [];
+          for (const category of options('department')) {
+            select('department', category);
+            for (const month of options('entry')) {
+              select('entry', month);
+              for (const path of options('outcome-action')) {
+                select('outcome-action', path);
+                const nodes = Array.from(document.querySelectorAll('#counts li'));
+                trees.push([category, month, path, nodes.map(el=>Number(el.dataset.count)),
+                  nodes[3].querySelector('small').textContent]);
+              }
+            }
+          }
+          return trees;
+        }""")
+        assert len(check_trees) == len(categories) * (len(months) + 1) * (len(PATHS) + 1)
+        for cat, month, path, counts, label in check_trees:
+            r = lookup.get((cat, month, path), {"n": 0, "buyers": 0, "same_buyers": 0})
+            assert counts == [r["n"] - r["buyers"], r["buyers"], r["same_buyers"], r["buyers"] - r["same_buyers"]]
+            if r["buyers"]:
+                assert abs(float(label.split("%")[0]) - 100 * counts[3] / r["buyers"]) <= 0.050001
+            else:
+                assert "undefined" in label
         page.select_option("#department", "electronics")
         page.select_option("#entry", "All")
         page.locator("#action-0").press("Enter")
@@ -153,7 +167,7 @@ def check(url, screenshots):
         assert static.locator("#intro-chart .bar-label").count() == 3
         assert static.locator("#department-ranking .ranking-row").count() == 14
         assert static.locator("#actions .action-point").count() == 12
-        assert static.locator("#outcome-ribbons path").count() == 3
+        assert static.locator("#counts .tree-node").count() == 4
         response = page.goto(page.locator(".mast a").last.evaluate("a => a.href"), wait_until="networkidle")
         assert not response or response.ok, ("Atlas HTTP status", response.status)
         page.wait_for_selector('html[data-ready="true"]')
@@ -162,7 +176,7 @@ def check(url, screenshots):
         back.click()
         page.wait_for_selector("#funnel-figure")
         browser.close()
-    print("Passed article controls, all 112 branch/month/department outcomes, responsive layouts, static fallbacks and atlas link.", url)
+    print("Passed article controls, all 784 department/month/path outcome trees, responsive layouts, static fallbacks and atlas link.", url)
 
 
 if __name__ == "__main__":

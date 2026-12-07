@@ -71,6 +71,9 @@
     host.replaceChildren();
     for (const key of ["reach", "time"]) byId(key).setAttribute("aria-pressed", String(key === mode));
     const r = data.funnel.find(record => record.category === departments[0]);
+    const medianSeconds = Math.round(r.median_purchase_seconds);
+    byId("timing-summary").textContent = "Among " + count(r.bought) + " shoppers who finished, median time to purchase was " +
+      Math.floor(medianSeconds / 60) + "m " + medianSeconds % 60 + "s. Mean time was " + r.mean_purchase.toFixed(2) + " hours.";
     if (mode === "reach") {
       byId("intro-scope").textContent = capital(r.category) + " · All seven months. Follow 1,000 first-view shoppers for seven days.";
       for (const [field, label] of [["viewers", "First view"], ["carted", "Reached cart"], ["bought", "Then purchased"]]) {
@@ -157,8 +160,16 @@
         point.style.left = values[i] + "%";
         track.append(point);
       }
-      button.append(node("span", "", monthName(m)), track, ...shown.map(value => node("span", "", value)));
-      button.setAttribute("aria-label", monthName(m) + ", " + departments.map((cat, i) => capital(cat) + " " + shown[i]).join(", ") + ". Filter to this month.");
+      button.append(node("span", "", monthName(m)), track);
+      departments.forEach((cat, i) => {
+        const cell = node("span", "", shown[i]);
+        cell.append(node("small", "", count(row(cat, m, "All").n) + " carts"));
+        button.append(cell);
+      });
+      button.append(node("small", "coverage-note", "Storewide category label coverage: " +
+        (100 * data.categoryLabelCoverage[m]).toFixed(1) + "%"));
+      button.setAttribute("aria-label", monthName(m) + ". " + departments.map((cat, i) => capital(cat) + " " +
+        shown[i] + " of " + count(row(cat, m, "All").n) + " carts").join(", ") + ". " + button.lastChild.textContent + ". Select month.");
       button.onclick = () => {
         choosePeriod(m);
         host.querySelector('[data-month="' + m + '"]').focus({preventScroll: true});
@@ -178,34 +189,27 @@
     const source = byId("trace-source");
     source.replaceChildren(node("strong", "", count(r.n) + " shoppers"),
       node("span", "", currentPath === "All" ? "All qualifying first carts" : "Next action: " + pathNames.get(currentPath)));
-    const ribbons = byId("outcome-ribbons");
-    const labels = byId("counts");
-    ribbons.replaceChildren();
-    labels.replaceChildren();
-    // Stack the source bands once. Keep their thickness constant as they fan out.
-    const bandHeight = 48;
-    let sourceY = (192 - bandHeight) / 2;
-    const outcomes = [
-      ["Bought the carted item", r.same_buyers],
-      ["Bought only other items", r.buyers - r.same_buyers],
-      ["No recorded purchase", r.n - r.buyers]
-    ];
-    outcomes.forEach(([label, value], i) => {
-      const height = r.n ? bandHeight * value / r.n : 0;
-      const endY = 32 + 64 * i - height / 2;
-      if (height > 0) {
-        const ribbon = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        const bottom = sourceY + height;
-        ribbon.setAttribute("d", "M0 " + sourceY + " C95 " + sourceY + " 105 " + endY + " 200 " + endY +
-          " v" + height + " C105 " + (endY + height) + " 95 " + bottom + " 0 " + bottom + " Z");
-        ribbon.setAttribute("class", "outcome" + (i + 1));
-        ribbons.append(ribbon);
-        sourceY = bottom;
-      }
-      const end = node("div", "trace-end");
-      end.append(node("span", "", label), node("strong", "", percent(value, r.n)), node("small", "", count(value) + " shoppers"));
-      labels.append(end);
-    });
+    const host = byId("counts");
+    host.replaceChildren();
+    function branch(label, value, base, unit) {
+      const item = node("li", "tree-node");
+      item.append(node("span", "tree-label", label), node("strong", "", count(value)),
+        node("small", "", base ? percent(value, base) + " of " + unit : "Share undefined · no " + unit));
+      item.dataset.count = value;
+      return item;
+    }
+    const first = node("ul", "first-split");
+    const purchased = branch("Made a purchase", r.buyers, r.n, "selected shoppers");
+    const second = node("ul", "buyer-split");
+    second.append(branch("Bought the carted item", r.same_buyers, r.buyers, "buyers"),
+      branch("Bought only other items", r.buyers - r.same_buyers, r.buyers, "buyers"));
+    purchased.append(second);
+    first.append(branch("No recorded purchase", r.n - r.buyers, r.n, "selected shoppers"), purchased);
+    host.append(first);
+    byId("buyer-insight").textContent = r.buyers ? percent(r.buyers - r.same_buyers, r.buyers) +
+      " of buyers in this group bought only other items. Counting every purchase as a sale of the carted item would include these shoppers." :
+      "There were no buyers in this group, so a buyers-only percentage is undefined.";
+
   }
 
   function drawLinked() {
@@ -222,7 +226,7 @@
     byId("col-focus").textContent = names[0];
     byId("col-peer").textContent = names[1];
     byId("origin").setAttribute("aria-pressed", String(currentPath === "All"));
-    let widest = null;
+    let selectedDifference = null;
     Array.from(pathNames.entries()).forEach(([path, label], i) => {
       const branches = departments.map(cat => row(cat, period, path));
       const rates = branches.map((r, j) => totals[j] ? 100 * r.n / totals[j] : null);
@@ -231,7 +235,7 @@
       track.setAttribute("aria-hidden", "true");
       if (rates.every(v => v !== null)) {
         const difference = rates[0] - rates[1];
-        if (!widest || Math.abs(difference) > Math.abs(widest.difference)) widest = {label, difference};
+        if (path === currentPath) selectedDifference = difference;
         const bridge = node("i", "action-bridge");
         bridge.style.left = Math.min(...rates) + "%";
         bridge.style.width = Math.abs(difference) + "%";
@@ -249,14 +253,13 @@
       button.setAttribute("aria-pressed", String(path === currentPath));
       button.setAttribute("aria-label", label + ". " + names[0] + " " + shares[0] + ", " + names[1] + " " + shares[1] + ". Follow the " + names[0] + " group into Figure 4.");
     });
-    const note = byId("largest-gap");
-    note.replaceChildren();
-    if (widest) {
-      const gap = Math.abs(widest.difference);
-      const higher = names[widest.difference > 0 ? 0 : 1];
-      note.append(node("strong", "", "Largest gap. "), gap ? "“" + widest.label + "” was " +
-        (gap < 0.05 ? "less than 0.1" : gap.toFixed(1)) + (gap.toFixed(1) === "1.0" ? " percentage point" : " percentage points") + " more common in " + higher + "." :
-        "Both departments had the same share on every action.");
+    const note = byId("selected-gap");
+    note.hidden = selectedDifference === null;
+    if (!note.hidden) {
+      const magnitude = Math.abs(selectedDifference);
+      const gap = magnitude < 0.05 ? "under 0.1" : magnitude.toFixed(1);
+      note.textContent = pathNames.get(currentPath) + " · " + (magnitude === 0 ? "The shares were equal." :
+        gap + " percentage points more common in " + names[selectedDifference > 0 ? 0 : 1] + ".");
     }
     let text = "Figure 4 now follows all qualifying first carts in " + names[0] + ".";
     if (currentPath !== "All") {
@@ -319,18 +322,16 @@
     const cat = byId("priority-dept").value;
     const period = byId("priority-month").value;
     drawDepartmentRanking(period);
-    const sort = byId("priority-sort").value;
     const total = row(cat, period, "All");
     const withoutPurchase = total.n - total.buyers;
     const paths = Array.from(pathNames, ([path, label]) => {
       const r = row(cat, period, path);
       const n = r.n - r.buyers;
-      return {path, label, n, base: r.n, rate: r.n ? n / r.n : null};
+      return {path, label, n, base: r.n};
     });
     const byCount = (a, b) => b.n - a.n || a.label.localeCompare(b.label);
     paths.sort(byCount);
     const largest = paths[0];
-    if (sort === "rate") paths.sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || byCount(a, b));
     const el = table(["Next event", "Shoppers with no purchase", "No-purchase rate within path"],
       monthName(period) + " · " + capital(cat) + " · " + count(total.n) + " qualifying first carts");
     for (const item of paths) {
@@ -348,19 +349,16 @@
       tr.cells[0].append(link);
       const quant = tr.insertCell();
       const rate = tr.insertCell();
-      for (const [cell, label, fraction, color] of [
-        [quant, count(item.n), largest.n ? item.n / largest.n : 0, "volume"],
-        [rate, percent(item.n, item.base), item.rate ?? 0, "rate"]
-      ]) {
-        cell.append(node("strong", "", label));
-        const track = node("div", "priority-track");
-        track.setAttribute("aria-hidden", "true");
-        const bar = node("i", color);
-        bar.style.width = 100 * fraction + "%";
-        track.append(bar);
-        cell.append(track);
-      }
-      rate.append(node("small", "", "of " + count(item.base) + " shoppers"));
+      quant.append(node("strong", "", count(item.n)));
+      const track = node("div", "priority-track");
+      track.setAttribute("aria-hidden", "true");
+      const bar = node("i", "volume");
+      bar.style.width = (largest.n ? 100 * item.n / largest.n : 0) + "%";
+      track.append(bar);
+      quant.append(track);
+      rate.append(node("strong", "", percent(item.n, item.base)), node("small", "", "of " + count(item.base) + " shoppers"));
+      if (item.path === "No later event") rate.append(node("small", "", "No later event includes no purchase by definition."));
+      if (item.path === "Purchase") rate.append(node("small", "", "The next event was a purchase."));
     }
     byId("priority-chart").replaceChildren(el);
     if (!withoutPurchase) {
@@ -410,7 +408,6 @@
     select.onchange = () => chooseDepartment(slot, select.value);
   }
   byId("priority-month").onchange = () => choosePeriod(byId("priority-month").value);
-  byId("priority-sort").onchange = drawPriority;
   drawPriority();
   funnelTable();
   drawFunnel("reach");

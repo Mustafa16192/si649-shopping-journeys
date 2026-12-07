@@ -22,6 +22,12 @@ def render(root=ROOT):
     total = rows["furniture", "All", "All"]["n"]
     groups = [furniture["same_buyers"], furniture["buyers"] - furniture["same_buyers"], furniture["n"] - furniture["buyers"]]
     months = sorted({r["period"] for r in bundle["rows"]} - {"All"})
+    missing = json.loads((root / "eda/data/eda.json").read_text())["missingByEvent"]
+    bundle["categoryLabelCoverage"] = {}
+    for month in months:
+        records = [r for r in missing if r["period"] == month]
+        n = sum(r["n"] for r in records)
+        bundle["categoryLabelCoverage"][month] = (n - sum(r["missing_category"] for r in records)) / n
     options = ['<option value="All">All seven months</option>']
     for month in months:
         label = date.fromisoformat(month + "-01").strftime("%b %Y")
