@@ -1,6 +1,6 @@
 # Shopping behavior: exploratory dashboard
 
-A separate exploratory companion to the narrative article. The original article and its October-November calculations are preserved.
+A separate exploratory companion to the narrative article. The article follows furniture and electronics carts across the same seven months.
 
 ## Scope
 
@@ -56,7 +56,7 @@ The default private cache is `~/Library/Caches/si649-eda`. Override it with `--c
 | Data quality       |     5 | Missing fields, event-type count matrix, prices, label consistency, event-specific missingness                        |
 | Seven-day journeys |     7 | Purchase timing, mean/median, initial-session gap, sessions through purchase, transitions, viewed prices, sensitivity |
 
-The 38 views comprise 37 charts and one exact count matrix. Every view includes a what/why/how explanation and an exportable data table. Chart scope labels distinguish selected-period views from seven-month comparisons and all-category population views. [Evidence notes](findings.md) identify starting points for story development without changing the existing article.
+The 38 views comprise 37 charts and one exact count matrix. Every view includes a what/why/how explanation and an exportable data table. Chart scope labels distinguish selected-period views from seven-month comparisons and all-category population views. [Evidence notes](findings.md) identify starting points for story development for the article and further analysis.
 
 ## Seven-day journey definitions
 
@@ -75,7 +75,7 @@ A UTC date is flagged if it has at least 100,000 view events and fewer than 0.00
 
 `journeys.py` reads the existing private `eda.duckdb`, partitions expensive work by entry month, and retains resumable intermediate stages in a separate versioned cache. Transition calculations further partition by user hash, keeping every user's sequence intact. It does not sample the analysis. `validate_journeys.py` additionally reconstructs a deterministic slice of raw user histories independently in Python for verification. That verification slice is not the source of the published estimates. Change the pipeline version when changing definitions or source inputs; never reuse old checkpoints under different rules.
 
-The new aggregate exports are `data/journeys.json` and `data/journeys.js`. All event-level identifiers remain private. The original article and the first 31 dashboard views keep their existing definitions.
+The new aggregate exports are `data/journeys.json` and `data/journeys.js`. All event-level identifiers remain private. The dashboard defines its view-anchored journeys separately from the article’s cart-anchored follow-up.
 
 ## Verification
 

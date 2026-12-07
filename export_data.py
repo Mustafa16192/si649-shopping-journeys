@@ -1,105 +1,119 @@
-"""Export public aggregates from the previously validated, private cohort database."""
-from __future__ import annotations
+"""Build the article's anonymous aggregates from the companion EDA cache."""
 import argparse
-import csv
 import json
+from datetime import date
 from pathlib import Path
+
 import duckdb
 
-ROOT = Path(__file__).parent
-EVIDENCE = ROOT.parent / 'story-evidence' / 'results'
-DEFAULT_DB = Path('/Users/mustafa/Library/Caches/si649-narrative-evidence/analysis.duckdb')
+ROOT = Path(__file__).resolve().parent
+CATEGORIES = ("electronics", "furniture")
+MONTHS = [date(2019, month, 1) for month in (10, 11, 12)] + [
+    date(2020, month, 1) for month in (1, 2, 3, 4)
+]
 
 
-def bucket(seconds: int, width: int) -> int:
-    """Right-closed intervals: (0,width], (width,2*width], ... ."""
-    if seconds <= 0:
-        raise ValueError('Purchase must follow anchor.')
-    return (seconds - 1) // width
+def records(conn, sql, parameters=()):
+    result = conn.execute(sql, parameters)
+    columns = [field[0] for field in result.description]
+    return [dict(zip(columns, row)) for row in result.fetchall()]
 
 
-def validate(data):
-    assert len(data['categories']) == 5
-    for c in data['categories']:
-        assert c['initial'] + c['later'] == c['buyers']
-        assert 0 < c['buyers'] <= c['viewers']
-        assert len(c['hours']) == 168 and len(c['minutes']) == 60
-        assert all(isinstance(n, int) and n >= 0 for n in c['hours'] + c['minutes'])
-        assert sum(c['hours']) == c['buyers']
-        assert sum(c['minutes']) == c['hours'][0]
-        assert len(c['cumulative']) == 169 and c['cumulative'][0] == 0
-        assert c['cumulative'][-1] == c['buyers']
-        assert all(a <= b for a, b in zip(c['cumulative'], c['cumulative'][1:]))
-        assert c['cumulative'][24] == c['buyers24']
-        assert 0 < c['medianHours'] <= c['meanHours'] <= 168
-    text = json.dumps(data)
-    assert 'user_id' not in text and 'session_id' not in text
+def funnel_rows(database):
+    with duckdb.connect(str(database), read_only=True) as con:
+        return records(con, """
+            SELECT category, count(*) viewers,
+                   count(*) FILTER (WHERE first_cart > start_time AND
+                         (first_purchase IS NULL OR first_cart < first_purchase)) carted,
+                   count(*) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) bought,
+                   avg(cart_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_cart,
+                   avg(delay_seconds) FILTER (WHERE first_cart > start_time AND first_cart < first_purchase) / 3600 mean_purchase
+            FROM j_metrics WHERE category IN (?, ?) GROUP BY category ORDER BY category
+        """, CATEGORIES)
 
 
-def export(database):
-    con = duckdb.connect(str(database), read_only=True)
-    con.execute("SET memory_limit='512MB'")
-    con.execute('SET threads=2')
-    print('Reading cached cohorts; source events are not reprocessed.', flush=True)
-    bins = con.sql('''SELECT category,
-        CAST(floor((first_purchase-start_ts-1)/3600.0) AS INTEGER) AS hour_bin,
-        count(*) AS n FROM eligible WHERE first_purchase IS NOT NULL
-        GROUP BY category, hour_bin''').fetchall()
-    minutes = con.sql('''SELECT category,
-        CAST(floor((first_purchase-start_ts-1)/60.0) AS INTEGER) AS minute_bin,
-        count(*) AS n FROM eligible WHERE first_purchase-start_ts BETWEEN 1 AND 3600
-        GROUP BY category, minute_bin''').fetchall()
-    actual = con.sql('''SELECT category,count(*) AS viewers,count(initial_purchase) AS initial,
-        count(first_purchase) AS buyers,avg((first_purchase-start_ts)/3600.0) AS mean_hours,
-        median((first_purchase-start_ts)/3600.0) AS median_hours
-        FROM eligible GROUP BY category''').fetchall()
-    actual = {r[0]: r[1:] for r in actual}
-    con.close()
-    with (EVIDENCE / 'category_summary.csv').open() as f:
-        summary = list(csv.DictReader(f))
-    quality = json.loads((EVIDENCE / 'quality.json').read_text())
-    result = {'version': 1, 'source': 'REES46 / Kaggle', 'period': 'October–November 2019',
-              'followupHours': 168, 'rawEvents': 109950743,
-              'cohortPairs': quality['main_cohort_n'], 'excludedTies': quality['excluded_ambiguous_order'],
-              'definition': 'First observed valid user-category view, with seven complete days of follow-up; ambiguous ordering excluded.',
-              'categories': [], 'monthly': []}
-    for row in summary:
-        key = row['category']
-        c = {'id': key, 'label': key.capitalize(), 'viewers': int(row['cohort_n']),
-             'initial': int(row['buyers_initial']), 'buyers': int(row['buyers_7d']),
-             'buyers24': int(row['buyers_24h']), 'later': int(row['additional_later_buyers']),
-             'meanHours': float(row['mean_purchase_hours_7d']),
-             'medianHours': float(row['median_purchase_hours_7d']),
-             'hours': [0]*168, 'minutes': [0]*60}
-        a = actual[key]
-        assert a[:3] == (c['viewers'], c['initial'], c['buyers'])
-        assert abs(a[3]-c['meanHours']) < 1e-8 and abs(a[4]-c['medianHours']) < 1e-8
-        for category, i, n in bins:
-            if category == key:
-                assert 0 <= i < 168
-                c['hours'][i] = n
-        for category, i, n in minutes:
-            if category == key:
-                assert 0 <= i < 60
-                c['minutes'][i] = n
-        c['cumulative'] = [0]
-        for n in c['hours']:
-            c['cumulative'].append(c['cumulative'][-1]+n)
-        result['categories'].append(c)
-    with (EVIDENCE / 'monthly_summary.csv').open() as f:
-        for row in csv.DictReader(f):
-            result['monthly'].append({'category': row['category'], 'month': row['cohort_month'],
-                'buyers': int(row['buyers_7d']), 'later': int(row['additional_later_buyers'])})
-    validate(result)
-    destination = ROOT / 'data'
-    destination.mkdir(exist_ok=True)
-    payload = json.dumps(result, ensure_ascii=False, separators=(',', ':'), allow_nan=False)
-    (destination / 'aggregates.json').write_text(payload+'\n')
-    (destination / 'aggregates.js').write_text('window.ARTICLE_DATA = '+payload+';\n')
-    print(f'Validated and exported five categories, 840 hourly bins, 300 minute bins: {len(payload):,} bytes.')
+def cart_paths(con, events, end):
+    """One first cart per user and department; include the entire following week."""
+    con.from_parquet([str(path) for _, path in events]).create_view("all_events", replace=True)
+    con.execute("""
+        CREATE TEMP TABLE anchors AS
+        SELECT user_id, split_part(category_code, '.', 1) category, min(ts) t
+        FROM all_events WHERE event_type='cart' AND split_part(category_code,'.',1) IN (?,?)
+        GROUP BY user_id,category
+    """, CATEGORIES)
+    coverage = records(con, """
+        SELECT category, count(*) first_carts, count(*) FILTER (WHERE t + INTERVAL '7 days' <= ?::TIMESTAMP) eligible
+        FROM anchors GROUP BY category ORDER BY category
+    """, [end])
+    for index, (month, file) in enumerate(events):
+        print("Following carts from", month.isoformat(), flush=True)
+        con.from_parquet(str(file)).create_view("entry_events", replace=True)
+        # Every qualifying window touches at most the entry month and its calendar successor.
+        con.from_parquet([str(p) for _, p in events[index:index + 2]]).create_view("followup", replace=True)
+        con.execute("""
+            CREATE OR REPLACE TEMP TABLE batch AS
+            SELECT a.user_id, a.category, a.t, min(e.product_id) pid
+            FROM anchors a JOIN entry_events e ON a.user_id=e.user_id AND a.t=e.ts
+            WHERE date_trunc('month', a.t)=? AND a.t + INTERVAL '7 days' <= ?::TIMESTAMP
+            GROUP BY a.user_id,a.category,a.t
+            HAVING count(DISTINCT e.product_id)=1 AND bool_and(e.product_id IS NOT NULL AND e.event_type='cart')
+        """, [month, end])
+        verb = "CREATE TEMP TABLE paths AS" if index == 0 else "INSERT INTO paths"
+        con.execute(verb + """
+            WITH times AS (
+                SELECT b.user_id, b.category, b.t,
+                       min(e.ts) FILTER (WHERE event_type='view' AND e.product_id=b.pid) same_view,
+                       min(e.ts) FILTER (WHERE event_type='view' AND e.product_id<>b.pid) other_view,
+                       min(e.ts) FILTER (WHERE event_type='cart') cart,
+                       min(e.ts) FILTER (WHERE event_type='purchase') purchase,
+                       min(e.ts) FILTER (WHERE event_type='purchase' AND e.product_id=b.pid) same_purchase
+                FROM batch b LEFT JOIN followup e ON b.user_id=e.user_id AND e.ts>b.t AND e.ts<b.t + INTERVAL '7 days'
+                GROUP BY b.user_id,b.category,b.t
+            ), firsts AS (
+                SELECT *, least(same_view, other_view, cart, purchase) next_t FROM times
+            )
+            SELECT category, strftime(t,'%Y-%m') entry_month,
+                CASE WHEN next_t IS NULL THEN 'No later event'
+                     WHEN (coalesce(next_t=same_view,false)::INT + coalesce(next_t=other_view,false)::INT
+                         + coalesce(next_t=cart,false)::INT + coalesce(next_t=purchase,false)::INT)>1 THEN 'Tied actions'
+                     WHEN next_t=same_view THEN 'Viewed carted item'
+                     WHEN next_t=other_view THEN 'Viewed another item'
+                     WHEN next_t=purchase THEN 'Purchase' ELSE 'Cart again' END path,
+                epoch(next_t-t) / 3600 next_hours, purchase IS NOT NULL bought, same_purchase IS NOT NULL same_bought
+            FROM firsts
+        """)
+    rows = records(con, """
+        SELECT category, coalesce(entry_month,'All') period, coalesce(path,'All') path,
+               count(*) n, count(*) FILTER (WHERE bought) buyers, count(*) FILTER (WHERE same_bought) same_buyers,
+               median(next_hours) median_next
+        FROM paths GROUP BY GROUPING SETS ((category),(category,path),(category,entry_month),(category,entry_month,path))
+        ORDER BY category,period,path
+    """)
+    return coverage, rows
 
 
-if __name__ == '__main__':
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--database', type=Path, default=DEFAULT_DB)
-    export(parser.parse_args().database)
+    parser.add_argument("--cache", type=Path, default=Path.home() / "Library/Caches/si649-eda")
+    parser.add_argument("--output", type=Path, default=ROOT / "data/aggregates.json")
+    args = parser.parse_args()
+    events = [(month, args.cache / "events" / month.strftime("%Y-%b.parquet")) for month in MONTHS]
+    for _, path in events:
+        if not path.is_file():
+            parser.error(f"Missing {path}. Run the EDA ingestion first.")
+    funnel = funnel_rows(args.cache / "journeys-v1.duckdb")
+    with duckdb.connect() as con:
+        con.execute("SET memory_limit='5GB'")
+        con.execute("SET threads=3")
+        con.execute("SET preserve_insertion_order=false")
+        con.execute("SET temp_directory=?", [str(args.cache / "analysis-tmp")])
+        coverage, rows = cart_paths(con, events, date(2020, 5, 1))
+    bundle = dict(funnel=funnel, coverage=coverage, rows=rows)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    pending = args.output.with_suffix(".tmp")
+    pending.write_text(json.dumps(bundle, allow_nan=False, separators=(",", ":")) + "\n")
+    pending.replace(args.output)
+
+
+if __name__ == "__main__":
+    main()
