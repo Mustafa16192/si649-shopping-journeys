@@ -88,7 +88,7 @@
     const body = byId("sf-sankey-paths");
     host.replaceChildren();
     body.replaceChildren();
-    const showViewOnly = byId("sf-show-view-only").checked;
+    const showViewOnly = !byId("sf-hide-view-only").checked;
     const buyers = purchased + direct;
     const shownBefore = showViewOnly ? before : 0;
     const shownViews = views - (before - shownBefore);
@@ -204,15 +204,14 @@
     };
   }
   byId("overview-category").onchange=renderShoppingFunnel;
-  byId("sf-show-view-only").onchange=renderShoppingFunnel;
+  byId("sf-hide-view-only").onchange=renderShoppingFunnel;
   byId("sales-cat").onchange=()=>{activeMonth=null;renderSales()};
   byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   options("sales-cat",["All",...categories],display,"All");
-  document.querySelectorAll("button:disabled, select:disabled, #sf-show-view-only:disabled").forEach(e=>e.disabled=false);
+  document.querySelectorAll("button:disabled, select:disabled, #sf-hide-view-only:disabled").forEach(e=>e.disabled=false);
   renderSales();
   renderShoppingFunnel();
-  window.renderJourneyFlow(data.journey);
   window.renderDepartmentPrices(data.departmentPrices);
   document.documentElement.dataset.ready="true";
   if (!window.prerenderCharts) window.enhanceVizControls?.();

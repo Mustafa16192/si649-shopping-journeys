@@ -43,7 +43,7 @@ def exercise(page, source, script):
 
 
 def main_figures(page):
-    hosts = ['#sales-chart', '#sf-views', '#journey-flow', '#department-heatmap', '#department-comparison']
+    hosts = ['#sales-chart', '#sf-views', '#department-heatmap', '#department-comparison']
     actual = page.locator('figure').evaluate_all("""
         figures=>figures.map(f=>[
           f.querySelector('.figure-num')?.textContent.trim(),
@@ -78,8 +78,9 @@ def shopping_funnel(page):
         check(counts.purchase+counts.lost+bypass===counts.views,'All shoppers accounted for');
     }
     change(selector,'');
-    $('#sf-view-sankey').click();
-    const showViewOnly = $('#sf-show-view-only');
+    check(!$('#sf-sankey-panel').hidden && $('#sf-funnel-panel').hidden,'Sankey shown by default');
+    const showViewOnly = $('#sf-hide-view-only');
+    check(!showViewOnly.checked,'All paths shown by default');
     check(!showViewOnly.disabled,'Sankey toggle is enabled after hydration');
     check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths visible');
     showViewOnly.click();
@@ -91,6 +92,8 @@ def shopping_funnel(page):
     showViewOnly.click();
     check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths restored');
     $('#sf-view-funnel').click();
+    check(!$('#sf-funnel-panel').hidden,'Funnel option remains available');
+    $('#sf-view-sankey').click();
     return selector.options.length+' category selections';
     """)
 
@@ -161,208 +164,6 @@ def sales(page):
     """)
 
 
-def journey(page):
-    return exercise(page, load('data/full_flow.json'), """
-    const cat=$('#tree-category'), month=$('#tree-month');
-    const cats=['',...new Set(data.rows.map(r=>r.category))];
-    const months=['',...new Set(data.rows.map(r=>r.month))];
-    sameOptions(cat,cats); sameOptions(month,months);
-    const outcomes=['original','other','none'];
-    const ids=['view','sameCart','otherCart','noCart','sameCart__again','sameCart__noMore','otherCart__again','otherCart__noMore'];
-    let scopes=0;
-    for(const c of cats) {
-      change(cat,c);
-      for(const m of months) {
-        change(month,m); scopes++;
-        const {root:tree,filters}=window.journeyTree(data,c,m);
-        check(filters.category===(c||'All categories') && filters.month===(m||'All months'),'scope metadata');
-        const totals=new Map(ids.map(id=>[id,{original:0,other:0,none:0}]));
-        for(const r of data.rows){
-          if((c && c!==r.category)||(m && m!==r.month)) continue;
-          const path=['view',r.cart];
-          if(r.cart!=='noCart') path.push(r.cart+'__'+r.again);
-          path.forEach(id=>totals.get(id)[r.outcome]+=r.n);
-        }
-        const visited=[];
-        function verify(node,parent){
-          visited.push(node.id);
-          const counts=totals.get(node.id);
-          const context=[c,m,node.id].join('/');
-          check(node.count===Object.values(counts).reduce((a,b)=>a+b,0),context+' count');
-          for(const [raw,key] of [['original','boughtViewed'],['other','boughtOther'],['none','noPurchase']]){
-            check(node.outcomes[key]===counts[raw],context+' '+key);
-          }
-          check(Boolean(node.isPassthrough)===(node.id==='noCart'),context+' passthrough');
-          check(node.stage===(node.id==='view'?1:node.id.includes('__')?3:2) && node.label,context+' metadata');
-          check(node.pctOfParent===(parent ? node.count/parent : 0),context+' parent fraction');
-          check(node.pctOfRoot===(tree.count ? node.count/tree.count : 0),context+' root fraction');
-          if(node.children.length){
-            check(node.count===node.children.reduce((n,d)=>n+d.count,0),context+' child conservation');
-            node.children.forEach(child=>verify(child,node.count));
-          }
-        }
-        verify(tree,tree.count);
-        check(visited.sort().join() === [...ids].sort().join(),'tree structure');
-        const terminals=['sameCart__again','sameCart__noMore','otherCart__again','otherCart__noMore','noCart'];
-        const pct=(n,d)=>((d ? n/d : 0)*100).toFixed(1)+'%';
-        const sum=id=>Object.values(totals.get(id)).reduce((a,b)=>a+b,0);
-        for(const basis of ['all','parent']){
-          $('#tree-'+basis).click();
-          check($('#tree-'+basis).getAttribute('aria-pressed')==='true',basis+' basis');
-          for(const id of terminals){
-            const card=$('#journey-flow .jt-card[data-node="'+id+'__outcome"]');
-            const dest=totals.get(id);
-            check(card && card.querySelector('.jt-rate').textContent.startsWith(pct(dest.original+dest.other,sum(id))),
-                  [c,m,id,'purchase rate'].join('/'));
-            const metrics=Array.from(card.querySelectorAll('.jt-value'),e=>e.textContent);
-            const expected=outcomes.map(k=>num(dest[k])+' · '+pct(dest[k],basis==='all'?tree.count:sum(id)));
-            check(JSON.stringify(metrics)===JSON.stringify(expected),[c,m,id,basis,'outcome shares'].join('/'));
-          }
-          for(const id of ids){
-            const card=$('#journey-flow .jt-card[data-node="'+id+'"]');
-            const parent=id.includes('__') ? id.split('__')[0] : 'view';
-            check(card && card.querySelector('.jt-count').textContent===num(sum(id)),[c,m,id,'count'].join('/'));
-            const share=card.querySelector('.jt-share').textContent.split(' ')[0];
-            check(share===pct(sum(id),basis==='all'?tree.count:sum(parent)),[c,m,id,basis,share].join('/'));
-          }
-        }
-      }
-    }
-    change(cat,''); change(month,'');
-    return scopes;
-    """)
-
-
-def journey_interactions(page):
-    chart = page.locator('#journey-flow')
-    trace = chart.locator('#tree-trace')
-    page.set_viewport_size(dict(width=1280, height=900))
-    def card(node):
-        return chart.locator(f'.jt-card[data-node="{node}"]')
-
-    def dimmed(node):
-        return card(node).evaluate("el=>el.classList.contains('jt-dim')")
-
-    card('view').focus()
-    for key, expected in [('ArrowRight','sameCart'),('ArrowDown','otherCart'),
-                          ('ArrowRight','otherCart__again'),('ArrowDown','otherCart__noMore'),
-                          ('ArrowUp','otherCart__again'),('ArrowLeft','otherCart')]:
-        page.keyboard.press(key)
-        assert card(expected).evaluate('el=>el===document.activeElement'), (key,expected)
-    page.keyboard.press('Enter')
-    assert trace.input_value()=='otherCart' and dimmed('sameCart') and not dimmed('otherCart__again')
-    page.keyboard.press('Escape')
-    assert trace.input_value()=='' and not dimmed('sameCart')
-    card('sameCart__again').hover()
-    assert chart.locator('.jt-tooltip').is_visible() and dimmed('noCart')
-    card('sameCart__again').click()
-    assert trace.input_value()=='sameCart__again'
-    card('sameCart__again').click()
-    assert trace.input_value()==''
-    # Click the middle of the SVG hit stroke in screen coordinates (a real pointer event).
-    hit=chart.locator('.jt-edge[data-to="otherCart__noMore"] .jt-hit')
-    hit.scroll_into_view_if_needed()
-    xy=hit.evaluate("""el=>{const p=el.getPointAtLength(el.getTotalLength()/2).matrixTransform(el.getScreenCTM());
-                           return [p.x,p.y]}""")
-    page.mouse.click(*xy)
-    assert trace.input_value()=='otherCart__noMore' and dimmed('sameCart')
-    page.keyboard.press('Escape')
-    outcome='otherCart__again__outcome'
-    card(outcome).focus()
-    page.keyboard.press('Space')
-    details=chart.locator('.jt-exact')
-    assert trace.input_value()=='otherCart__again' and details.evaluate('el=>el.open')
-    assert trace.locator('option').count()==8 and trace.locator('option[value$="__outcome"]').count()==0
-    assert chart.locator('.jt-exact tbody tr.jt-active').count()==3
-    assert chart.locator('.jt-exact tbody tr.jt-active').first.get_attribute('data-path')=='otherCart__again'
-    page.keyboard.press('Escape')
-    assert trace.input_value()=='' and not dimmed('noCart')
-    details.locator('summary').click()
-
-
-def set_native(select, value):
-    """Drive the preserved native hook even when an enhanced control is visible."""
-    select.evaluate("""(el, value) => {
-        el.value = value;
-        if (el.value !== value) throw Error('Missing native option: '+value);
-        el.dispatchEvent(new Event('change', {bubbles:true}));
-    }""", value)
-
-
-def journey_downloads(page):
-    chart = page.locator('#journey-flow')
-    data = load('data/full_flow.json')
-    category = 'electronics'
-    month = '2019-10'
-    set_native(chart.locator('#tree-category'), category)
-    set_native(chart.locator('#tree-month'), month)
-    details = chart.locator('.jt-exact')
-    if not details.evaluate('el=>el.open'):
-        details.locator('summary').click()
-    try:
-        with page.expect_download(timeout=8000) as pending:
-            chart.get_by_role('button', name=re.compile('CSV', re.I)).click(timeout=5000)
-        download = pending.value
-        assert download.suggested_filename.lower().endswith('.csv')
-        with download.path().open(encoding='utf-8-sig', newline='') as file:
-            exported = list(csv.DictReader(file))
-        assert download.suggested_filename == f'journey-{category}-{month}.csv'
-        scoped = [r for r in data['rows'] if r['category'] == category and r['month'] == month]
-        expected = sum(r['n'] for r in scoped)
-        first={'sameCart':'Carted viewed item','otherCart':'Carted another item','noCart':'No preceding cart'}
-        further={'again':'Carted again','noMore':'No further cart','bypass':'No cart step'}
-        outcomes={'original':'Bought viewed item','other':'Bought only other items','none':'No purchase in 7 days'}
-        counts={(r['cart'],r['again'],r['outcome']):r['n'] for r in scoped}
-        expected_rows=[]
-        for cart, cart_label in first.items():
-            for step in (['bypass'] if cart=='noCart' else ['again','noMore']):
-                path_total=sum(counts.get((cart,step,k),0) for k in outcomes)
-                for k,label in outcomes.items():
-                    n=counts.get((cart,step,k),0)
-                    expected_rows.append((cart_label,further[step],label,str(n),
-                                          f'{100*(n/path_total if path_total else 0):.1f}%',
-                                          f'{100*(n/expected if expected else 0):.1f}%'))
-        assert list(exported[0]) == ['First cart before purchase','Further cart activity','Seven-day outcome',
-                                     'Shoppers','% of path','% of all views']
-        assert sorted(tuple(r.values()) for r in exported)==sorted(expected_rows)
-        displayed=details.locator('tbody tr').evaluate_all(
-            'rows=>rows.map(r=>Array.from(r.cells,(cell,i)=>i===3?cell.textContent.replaceAll(",",""):cell.textContent))')
-        assert sorted(map(tuple,displayed)) == sorted(expected_rows)
-        page.emulate_media(media='print')
-        card = chart.locator('[data-node="view"]')
-        assert card.is_visible() and f'{expected:,}' in card.inner_text()
-        assert chart.locator('#tree-category').is_hidden(), 'Print view includes interactive controls'
-        return f'{len(exported)} CSV rows and filtered print view'
-    finally:
-        page.emulate_media(media='screen')
-        if details.evaluate('el=>el.open'):
-            details.locator('summary').click()
-        set_native(chart.locator('#tree-category'), '')
-        set_native(chart.locator('#tree-month'), '')
-
-
-def journey_layout(page):
-    """Cards must occupy distinct screen areas, even where adjacent branches have few shoppers."""
-    for width in (960, 1280, 1440):
-        page.set_viewport_size(dict(width=width, height=900))
-        intersections = page.locator('#journey-flow [data-node]').evaluate_all("""
-          cards => {
-            const rects=cards.map(el=>[el.dataset.node,el.getBoundingClientRect()])
-                             .filter(([,r])=>r.width && r.height);
-            if(rects.length<4) throw Error('Missing visible journey cards');
-            const hits=[];
-            for(const [i,[a,x]] of rects.entries()) for(const [b,y] of rects.slice(i+1)){
-              const w=Math.min(x.right,y.right)-Math.max(x.left,y.left);
-              const h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);
-              if(w>1 && h>1) hits.push([a,b,Math.round(w),Math.round(h)]);
-            }
-            return hits;
-          }
-        """)
-        assert not intersections, (width, intersections)
-    return '960, 1280, 1440 px'
-
-
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -381,7 +182,7 @@ def local_server():
 
 
 def enhanced_controls(page):
-    native_ids = ('sales-cat','tree-category','tree-month','tree-trace','price-departments')
+    native_ids = ('sales-cat','overview-category','price-departments')
 
     def host(key):
         return page.locator(f'.viz-select-host[data-native-id="{key}"]')
@@ -425,20 +226,8 @@ def enhanced_controls(page):
         top=max((r for r in load('data/sales.json') if r['month']=='All' and r['cat']!='All'),key=lambda r:r['sales'])
         expect(host('sales-cat')).to_contain_text(top['cat'].capitalize())
         sales_modes.get_by_text('Month by month',exact=True).click()
-        choose('tree-category','electronics')
-        choose('tree-month','2019-11',keyboard=True)
-        choose('tree-trace','otherCart__again',keyboard=True)
-        expect(page.locator('.jt-card[data-node=otherCart__again]')).to_have_attribute('aria-pressed','true')
-        # A tree card writes directly to the native trace selector.
-        page.locator('.jt-card[data-node=sameCart]').click()
-        expect(page.locator('#tree-trace')).to_have_value('sameCart')
-        expect(host('tree-trace')).to_contain_text('Carted viewed item')
-        page.keyboard.press('Escape')
-        expect(host('tree-trace')).to_contain_text('All journeys')
-        basis=page.locator('.viz-segment-host[data-first-id="tree-parent"]')
-        basis.get_by_text('All views',exact=True).click()
-        expect(page.locator('#tree-all')).to_have_attribute('aria-pressed','true')
-        basis.get_by_text('Parent step',exact=True).click()
+        choose('overview-category','electronics',keyboard=True)
+        expect(page.locator('#sf-sankey-chart')).to_be_visible()
         choose('price-departments','electronics',keyboard=True)
         expect(page.locator('#department-legend')).to_have_text('Electronics')
         host('price-departments').locator('.ant-select-selection-item-remove').click(timeout=5000)
@@ -468,10 +257,10 @@ def native_fallback(browser, target, offline):
         page.wait_for_selector('html[data-ready=true]')
         assert offline or blocked, 'Expected the local enhancement asset to be requested'
         assert page.locator('.viz-select-host,.viz-segment-host').count()==0
-        selector=page.locator('#tree-category')
+        selector=page.locator('#overview-category')
         expect(selector).to_be_visible()
         selector.select_option('electronics')
-        expect(page.locator('#tree-category')).to_have_value('electronics')
+        expect(selector).to_have_value('electronics')
         page.locator('#price-departments').select_option(['electronics','furniture'])
         expect(page.locator('#department-comparison path[data-series]')).to_have_count(2)
         page.locator('#sales-cat').select_option('electronics')
@@ -503,8 +292,7 @@ def check(url=None):
                 page.wait_for_selector('html[data-ready=true]',timeout=8000)
                 main_figures(page)
             run(label+' hydration',ready)
-            for test in (sales, shopping_funnel, journey, journey_layout, journey_interactions,
-                         journey_downloads, department_prices):
+            for test in (sales, shopping_funnel, department_prices):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
             run(label+' Ant Design controls',lambda: enhanced_controls(page))
@@ -557,7 +345,8 @@ def check(url=None):
                 assert page.locator('#sales-cat').is_visible()
                 assert page.locator('#department-legend').text_content()=='All departments'
                 assert page.locator('#department-price-table tbody tr').count()==6
-                assert page.locator('#journey-flow .jt-card[data-node="view"]').count()==1
+                assert page.locator('#sf-sankey-chart .sf-ribbon').count()==5
+                assert page.locator('#sf-hide-view-only').is_disabled()
                 assert page.locator('figure select:enabled, figure button:enabled').count()==0
             run(label+' no-JS fallback',fallback)
             static.close()

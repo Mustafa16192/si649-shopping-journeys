@@ -14,7 +14,7 @@ def render(root=ROOT):
     files = {"departmentPrices":"department_prices.json","sales":"sales.json","journey":"full_flow.json"}
     bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
-    for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js"}.items():
+    for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_VERSION":"journey_tree_data.js"}.items():
         values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]
     for ext,key in (("js","JS"),("css","STYLE")):
         values["DEPARTMENT_PRICES_"+key] = hashlib.sha256((root/("department_prices."+ext)).read_bytes()).hexdigest()[:12]
@@ -28,10 +28,7 @@ def render(root=ROOT):
             page.add_init_script("window.prerenderCharts = true")
             page.goto(Path(temp.name).as_uri())
             page.wait_for_selector('html[data-ready="true"]')
-            # Freeze the offline tree at its minimum width so its SVG links and HTML
-            # cards stay aligned even when the reader opens it without JavaScript.
             page.evaluate("""async () => {
-                document.querySelector('.jt-canvas').style.width = '960px';
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 for (const select of document.querySelectorAll('select'))
                     for (const option of select.options) option.toggleAttribute('selected', option.selected);

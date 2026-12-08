@@ -10,9 +10,7 @@
   <link rel="stylesheet" href="assets/source-sans.css">
   <link rel="stylesheet" href="styles.css?v=__STYLE_VERSION__">
   <script id="article-data" type="application/json">__DATA__</script>
-  <link rel="stylesheet" href="journey_tree.css?v=__TREE_STYLE_VERSION__">
   <script src="journey_tree_data.js?v=__TREE_VERSION__" defer></script>
-  <script src="journey_flow.js?v=__FLOW_VERSION__" defer></script>
   <link rel="stylesheet" href="chart-components.css?v=__COMPONENT_STYLE__">
   <script src="assets/viz-controls.js?v=__CONTROL_VERSION__" defer></script>
   <link rel="stylesheet" href="department_prices.css?v=__DEPARTMENT_PRICES_STYLE__">
@@ -31,8 +29,8 @@
 <p class="scope" id="sales-scope"></p><div id="sales-chart"></div><p class="readout" id="sales-note" aria-live="polite"></p><details><summary>Exact values and how we count orders</summary><div id="funnel-table"></div><p>Total sales sums recorded purchase prices in the dataset’s price units. For orders, we count distinct shopper sessions containing a purchase. Each session counts once in the selected scope. A session can contain several categories or span two months, so adding their order counts can double-count it. The records contain no order ID, refund amount or confirmed currency.</p></details></figure></section>
 <section><div class="prose"><h2>Where do shoppers stop?</h2><p>Follow shoppers from their first recorded view through the next seven days. The funnel shows who carted and then bought. The side branches show where shoppers went without a recorded purchase.</p></div>
 <figure class="figure" id="shopping-funnel"><figcaption><span class="figure-num">Figure 2</span><h3>From first view to purchase</h3></figcaption>
-<div class="filters"><label>First-view category<select id="overview-category"></select></label><div class="switch" role="group" aria-label="Funnel display"><button id="sf-view-funnel" type="button" aria-pressed="true">Funnel</button><button id="sf-view-sankey" type="button" aria-pressed="false">Sankey</button></div></div>
-<div id="sf-funnel-panel">
+<div class="filters"><label>First-view category<select id="overview-category"></select></label><div class="switch" role="group" aria-label="Funnel display"><button id="sf-view-funnel" type="button" aria-pressed="false">Funnel</button><button id="sf-view-sankey" type="button" aria-pressed="true">Sankey</button></div></div>
+<div id="sf-funnel-panel" hidden>
 <p class="scope">Seven days after the first recorded product view.</p>
 <div class="sf-diagram" aria-live="polite">
   <ol class="sf-stages">
@@ -52,28 +50,26 @@
 </div>
 <p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>
 </div>
-<div id="sf-sankey-panel" hidden>
+<div id="sf-sankey-panel">
   <div class="sf-sankey-options">
     <p class="scope" id="sf-sankey-scope">Band thickness shows how many shoppers followed each path.</p>
-    <label class="sf-drop-option"><input type="checkbox" id="sf-show-view-only" checked> Show view-only drop-offs</label>
+    <label class="sf-drop-option"><input type="checkbox" id="sf-hide-view-only"> Hide view-only drop-offs</label>
   </div>
   <div class="price-scroll" tabindex="0" role="region" aria-label="Shopping path Sankey">
     <div id="sf-sankey-chart"></div>
   </div>
   <table class="sf-path-table"><thead><tr><th scope="col">Path</th><th scope="col">Shoppers</th><th scope="col">Share of first viewers</th></tr></thead><tbody id="sf-sankey-paths"></tbody></table>
 </div>
-<details><summary>How we count funnel stages</summary><p>The funnel uses the same qualifying first-view cohort as the decision tree. The cart stage counts a cart recorded before any purchase, including shoppers who carted and never purchased. A purchase can be for the viewed item or for another product. “No purchase” means none was recorded during the seven-day window. A purchase without a preceding cart is shown separately.</p></details>
+<details><summary>How we count funnel stages</summary><p>The cohort starts at each shopper’s first recorded view of one identifiable product and requires a full seven days of follow-up. The cart stage counts a cart recorded before any purchase, including shoppers who carted and never purchased. A purchase can be for the viewed item or for another product. “No purchase” means none was recorded during the seven-day window. A purchase without a preceding cart is shown separately.</p></details>
 </figure></section>
-<section><div class="prose"><h2>Follow the product that first drew attention</h2><p>The funnel shows how many shoppers reached each step. The decision tree shows which items they carted and bought, following them across sessions from their first recorded product view. Among shoppers who started with one identifiable product and bought within seven days, 448,070 bought that product and 544,998 bought only other items. Trace a branch to see how often shoppers bought their first product after carting it, carting something else, or making no recorded cart addition before purchase.</p></div>
-<figure class="figure wide-fig" id="research-priority"><figcaption><span class="figure-num">Figure 3</span><h3>What happened within seven days of the first view?</h3></figcaption><div id="journey-flow"></div></figure><div class="prose"><p>Follow “Carted viewed item” to “No further cart.” Of 495,355 shoppers on that path, 239,950 bought the product they first viewed and just 2,020 bought only other items. Even on the path without a preceding cart, 171,899 shoppers bought within the week. Treating everyone on that branch as a lost sale would miss those buyers.</p></div></section>
-<section><div class="prose"><h2>Find price segments worth investigating</h2><p>The tree shows what shoppers did after their first view. For the next two charts, start at each shopper’s first cart addition in a department. Use the heatmap to find low purchase rates with enough shoppers to warrant a closer look.</p></div>
-<figure class="figure wide-fig" id="price-heatmap"><figcaption><span class="figure-num">Figure 4</span><h3>Which departments and price bands convert?</h3></figcaption>
-<p class="scope">Share who bought the carted item within seven days. Each cell shows the rate and number of shoppers. Select a cell to compare that department in Figure 5.</p>
+<section><div class="prose"><h2>Find price segments worth investigating</h2><p>The Sankey shows how many shoppers moved from viewing to carting and buying. For the next two charts, start at each shopper’s first cart addition in a department. Use the heatmap to find low purchase rates with enough shoppers to warrant a closer look.</p></div>
+<figure class="figure wide-fig" id="price-heatmap"><figcaption><span class="figure-num">Figure 3</span><h3>Which departments and price bands convert?</h3></figcaption>
+<p class="scope">Share who bought the carted item within seven days. Each cell shows the rate and number of shoppers. Select a cell to compare that department in Figure 4.</p>
 <div class="price-scroll" role="region" aria-label="Department by price heatmap" tabindex="0"><table id="department-heatmap"></table></div>
 <div class="price-key"><strong>Purchase rate</strong><ul id="heatmap-key" aria-label="Purchase rate color scale"></ul></div>
 <p class="readout" id="heatmap-detail" aria-live="polite"></p></figure></section>
 <section><div class="prose"><h2>See whether shoppers bought something else</h2><p>Start with all departments together or select individual departments to compare their rates across the same price bands. Switch from “Carted item” to “Any item” to see how many shoppers went on to buy when purchases of other products also count.</p></div>
-<figure class="figure" id="price-comparison"><figcaption><span class="figure-num">Figure 5</span><h3>How does conversion vary across price ranges?</h3></figcaption>
+<figure class="figure" id="price-comparison"><figcaption><span class="figure-num">Figure 4</span><h3>How does conversion vary across price ranges?</h3></figcaption>
 <div class="filters"><label>Departments<select id="price-departments" multiple></select></label><button id="price-clear" class="price-clear" type="button" hidden>Clear departments</button><div class="switch" role="group" aria-label="Purchase outcome"><button id="price-same">Carted item</button><button id="price-any">Any item</button></div></div>
 <div class="department-legend" id="department-legend"></div>
 <div class="dp-plot">
