@@ -1,0 +1,894 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>What sells together? | Shopping journeys</title>
+<style>body{font:1.05rem/1.55 system-ui;color:#18352e;background:#fcfbf7;max-width:68rem;margin:auto;padding:2rem 4vw}
+h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2rem,6vw,3.5rem)}p{max-width:75ch}
+a{color:#105d50}section{border-top:1px solid #aabdb3;margin-top:2rem}section div{overflow:auto}
+table{border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;width:100%}
+th,td{text-align:right;padding:.5rem;border-bottom:1px solid #ced8d0}th:first-child{text-align:left}
+code{overflow-wrap:anywhere}</style><main><nav><a href="index.html">Exploratory atlas</a> · <a href="../index.html">Article</a></nav>
+<h1>What sells together?</h1><p>Across 5,449,934 purchase sessions, 477,391 contained two or more distinct products.
+Of 46 category pairs frequent enough to study, 2 met the replication criteria.</p>
+<p>One basket groups purchases by recorded shopper and session, dated by its first purchase. Repeated product IDs count once.
+An ambiguous product label contributes no category. Single-product and unlabeled sessions count toward the baseline.
+A session can include multiple checkouts.</p>
+<p>Pair-only Apriori retains categories occurring in at least 500 discovery sessions, then retains pairs occurring together at least 500 times.
+We counted those pairs independently in March and April. Replication requires at least 100 joint sessions and lift of 1.5 or higher in each check,
+including discovery and both holdout months restricted to sessions with at most 30 minutes between first and last purchase.</p>
+<p>Support is the share of sessions containing both categories. “B given A” is the share of A sessions containing B.
+Lift divides that percentage by B’s ordinary purchase-session frequency. The letters specify the denominator. Both items can be bought at the same time.
+A recurring association can motivate a merchandising test. Compatibility and shopper intent require separate evidence.</p>
+<section><h2>Light and bicycle</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>sport.bicycle</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and sport.bicycle"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>139,534</td><td>8,525</td>
+                <td>0.223%</td><td>0.76%</td>
+                <td>3.66%</td><td>0.21×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>47,049</td><td>2,663</td>
+                <td>0.314%</td><td>0.73%</td>
+                <td>5.54%</td><td>0.13×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>33,555</td><td>1,164</td>
+                <td>0.148%</td><td>0.39%</td>
+                <td>4.27%</td><td>0.09×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>46,787</td><td>2,560</td>
+                <td>0.303%</td><td>0.70%</td>
+                <td>5.54%</td><td>0.13×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>33,252</td><td>1,084</td>
+                <td>0.139%</td><td>0.37%</td>
+                <td>4.27%</td><td>0.09×</td></tr></tbody></table></div></section><section><h2>Refrigerators and light</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>81,022</td><td>1,127,542</td><td>5,451</td>
+                <td>0.143%</td><td>6.73%</td>
+                <td>29.55%</td><td>0.23×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>17,139</td><td>366,106</td><td>477</td>
+                <td>0.056%</td><td>2.78%</td>
+                <td>43.13%</td><td>0.06×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>20,235</td><td>298,853</td><td>400</td>
+                <td>0.051%</td><td>1.98%</td>
+                <td>38.03%</td><td>0.05×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>16,900</td><td>363,877</td><td>413</td>
+                <td>0.049%</td><td>2.44%</td>
+                <td>43.09%</td><td>0.06×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,839</td><td>295,590</td><td>301</td>
+                <td>0.039%</td><td>1.52%</td>
+                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Light and clocks</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.clocks</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.clocks"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>117,963</td><td>4,617</td>
+                <td>0.121%</td><td>0.41%</td>
+                <td>3.09%</td><td>0.13×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>24,793</td><td>1,314</td>
+                <td>0.155%</td><td>0.36%</td>
+                <td>2.92%</td><td>0.12×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>16,388</td><td>550</td>
+                <td>0.070%</td><td>0.18%</td>
+                <td>2.09%</td><td>0.09×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>24,608</td><td>1,243</td>
+                <td>0.147%</td><td>0.34%</td>
+                <td>2.91%</td><td>0.12×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>16,194</td><td>517</td>
+                <td>0.066%</td><td>0.17%</td>
+                <td>2.08%</td><td>0.08×</td></tr></tbody></table></div></section><section><h2>Massager and light</h2>
+        <p>Below the replication criteria. A = <code>appliances.personal.massager</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.personal.massager and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>91,958</td><td>1,127,542</td><td>4,214</td>
+                <td>0.110%</td><td>4.58%</td>
+                <td>29.55%</td><td>0.16×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>31,741</td><td>366,106</td><td>1,229</td>
+                <td>0.145%</td><td>3.87%</td>
+                <td>43.13%</td><td>0.09×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>32,191</td><td>298,853</td><td>841</td>
+                <td>0.107%</td><td>2.61%</td>
+                <td>38.03%</td><td>0.07×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>31,384</td><td>363,877</td><td>1,113</td>
+                <td>0.132%</td><td>3.55%</td>
+                <td>43.09%</td><td>0.08×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>31,652</td><td>295,590</td><td>715</td>
+                <td>0.092%</td><td>2.26%</td>
+                <td>37.95%</td><td>0.06×</td></tr></tbody></table></div></section><section><h2>Shoes and light</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>91,421</td><td>1,127,542</td><td>3,830</td>
+                <td>0.100%</td><td>4.19%</td>
+                <td>29.55%</td><td>0.14×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>21,469</td><td>366,106</td><td>1,109</td>
+                <td>0.131%</td><td>5.17%</td>
+                <td>43.13%</td><td>0.12×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,736</td><td>298,853</td><td>687</td>
+                <td>0.087%</td><td>3.48%</td>
+                <td>38.03%</td><td>0.09×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>21,267</td><td>363,877</td><td>1,043</td>
+                <td>0.124%</td><td>4.90%</td>
+                <td>43.09%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,483</td><td>295,590</td><td>647</td>
+                <td>0.083%</td><td>3.32%</td>
+                <td>37.95%</td><td>0.09×</td></tr></tbody></table></div></section><section><h2>Headphone and smartphone</h2>
+        <p>Below the replication criteria. A = <code>electronics.audio.headphone</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.audio.headphone and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>112,716</td><td>620,551</td><td>3,174</td>
+                <td>0.083%</td><td>2.82%</td>
+                <td>16.26%</td><td>0.17×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>31,229</td><td>276</td><td>1</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.10×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>31,625</td><td>296</td><td>2</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.17×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>30,954</td><td>269</td><td>1</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.10×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>31,241</td><td>282</td><td>2</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.18×</td></tr></tbody></table></div></section><section><h2>Light and headphone</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.audio.headphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.audio.headphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>112,716</td><td>3,149</td>
+                <td>0.083%</td><td>0.28%</td>
+                <td>2.95%</td><td>0.09×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>31,229</td><td>1,277</td>
+                <td>0.150%</td><td>0.35%</td>
+                <td>3.68%</td><td>0.09×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>31,625</td><td>906</td>
+                <td>0.115%</td><td>0.30%</td>
+                <td>4.02%</td><td>0.08×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>30,954</td><td>1,205</td>
+                <td>0.143%</td><td>0.33%</td>
+                <td>3.67%</td><td>0.09×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>31,241</td><td>824</td>
+                <td>0.106%</td><td>0.28%</td>
+                <td>4.01%</td><td>0.07×</td></tr></tbody></table></div></section><section><h2>Light and smartphone</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>620,551</td><td>2,256</td>
+                <td>0.059%</td><td>0.20%</td>
+                <td>16.26%</td><td>0.01×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>276</td><td>48</td>
+                <td>0.006%</td><td>0.01%</td>
+                <td>0.03%</td><td>0.40×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>296</td><td>54</td>
+                <td>0.007%</td><td>0.02%</td>
+                <td>0.04%</td><td>0.48×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>269</td><td>41</td>
+                <td>0.005%</td><td>0.01%</td>
+                <td>0.03%</td><td>0.35×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>282</td><td>42</td>
+                <td>0.005%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.39×</td></tr></tbody></table></div></section><section><h2>Clocks and smartphone</h2>
+        <p>Below the replication criteria. A = <code>electronics.clocks</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.clocks and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>117,963</td><td>620,551</td><td>2,157</td>
+                <td>0.057%</td><td>1.83%</td>
+                <td>16.26%</td><td>0.11×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>24,793</td><td>276</td><td>1</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.12×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>16,388</td><td>296</td><td>2</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.32×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>24,608</td><td>269</td><td>1</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.13×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>16,194</td><td>282</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.17×</td></tr></tbody></table></div></section><section><h2>Smartphone and tv</h2>
+        <p>Below the replication criteria. A = <code>electronics.smartphone</code>. B = <code>electronics.video.tv</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.smartphone and electronics.video.tv"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>620,551</td><td>58,316</td><td>2,088</td>
+                <td>0.055%</td><td>0.34%</td>
+                <td>1.53%</td><td>0.22×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>276</td><td>4,017</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.47%</td><td>0.00×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>296</td><td>3,223</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.41%</td><td>0.00×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>269</td><td>3,983</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.47%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>282</td><td>3,186</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.41%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Clocks and bicycle</h2>
+        <p>Below the replication criteria. A = <code>electronics.clocks</code>. B = <code>sport.bicycle</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.clocks and sport.bicycle"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>117,963</td><td>139,534</td><td>1,868</td>
+                <td>0.049%</td><td>1.58%</td>
+                <td>3.66%</td><td>0.43×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>24,793</td><td>47,049</td><td>498</td>
+                <td>0.059%</td><td>2.01%</td>
+                <td>5.54%</td><td>0.36×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>16,388</td><td>33,555</td><td>173</td>
+                <td>0.022%</td><td>1.06%</td>
+                <td>4.27%</td><td>0.25×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>24,608</td><td>46,787</td><td>482</td>
+                <td>0.057%</td><td>1.96%</td>
+                <td>5.54%</td><td>0.35×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>16,194</td><td>33,252</td><td>158</td>
+                <td>0.020%</td><td>0.98%</td>
+                <td>4.27%</td><td>0.23×</td></tr></tbody></table></div></section><section><h2>Refrigerators and washer</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>appliances.kitchen.washer</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and appliances.kitchen.washer"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>81,022</td><td>73,082</td><td>1,552</td>
+                <td>0.041%</td><td>1.92%</td>
+                <td>1.92%</td><td>1.00×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>17,139</td><td>13,776</td><td>426</td>
+                <td>0.050%</td><td>2.49%</td>
+                <td>1.62%</td><td>1.53×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>20,235</td><td>11,384</td><td>287</td>
+                <td>0.037%</td><td>1.42%</td>
+                <td>1.45%</td><td>0.98×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>16,900</td><td>13,610</td><td>369</td>
+                <td>0.044%</td><td>2.18%</td>
+                <td>1.61%</td><td>1.35×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,839</td><td>11,159</td><td>231</td>
+                <td>0.030%</td><td>1.16%</td>
+                <td>1.43%</td><td>0.81×</td></tr></tbody></table></div></section><section><h2>Slipons and light</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes.slipons</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes.slipons and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>23,832</td><td>1,127,542</td><td>1,524</td>
+                <td>0.040%</td><td>6.39%</td>
+                <td>29.55%</td><td>0.22×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>9,226</td><td>366,106</td><td>427</td>
+                <td>0.050%</td><td>4.63%</td>
+                <td>43.13%</td><td>0.11×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>9,727</td><td>298,853</td><td>346</td>
+                <td>0.044%</td><td>3.56%</td>
+                <td>38.03%</td><td>0.09×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>9,132</td><td>363,877</td><td>393</td>
+                <td>0.047%</td><td>4.30%</td>
+                <td>43.09%</td><td>0.10×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>9,617</td><td>295,590</td><td>318</td>
+                <td>0.041%</td><td>3.31%</td>
+                <td>37.95%</td><td>0.09×</td></tr></tbody></table></div></section><section><h2>Coffee_grinder and light</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.coffee_grinder</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.coffee_grinder and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>27,403</td><td>1,127,542</td><td>1,503</td>
+                <td>0.039%</td><td>5.48%</td>
+                <td>29.55%</td><td>0.19×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>8,085</td><td>366,106</td><td>469</td>
+                <td>0.055%</td><td>5.80%</td>
+                <td>43.13%</td><td>0.13×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>2,201</td><td>298,853</td><td>108</td>
+                <td>0.014%</td><td>4.91%</td>
+                <td>38.03%</td><td>0.13×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>7,981</td><td>363,877</td><td>450</td>
+                <td>0.053%</td><td>5.64%</td>
+                <td>43.09%</td><td>0.13×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>2,164</td><td>295,590</td><td>97</td>
+                <td>0.012%</td><td>4.48%</td>
+                <td>37.95%</td><td>0.12×</td></tr></tbody></table></div></section><section><h2>Notebook and smartphone</h2>
+        <p>Below the replication criteria. A = <code>computers.notebook</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for computers.notebook and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>37,435</td><td>620,551</td><td>1,467</td>
+                <td>0.038%</td><td>3.92%</td>
+                <td>16.26%</td><td>0.24×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>607</td><td>276</td><td>1</td>
+                <td>0.000%</td><td>0.16%</td>
+                <td>0.03%</td><td>5.07×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>791</td><td>296</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.04%</td><td>0.00×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>580</td><td>269</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>765</td><td>282</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.04%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Washer and light</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>73,082</td><td>1,127,542</td><td>1,410</td>
+                <td>0.037%</td><td>1.93%</td>
+                <td>29.55%</td><td>0.07×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>13,776</td><td>366,106</td><td>408</td>
+                <td>0.048%</td><td>2.96%</td>
+                <td>43.13%</td><td>0.07×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>11,384</td><td>298,853</td><td>272</td>
+                <td>0.035%</td><td>2.39%</td>
+                <td>38.03%</td><td>0.06×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>13,610</td><td>363,877</td><td>360</td>
+                <td>0.043%</td><td>2.65%</td>
+                <td>43.09%</td><td>0.06×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>11,159</td><td>295,590</td><td>217</td>
+                <td>0.028%</td><td>1.94%</td>
+                <td>37.95%</td><td>0.05×</td></tr></tbody></table></div></section><section><h2>Printer and light</h2>
+        <p>Below the replication criteria. A = <code>computers.peripherals.printer</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for computers.peripherals.printer and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>39,521</td><td>1,127,542</td><td>1,327</td>
+                <td>0.035%</td><td>3.36%</td>
+                <td>29.55%</td><td>0.11×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>14,613</td><td>366,106</td><td>569</td>
+                <td>0.067%</td><td>3.89%</td>
+                <td>43.13%</td><td>0.09×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>5,945</td><td>298,853</td><td>196</td>
+                <td>0.025%</td><td>3.30%</td>
+                <td>38.03%</td><td>0.09×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>14,404</td><td>363,877</td><td>517</td>
+                <td>0.061%</td><td>3.59%</td>
+                <td>43.09%</td><td>0.08×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>5,822</td><td>295,590</td><td>167</td>
+                <td>0.021%</td><td>2.87%</td>
+                <td>37.95%</td><td>0.08×</td></tr></tbody></table></div></section><section><h2>Vacuum and light</h2>
+        <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>76,026</td><td>1,127,542</td><td>1,326</td>
+                <td>0.035%</td><td>1.74%</td>
+                <td>29.55%</td><td>0.06×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>18,684</td><td>366,106</td><td>450</td>
+                <td>0.053%</td><td>2.41%</td>
+                <td>43.13%</td><td>0.06×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,319</td><td>298,853</td><td>314</td>
+                <td>0.040%</td><td>1.63%</td>
+                <td>38.03%</td><td>0.04×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>18,502</td><td>363,877</td><td>403</td>
+                <td>0.048%</td><td>2.18%</td>
+                <td>43.09%</td><td>0.05×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,076</td><td>295,590</td><td>276</td>
+                <td>0.035%</td><td>1.45%</td>
+                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Shoes and bicycle</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>sport.bicycle</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and sport.bicycle"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>91,421</td><td>139,534</td><td>1,155</td>
+                <td>0.030%</td><td>1.26%</td>
+                <td>3.66%</td><td>0.35×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>21,469</td><td>47,049</td><td>293</td>
+                <td>0.035%</td><td>1.36%</td>
+                <td>5.54%</td><td>0.25×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,736</td><td>33,555</td><td>172</td>
+                <td>0.022%</td><td>0.87%</td>
+                <td>4.27%</td><td>0.20×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>21,267</td><td>46,787</td><td>278</td>
+                <td>0.033%</td><td>1.31%</td>
+                <td>5.54%</td><td>0.24×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,483</td><td>33,252</td><td>159</td>
+                <td>0.020%</td><td>0.82%</td>
+                <td>4.27%</td><td>0.19×</td></tr></tbody></table></div></section><section><h2>Faucet and light</h2>
+        <p>Below the replication criteria. A = <code>construction.components.faucet</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.components.faucet and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>23,081</td><td>1,127,542</td><td>1,136</td>
+                <td>0.030%</td><td>4.92%</td>
+                <td>29.55%</td><td>0.17×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>10,472</td><td>366,106</td><td>525</td>
+                <td>0.062%</td><td>5.01%</td>
+                <td>43.13%</td><td>0.12×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>3,240</td><td>298,853</td><td>184</td>
+                <td>0.023%</td><td>5.68%</td>
+                <td>38.03%</td><td>0.15×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>10,287</td><td>363,877</td><td>472</td>
+                <td>0.056%</td><td>4.59%</td>
+                <td>43.09%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>3,180</td><td>295,590</td><td>170</td>
+                <td>0.022%</td><td>5.35%</td>
+                <td>37.95%</td><td>0.14×</td></tr></tbody></table></div></section><section><h2>Headphone and clocks</h2>
+        <p>Below the replication criteria. A = <code>electronics.audio.headphone</code>. B = <code>electronics.clocks</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.audio.headphone and electronics.clocks"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>112,716</td><td>117,963</td><td>1,117</td>
+                <td>0.029%</td><td>0.99%</td>
+                <td>3.09%</td><td>0.32×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>31,229</td><td>24,793</td><td>114</td>
+                <td>0.013%</td><td>0.37%</td>
+                <td>2.92%</td><td>0.12×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>31,625</td><td>16,388</td><td>59</td>
+                <td>0.008%</td><td>0.19%</td>
+                <td>2.09%</td><td>0.09×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>30,954</td><td>24,608</td><td>103</td>
+                <td>0.012%</td><td>0.33%</td>
+                <td>2.91%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>31,241</td><td>16,194</td><td>52</td>
+                <td>0.007%</td><td>0.17%</td>
+                <td>2.08%</td><td>0.08×</td></tr></tbody></table></div></section><section><h2>Light and video</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.camera.video</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.camera.video"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>12,403</td><td>1,007</td>
+                <td>0.026%</td><td>0.09%</td>
+                <td>0.33%</td><td>0.27×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>3,332</td><td>287</td>
+                <td>0.034%</td><td>0.08%</td>
+                <td>0.39%</td><td>0.20×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>3,726</td><td>237</td>
+                <td>0.030%</td><td>0.08%</td>
+                <td>0.47%</td><td>0.17×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>3,304</td><td>273</td>
+                <td>0.032%</td><td>0.08%</td>
+                <td>0.39%</td><td>0.19×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>3,687</td><td>209</td>
+                <td>0.027%</td><td>0.07%</td>
+                <td>0.47%</td><td>0.15×</td></tr></tbody></table></div></section><section><h2>Washer and smartphone</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>73,082</td><td>620,551</td><td>977</td>
+                <td>0.026%</td><td>1.34%</td>
+                <td>16.26%</td><td>0.08×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>13,776</td><td>276</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.03%</td><td>0.22×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>11,384</td><td>296</td><td>2</td>
+                <td>0.000%</td><td>0.02%</td>
+                <td>0.04%</td><td>0.47×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>13,610</td><td>269</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>11,159</td><td>282</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.25×</td></tr></tbody></table></div></section><section><h2>Coffee_grinder and printer</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.coffee_grinder</code>. B = <code>computers.peripherals.printer</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.coffee_grinder and computers.peripherals.printer"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>27,403</td><td>39,521</td><td>959</td>
+                <td>0.025%</td><td>3.50%</td>
+                <td>1.04%</td><td>3.38×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>8,085</td><td>14,613</td><td>324</td>
+                <td>0.038%</td><td>4.01%</td>
+                <td>1.72%</td><td>2.33×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>2,201</td><td>5,945</td><td>74</td>
+                <td>0.009%</td><td>3.36%</td>
+                <td>0.76%</td><td>4.44×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>7,981</td><td>14,404</td><td>292</td>
+                <td>0.035%</td><td>3.66%</td>
+                <td>1.71%</td><td>2.14×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>2,164</td><td>5,822</td><td>65</td>
+                <td>0.008%</td><td>3.00%</td>
+                <td>0.75%</td><td>4.02×</td></tr></tbody></table></div></section><section><h2>Printer and faucet</h2>
+        <p>Met the replication criteria. A = <code>computers.peripherals.printer</code>. B = <code>construction.components.faucet</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for computers.peripherals.printer and construction.components.faucet"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>39,521</td><td>23,081</td><td>958</td>
+                <td>0.025%</td><td>2.42%</td>
+                <td>0.60%</td><td>4.01×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>14,613</td><td>10,472</td><td>541</td>
+                <td>0.064%</td><td>3.70%</td>
+                <td>1.23%</td><td>3.00×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>5,945</td><td>3,240</td><td>138</td>
+                <td>0.018%</td><td>2.32%</td>
+                <td>0.41%</td><td>5.63×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>14,404</td><td>10,287</td><td>473</td>
+                <td>0.056%</td><td>3.28%</td>
+                <td>1.22%</td><td>2.70×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>5,822</td><td>3,180</td><td>118</td>
+                <td>0.015%</td><td>2.03%</td>
+                <td>0.41%</td><td>4.96×</td></tr></tbody></table></div></section><section><h2>Refrigerators and massager</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>appliances.personal.massager</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and appliances.personal.massager"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>81,022</td><td>91,958</td><td>953</td>
+                <td>0.025%</td><td>1.18%</td>
+                <td>2.41%</td><td>0.49×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>17,139</td><td>31,741</td><td>374</td>
+                <td>0.044%</td><td>2.18%</td>
+                <td>3.74%</td><td>0.58×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>20,235</td><td>32,191</td><td>320</td>
+                <td>0.041%</td><td>1.58%</td>
+                <td>4.10%</td><td>0.39×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>16,900</td><td>31,384</td><td>323</td>
+                <td>0.038%</td><td>1.91%</td>
+                <td>3.72%</td><td>0.51×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,839</td><td>31,652</td><td>251</td>
+                <td>0.032%</td><td>1.27%</td>
+                <td>4.06%</td><td>0.31×</td></tr></tbody></table></div></section><section><h2>Vacuum and washer</h2>
+        <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>appliances.kitchen.washer</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and appliances.kitchen.washer"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>76,026</td><td>73,082</td><td>891</td>
+                <td>0.023%</td><td>1.17%</td>
+                <td>1.92%</td><td>0.61×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>18,684</td><td>13,776</td><td>168</td>
+                <td>0.020%</td><td>0.90%</td>
+                <td>1.62%</td><td>0.55×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,319</td><td>11,384</td><td>110</td>
+                <td>0.014%</td><td>0.57%</td>
+                <td>1.45%</td><td>0.39×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>18,502</td><td>13,610</td><td>148</td>
+                <td>0.018%</td><td>0.80%</td>
+                <td>1.61%</td><td>0.50×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,076</td><td>11,159</td><td>88</td>
+                <td>0.011%</td><td>0.46%</td>
+                <td>1.43%</td><td>0.32×</td></tr></tbody></table></div></section><section><h2>Light and blanket</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>furniture.bedroom.blanket</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and furniture.bedroom.blanket"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>24,888</td><td>873</td>
+                <td>0.023%</td><td>0.08%</td>
+                <td>0.65%</td><td>0.12×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>8,475</td><td>268</td>
+                <td>0.032%</td><td>0.07%</td>
+                <td>1.00%</td><td>0.07×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>8,868</td><td>155</td>
+                <td>0.020%</td><td>0.05%</td>
+                <td>1.13%</td><td>0.05×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>8,385</td><td>246</td>
+                <td>0.029%</td><td>0.07%</td>
+                <td>0.99%</td><td>0.07×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>8,749</td><td>136</td>
+                <td>0.017%</td><td>0.05%</td>
+                <td>1.12%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Sandals and light</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes.sandals</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes.sandals and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>28,878</td><td>1,127,542</td><td>856</td>
+                <td>0.022%</td><td>2.96%</td>
+                <td>29.55%</td><td>0.10×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>9,505</td><td>366,106</td><td>274</td>
+                <td>0.032%</td><td>2.88%</td>
+                <td>43.13%</td><td>0.07×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>6,543</td><td>298,853</td><td>134</td>
+                <td>0.017%</td><td>2.05%</td>
+                <td>38.03%</td><td>0.05×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>9,423</td><td>363,877</td><td>254</td>
+                <td>0.030%</td><td>2.70%</td>
+                <td>43.09%</td><td>0.06×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>6,487</td><td>295,590</td><td>124</td>
+                <td>0.016%</td><td>1.91%</td>
+                <td>37.95%</td><td>0.05×</td></tr></tbody></table></div></section><section><h2>Shoes and clocks</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>electronics.clocks</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and electronics.clocks"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>91,421</td><td>117,963</td><td>821</td>
+                <td>0.022%</td><td>0.90%</td>
+                <td>3.09%</td><td>0.29×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>21,469</td><td>24,793</td><td>172</td>
+                <td>0.020%</td><td>0.80%</td>
+                <td>2.92%</td><td>0.27×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,736</td><td>16,388</td><td>76</td>
+                <td>0.010%</td><td>0.39%</td>
+                <td>2.09%</td><td>0.18×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>21,267</td><td>24,608</td><td>155</td>
+                <td>0.018%</td><td>0.73%</td>
+                <td>2.91%</td><td>0.25×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,483</td><td>16,194</td><td>72</td>
+                <td>0.009%</td><td>0.37%</td>
+                <td>2.08%</td><td>0.18×</td></tr></tbody></table></div></section><section><h2>Coffee_grinder and faucet</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.coffee_grinder</code>. B = <code>construction.components.faucet</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.coffee_grinder and construction.components.faucet"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>27,403</td><td>23,081</td><td>805</td>
+                <td>0.021%</td><td>2.94%</td>
+                <td>0.60%</td><td>4.86×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>8,085</td><td>10,472</td><td>282</td>
+                <td>0.033%</td><td>3.49%</td>
+                <td>1.23%</td><td>2.83×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>2,201</td><td>3,240</td><td>62</td>
+                <td>0.008%</td><td>2.82%</td>
+                <td>0.41%</td><td>6.83×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>7,981</td><td>10,287</td><td>250</td>
+                <td>0.030%</td><td>3.13%</td>
+                <td>1.22%</td><td>2.57×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>2,164</td><td>3,180</td><td>56</td>
+                <td>0.007%</td><td>2.59%</td>
+                <td>0.41%</td><td>6.34×</td></tr></tbody></table></div></section><section><h2>Vacuum and smartphone</h2>
+        <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>76,026</td><td>620,551</td><td>789</td>
+                <td>0.021%</td><td>1.04%</td>
+                <td>16.26%</td><td>0.06×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>18,684</td><td>276</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.03%</td><td>0.16×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,319</td><td>296</td><td>2</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.27×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>18,502</td><td>269</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,076</td><td>282</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.14×</td></tr></tbody></table></div></section><section><h2>Refrigerators and smartphone</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>electronics.smartphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and electronics.smartphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>81,022</td><td>620,551</td><td>721</td>
+                <td>0.019%</td><td>0.89%</td>
+                <td>16.26%</td><td>0.05×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>17,139</td><td>276</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.03%</td><td>0.18×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>20,235</td><td>296</td><td>6</td>
+                <td>0.001%</td><td>0.03%</td>
+                <td>0.04%</td><td>0.79×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>16,900</td><td>269</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,839</td><td>282</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.04%</td><td>0.14×</td></tr></tbody></table></div></section><section><h2>Washer and massager</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>appliances.personal.massager</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and appliances.personal.massager"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>73,082</td><td>91,958</td><td>703</td>
+                <td>0.018%</td><td>0.96%</td>
+                <td>2.41%</td><td>0.40×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>13,776</td><td>31,741</td><td>271</td>
+                <td>0.032%</td><td>1.97%</td>
+                <td>3.74%</td><td>0.53×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>11,384</td><td>32,191</td><td>166</td>
+                <td>0.021%</td><td>1.46%</td>
+                <td>4.10%</td><td>0.36×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>13,610</td><td>31,384</td><td>226</td>
+                <td>0.027%</td><td>1.66%</td>
+                <td>3.72%</td><td>0.45×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>11,159</td><td>31,652</td><td>124</td>
+                <td>0.016%</td><td>1.11%</td>
+                <td>4.06%</td><td>0.27×</td></tr></tbody></table></div></section><section><h2>Headphone and bicycle</h2>
+        <p>Below the replication criteria. A = <code>electronics.audio.headphone</code>. B = <code>sport.bicycle</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.audio.headphone and sport.bicycle"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>112,716</td><td>139,534</td><td>695</td>
+                <td>0.018%</td><td>0.62%</td>
+                <td>3.66%</td><td>0.17×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>31,229</td><td>47,049</td><td>201</td>
+                <td>0.024%</td><td>0.64%</td>
+                <td>5.54%</td><td>0.12×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>31,625</td><td>33,555</td><td>136</td>
+                <td>0.017%</td><td>0.43%</td>
+                <td>4.27%</td><td>0.10×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>30,954</td><td>46,787</td><td>191</td>
+                <td>0.023%</td><td>0.62%</td>
+                <td>5.54%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>31,241</td><td>33,252</td><td>127</td>
+                <td>0.016%</td><td>0.41%</td>
+                <td>4.27%</td><td>0.10×</td></tr></tbody></table></div></section><section><h2>Notebook and headphone</h2>
+        <p>Below the replication criteria. A = <code>computers.notebook</code>. B = <code>electronics.audio.headphone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for computers.notebook and electronics.audio.headphone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>37,435</td><td>112,716</td><td>691</td>
+                <td>0.018%</td><td>1.85%</td>
+                <td>2.95%</td><td>0.62×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>607</td><td>31,229</td><td>40</td>
+                <td>0.005%</td><td>6.59%</td>
+                <td>3.68%</td><td>1.79×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>791</td><td>31,625</td><td>26</td>
+                <td>0.003%</td><td>3.29%</td>
+                <td>4.02%</td><td>0.82×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>580</td><td>30,954</td><td>30</td>
+                <td>0.004%</td><td>5.17%</td>
+                <td>3.67%</td><td>1.41×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>765</td><td>31,241</td><td>17</td>
+                <td>0.002%</td><td>2.22%</td>
+                <td>4.01%</td><td>0.55×</td></tr></tbody></table></div></section><section><h2>Hob and oven</h2>
+        <p>Met the replication criteria. A = <code>appliances.kitchen.hob</code>. B = <code>appliances.kitchen.oven</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.hob and appliances.kitchen.oven"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>5,534</td><td>15,060</td><td>668</td>
+                <td>0.018%</td><td>12.07%</td>
+                <td>0.39%</td><td>30.58×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>1,582</td><td>3,799</td><td>258</td>
+                <td>0.030%</td><td>16.31%</td>
+                <td>0.45%</td><td>36.44×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>1,196</td><td>7,380</td><td>172</td>
+                <td>0.022%</td><td>14.38%</td>
+                <td>0.94%</td><td>15.31×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>1,542</td><td>3,733</td><td>235</td>
+                <td>0.028%</td><td>15.24%</td>
+                <td>0.44%</td><td>34.47×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>1,142</td><td>7,272</td><td>149</td>
+                <td>0.019%</td><td>13.05%</td>
+                <td>0.93%</td><td>13.98×</td></tr></tbody></table></div></section><section><h2>Smartphone and tablet</h2>
+        <p>Below the replication criteria. A = <code>electronics.smartphone</code>. B = <code>electronics.tablet</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.smartphone and electronics.tablet"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>620,551</td><td>15,672</td><td>623</td>
+                <td>0.016%</td><td>0.10%</td>
+                <td>0.41%</td><td>0.24×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>276</td><td>1,544</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.18%</td><td>0.00×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>296</td><td>1,925</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.24%</td><td>0.00×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>269</td><td>1,528</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.18%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>282</td><td>1,884</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.24%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Light and subwoofer</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.audio.subwoofer</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.audio.subwoofer"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>16,649</td><td>604</td>
+                <td>0.016%</td><td>0.05%</td>
+                <td>0.44%</td><td>0.12×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>4,304</td><td>200</td>
+                <td>0.024%</td><td>0.05%</td>
+                <td>0.51%</td><td>0.11×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>2,895</td><td>108</td>
+                <td>0.014%</td><td>0.04%</td>
+                <td>0.37%</td><td>0.10×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>4,272</td><td>188</td>
+                <td>0.022%</td><td>0.05%</td>
+                <td>0.51%</td><td>0.10×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>2,870</td><td>104</td>
+                <td>0.013%</td><td>0.04%</td>
+                <td>0.37%</td><td>0.10×</td></tr></tbody></table></div></section><section><h2>Shoes and massager</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>appliances.personal.massager</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and appliances.personal.massager"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>91,421</td><td>91,958</td><td>596</td>
+                <td>0.016%</td><td>0.65%</td>
+                <td>2.41%</td><td>0.27×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>21,469</td><td>31,741</td><td>166</td>
+                <td>0.020%</td><td>0.77%</td>
+                <td>3.74%</td><td>0.21×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,736</td><td>32,191</td><td>194</td>
+                <td>0.025%</td><td>0.98%</td>
+                <td>4.10%</td><td>0.24×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>21,267</td><td>31,384</td><td>149</td>
+                <td>0.018%</td><td>0.70%</td>
+                <td>3.72%</td><td>0.19×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,483</td><td>31,652</td><td>173</td>
+                <td>0.022%</td><td>0.89%</td>
+                <td>4.06%</td><td>0.22×</td></tr></tbody></table></div></section><section><h2>Washer and tv</h2>
+        <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>electronics.video.tv</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and electronics.video.tv"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>73,082</td><td>58,316</td><td>545</td>
+                <td>0.014%</td><td>0.75%</td>
+                <td>1.53%</td><td>0.49×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>13,776</td><td>4,017</td><td>2</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.47%</td><td>0.03×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>11,384</td><td>3,223</td><td>6</td>
+                <td>0.001%</td><td>0.05%</td>
+                <td>0.41%</td><td>0.13×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>13,610</td><td>3,983</td><td>1</td>
+                <td>0.000%</td><td>0.01%</td>
+                <td>0.47%</td><td>0.02×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>11,159</td><td>3,186</td><td>5</td>
+                <td>0.001%</td><td>0.04%</td>
+                <td>0.41%</td><td>0.11×</td></tr></tbody></table></div></section><section><h2>Keds and light</h2>
+        <p>Below the replication criteria. A = <code>apparel.shoes.keds</code>. B = <code>construction.tools.light</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes.keds and construction.tools.light"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>23,211</td><td>1,127,542</td><td>543</td>
+                <td>0.014%</td><td>2.34%</td>
+                <td>29.55%</td><td>0.08×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>5,793</td><td>366,106</td><td>136</td>
+                <td>0.016%</td><td>2.35%</td>
+                <td>43.13%</td><td>0.05×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>5,879</td><td>298,853</td><td>111</td>
+                <td>0.014%</td><td>1.89%</td>
+                <td>38.03%</td><td>0.05×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>5,708</td><td>363,877</td><td>121</td>
+                <td>0.014%</td><td>2.12%</td>
+                <td>43.09%</td><td>0.05×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>5,761</td><td>295,590</td><td>91</td>
+                <td>0.012%</td><td>1.58%</td>
+                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Smartphone and telephone</h2>
+        <p>Below the replication criteria. A = <code>electronics.smartphone</code>. B = <code>electronics.telephone</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for electronics.smartphone and electronics.telephone"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>620,551</td><td>9,699</td><td>534</td>
+                <td>0.014%</td><td>0.09%</td>
+                <td>0.25%</td><td>0.34×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>276</td><td>699</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.08%</td><td>0.00×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>296</td><td>583</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.07%</td><td>0.00×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>269</td><td>691</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.08%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>282</td><td>567</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.07%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Light and toys</h2>
+        <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>kids.toys</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and kids.toys"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>1,127,542</td><td>19,839</td><td>532</td>
+                <td>0.014%</td><td>0.05%</td>
+                <td>0.52%</td><td>0.09×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>366,106</td><td>5,471</td><td>209</td>
+                <td>0.025%</td><td>0.06%</td>
+                <td>0.64%</td><td>0.09×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>298,853</td><td>5,066</td><td>79</td>
+                <td>0.010%</td><td>0.03%</td>
+                <td>0.64%</td><td>0.04×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>363,877</td><td>5,390</td><td>190</td>
+                <td>0.023%</td><td>0.05%</td>
+                <td>0.64%</td><td>0.08×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>295,590</td><td>4,969</td><td>64</td>
+                <td>0.008%</td><td>0.02%</td>
+                <td>0.64%</td><td>0.03×</td></tr></tbody></table></div></section><section><h2>Faucet and ski</h2>
+        <p>Below the replication criteria. A = <code>construction.components.faucet</code>. B = <code>sport.ski</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for construction.components.faucet and sport.ski"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>23,081</td><td>12,067</td><td>531</td>
+                <td>0.014%</td><td>2.30%</td>
+                <td>0.32%</td><td>7.27×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>10,472</td><td>1,902</td><td>5</td>
+                <td>0.001%</td><td>0.05%</td>
+                <td>0.22%</td><td>0.21×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>3,240</td><td>2,140</td><td>1</td>
+                <td>0.000%</td><td>0.03%</td>
+                <td>0.27%</td><td>0.11×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>10,287</td><td>1,863</td><td>4</td>
+                <td>0.000%</td><td>0.04%</td>
+                <td>0.22%</td><td>0.18×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>3,180</td><td>2,089</td><td>0</td>
+                <td>0.000%</td><td>0.00%</td>
+                <td>0.27%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Vacuum and refrigerators</h2>
+        <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>appliances.kitchen.refrigerators</code>.</p>
+        <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and appliances.kitchen.refrigerators"><table>
+        <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
+        <tbody><tr><th scope="row">October through February</th><td>3,815,295</td>
+                <td>76,026</td><td>81,022</td><td>514</td>
+                <td>0.013%</td><td>0.68%</td>
+                <td>2.12%</td><td>0.32×</td></tr><tr><th scope="row">March</th><td>848,872</td>
+                <td>18,684</td><td>17,139</td><td>123</td>
+                <td>0.014%</td><td>0.66%</td>
+                <td>2.02%</td><td>0.33×</td></tr><tr><th scope="row">April</th><td>785,767</td>
+                <td>19,319</td><td>20,235</td><td>102</td>
+                <td>0.013%</td><td>0.53%</td>
+                <td>2.58%</td><td>0.21×</td></tr><tr><th scope="row">March, short sessions</th><td>844,381</td>
+                <td>18,502</td><td>16,900</td><td>103</td>
+                <td>0.012%</td><td>0.56%</td>
+                <td>2.00%</td><td>0.28×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
+                <td>19,076</td><td>19,839</td><td>80</td>
+                <td>0.010%</td><td>0.42%</td>
+                <td>2.55%</td><td>0.16×</td></tr></tbody></table></div></section><p><a href="../data/store.json">Download the aggregate data</a></p></main></html>

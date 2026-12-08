@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What happens after “Add to cart”? | Shopping journeys</title>
-  <meta name="description" content="Compare six paths after a first cart addition. See which path accounts for the most shoppers with no recorded purchase and choose where to investigate.">
+  <title>After “Add to cart,” what actually sells? | Shopping journeys</title>
+  <meta name="description" content="Follow the item a shopper added to their cart across seven months and thirteen departments.">
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/newsreader.css">
   <link rel="stylesheet" href="assets/source-sans.css">
@@ -16,118 +16,14 @@
 <a class="skip" href="#story">Skip to article</a>
 <nav class="mast" aria-label="Article navigation"><a href="#story" class="brand">Shopping journeys</a><a href="eda/index.html">Explore the data <span aria-hidden="true">↗</span></a></nav>
 <main id="story">
-  <header class="lead">
-    <div class="headline">
-      <h1>What happens <span>after <em>“Add to cart”?</em></span></h1>
-      <p class="deck">Across the store, the item in the cart often appears again before checkout. How widespread is that pattern, and how often do shoppers end up buying something else?</p>
-      <p class="byline">Christopher Lee, Mustafa Mirza and Issaram Laouan</p>
-      <a class="read-chart" href="#first-view">Follow the shopping journey ↓</a>
-    </div>
-    <aside class="opening-stat" aria-label="Opening finding">
-      <div class="dot-field" id="hero-dots" aria-hidden="true"></div>
-      <p><strong>13 of 13 departments</strong> had the same most common next action after a first cart: another recorded view of the carted item.</p>
-      <span class="fine">Each dot is one named department. October 2019 through April 2020.</span>
-    </aside>
-  </header>
-  <noscript><p class="static-note">The figures show the full seven months. Enable JavaScript to change the department, month or shopping path.</p></noscript>
-  <div class="prose opening"><p>A shopper adds an item to their cart. What would you expect the store to record next: a purchase, a different product, or another view of the same item? Across all 13 named departments, another view of the carted item came first most often. For an owner, the next question is whether that shopper ultimately buys the item.</p></div>
-  <section id="first-view">
-    <div class="prose"><h2>How far does a first view lead?</h2>
-      <p>Start with 1,000 first viewers in a department. How many reach a cart, and how many go on to buy within seven days? Each bar counts people from that original thousand. Everyone in the purchase bar also appears in the cart bar.</p>
-    </div>
-    <figure class="figure" id="funnel-figure">
-      <figcaption><span class="figure-num">Figure 1</span><h3>From a first view to a purchase</h3></figcaption>
-      <div class="filters pair-controls"><label>Department<select data-pair="0"></select></label></div>
-      <p id="intro-scope" class="scope" aria-live="polite"></p>
-      <div id="intro-chart"></div><p id="timing-summary" class="readout"></p>
-      <p id="intro-note" class="figure-note"></p>
-      <details><summary>See exact counts and times</summary><div id="funnel-table" class="table-scroll"></div></details>
-    </figure>
-    <div class="prose">
-      <p>The elapsed time below the bars includes time between visits. The median tells the owner how quickly half the shoppers who completed the funnel reached purchase.</p>
-    </div>
-  </section>
-  <div class="prose"><h2>Which path deserves a closer look?</h2><p>Start a fresh seven-day clock at the first qualifying cart. Now we can follow people whose earlier browsing we may never have seen. If the team has one study to run, which next action accounts for the most shoppers with no recorded purchase?</p></div>
-  <figure class="figure priority" id="research-priority" aria-labelledby="priority-title">
-    <figcaption><span class="figure-num">Figure 2</span><h2 id="priority-title">Which cart path should the team study first?</h2></figcaption>
-    <div class="filters"><label>Department<select id="priority-dept" data-pair="0"></select></label>
-    <label>Month of first cart<select id="priority-month">__MONTH_OPTIONS__</select></label>
-    </div>
-    <p class="scope">Each row follows shoppers from their first cart to their next recorded event. Bars count shoppers with no purchase recorded in the next seven days. The rate shows what fraction of each path they represent.</p>
-
-    <div id="priority-chart"></div>
-    <p class="figure-note"><strong>Tied actions</strong> means two or more kinds of action were recorded in the first second with activity after the cart addition. For example, a view and a purchase had the same timestamp, so their order is unknown.</p>
-    <p class="research-readout" id="priority-readout" aria-live="polite"></p>
-    <p class="figure-note">Select a path name to see what its shoppers bought.</p>
-    <details id="all-departments" open><summary>Which department has the most same-item views followed by no purchase?</summary>
-    <p class="fine">The ranking follows shoppers whose next event was a view of the item just added. Each bar counts shoppers on that path with no storewide purchase recorded within seven days. Choose a row to explore all six paths for that department.</p><div id="department-ranking"></div>
-    <p class="fine">Missing category groups records without a department label. A shopper can qualify in more than one department.</p></details>
-  </figure>
-  <div class="prose"><p>Counts and rates answer different business questions. Construction had the most shoppers who viewed the carted item next and had no recorded purchase that week (390,524), followed by Electronics (306,618) and Appliances (268,091). Yet the repeat view itself was most common in Stationery (60.7% of first carts) and least common in Construction (46.7%). A high count tells the owner where a study could reach more people. A high rate tells them where the sequence is easiest to observe.</p>
-  </div>
-  <section id="next-action">
-    <div class="prose"><h2>The cart often leads back to the item</h2>
-      <p>Does a difference between departments persist throughout the seven months, or does it depend on when the owner looks? Choose two departments and follow the same action over time.</p>
-    </div>
-    <figure class="figure" id="flow-figure">
-      <figcaption><span class="figure-num">Figure 3</span><h3 id="trend-title">How often did shoppers view the carted item next?</h3></figcaption>
-      <div class="filters"><label>Cart department<select id="department" data-pair="0"></select></label>
-      <label>Compare with<select data-pair="1"></select></label>
-      <label>Next action<select id="trend-action"></select></label></div>
-      <p id="trend-scope" class="scope">Share of each department’s first carts followed by the selected action, October 2019 through April 2020.</p>
-      <p class="trend-finding" id="trend-finding"></p>
-      <div id="trend-lines"></div>
-      <div class="follow-controls"><label>Explore a month<select id="entry">__MONTH_OPTIONS__</select></label><a id="trend-follow" href="#outcome-figure"></a></div>
-      <details id="action-detail"><summary>See all six actions for this period</summary>
-      <div id="action-key" class="action-key"></div>
-      <div class="comparison-head"><span>Next recorded action</span><div class="share-axis" aria-hidden="true"><i>0%</i><i>25%</i><i>50%</i><i>75%</i><i>100%</i></div><span id="col-focus"></span><span id="col-peer"></span></div>
-      <div id="actions" class="actions" role="group" aria-label="Select a next action to follow into Figure 4"></div>
-      <p class="figure-note"><strong>Added to cart again</strong> means the shopper’s next recorded action was another cart addition anywhere in the store. It could involve the original product or a different one.</p>
-      <p class="figure-note"><strong>Tied actions</strong> means two or more kinds of action were recorded in the first second with activity after the cart addition. For example, a view and a purchase had the same timestamp, so their order is unknown.</p>
-      <p id="selected-gap" class="gap-note"></p>
-      <p id="branch-readout" class="readout" aria-live="polite"></p>
-      <div class="follow-controls"><a href="#outcome-figure">Follow the first department into Figure 4 ↓</a><button id="origin" aria-pressed="false">Include all first carts</button></div>
-      </details>
-      <details id="months-detail"><summary>See monthly counts and category coverage</summary>
-        <p class="fine">Each point shows a share of that department’s qualifying first carts. Counts below the percentages give each group’s size. Label coverage is the share of all storewide event rows that month with a known category. Choose a month to follow it into Figure 4.</p>
-        <div id="month-chart"></div>
-      </details>
-    </figure>
-    <div class="prose">
-      <p>A gap that lasts one month calls for a different investigation from one that persists across the period. Check category coverage alongside the monthly rates: more events had a known department in December than in November.</p>
-    </div>
-  </section>
-  <section id="outcomes">
-    <div class="prose"><h2>What became of the carted item?</h2>
-      <p>Start with shoppers whose next event was another view of the carted item. Among those who went on to purchase, the share who bought only other items ranged from <strong>33.6% in Sport to 46.8% in Medicine</strong> across the named departments. An owner tracking any purchase would miss that distinction in every department.</p>
-    </div>
-    <figure class="figure" id="outcome-figure" tabindex="-1">
-      <figcaption><span class="figure-num">Figure 4</span><h3>Trace the carted item through the week</h3></figcaption>
-      <div class="filters"><label>Department<select data-pair="0"></select></label><label>Follow shoppers whose next action was<select id="outcome-action"></select></label><label>Month of first cart<select id="outcome-month">__MONTH_OPTIONS__</select></label></div>
-      <p class="scope" id="outcome-scope" aria-live="polite"></p>
-      <div id="trace-source" class="trace-source"></div>
-      <p class="figure-note">Read from left to right. Wider ribbons carry more shoppers.</p>
-      <div id="purchase-flow" class="sankey-wrap"></div>
-      <div id="counts" class="purchase-tree flow-transcript"></div>
-      <p class="readout" id="buyer-insight" aria-live="polite"></p>
-      <p class="figure-note">Anyone who bought the original item counts in that branch, including shoppers who also bought other items.</p>
-    </figure>
-    <div class="prose"><p>Use the two branches to track separate outcomes: did the shopper buy anything, and did they buy the item they originally carted? A change that improves one measure may leave the other unchanged.</p></div>
-  </section>
-  <section class="prose conclusion"><h2>Run a test before changing the cart</h2>
-    <p>Start with the shared cart experience. Add an item on a test account and wait, then deliberately reopen it. Repeat the check in several departments. Does the log distinguish an automatic page load from a shopper choosing to look again? That distinction changes how the owner should interpret the most common next event across the store.</p>
-    <p>If the views reflect deliberate visits, observe shoppers in departments with different repeat-view rates. Find out what information they return for before choosing a design change. Test the change against the current cart and measure both seven-day purchases of the carted item and purchases of any item, broken down by department.</p>
-  </section>
-  <footer class="methods">
-    <details><summary>Sources and how we counted</summary>
-      <p>Team 13 analyzed all seven author-listed monthly files, totaling 411,709,736 product events. Each row links a UTC timestamp and a product view, cart addition or purchase to recorded IDs. People are represented by user IDs. The event fields do not identify what triggered a view. The data come from one store and cover purchases we can observe there. <a href="https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store">Kechinov’s dataset</a> · <a href="https://data.rees46.com/datasets/marketplace/">REES46 monthly archives</a></p>
-      <p><strong>View to purchase.</strong> Each eligible user enters once per recorded top-level department, at their first observed category view. We count the first cart strictly after that view and before the first category purchase, if there was one. Purchase requires all three first events in order. They can involve different products. Average times use the same set of completers at both milestones. The two departments can include some of the same users.</p>
-      <p><strong>After the cart.</strong> Entry is the user’s first observed cart in that department. At its timestamp all recorded events for the user must be cart additions for one identifiable product. A new seven-day window starts at that time. The next strictly later timestamp anywhere in the store determines the branch. Different next actions at the same second share a “Tied actions” branch. “No later event” means the record ends for that user during this window. These purchases can occur in a later session or a different department. In the research ranking, a path’s count is its shoppers minus those with any observed purchase. The path rate divides that count by all shoppers on that path. Its contribution to the department divides the same count by all qualifying department shoppers with no observed purchase.</p>
-      <p><strong>Coverage.</strong> Both analyses require seven observable days and exclude activity at or after the window’s endpoint. Late April supplies follow-up. Across all seven files, 15.8% of events lacked a category label. On November 15, the records contain views and carts but zero purchases. These gaps affect what we can observe. First observed activity can also occur midway through a real shopping journey.</p>
-      <p><a href="eda/index.html">Explore the 38 EDA views and their data tables</a> · <a href="https://github.com/Mustafa16192/si649-shopping-journeys">Analysis code and reproduction instructions</a></p>
-      <p class="fine">Analysis, writing and implementation developed with AI assistance.</p>
-    </details>
-  </footer>
-</main>
-</body>
-</html>
+<header class="lead"><div><h1>After “Add to cart,” <em>what actually sells?</em></h1><p class="deck">A sale tells a store owner that someone bought something. Follow the item that first went into the cart and a different story emerges.</p><p class="byline">Christopher Lee, Mustafa Mirza and Issaram Laouan</p></div><aside class="opening-stat"><p><strong>13 of 13 departments</strong>The most common next action after a first cart was another recorded view of the same item. That held in every month we observed.</p></aside></header>
+<section><div class="prose"><h2>Two ways to read a busier cart</h2><p>Imagine watching a thousand people enter your store. How many put something in a cart? Of the people who do, how many finish their purchase? Those questions can point in different directions.</p><p>We followed the first product view recorded for each shopper at one online marketplace. For the next seven days, a shopper counted as completing the funnel if the log showed a view, a cart addition and a purchase in that order.</p></div>
+<figure class="figure" id="funnel-figure"><figcaption><span class="figure-num">Figure 1</span><h3>More shoppers reached the cart in November. A smaller share of them finished.</h3></figcaption><div id="lines"></div><label>Month of first view <select id="view-month"></select></label><p class="readout" id="funnel-note" aria-live="polite"></p><details><summary>Monthly counts and recording coverage</summary><div id="funnel-table"></div><p>November 15 had recorded views and carts but no recorded purchases. Excluding follow-up windows that overlap flagged recording dates, November’s rates are 12.1% and 50.0%. Both October-to-November directions still hold.</p></details></figure></section>
+<section><div class="prose"><h2>Follow the item from here</h2><p>Now start a fresh clock at the shopper’s first recorded cart addition anywhere in the store. We need to know which product they added and have seven full days left to observe them. That gives us 3,353,169 shoppers, counted once each, including people whose earlier browsing we never saw.</p><p>For about 54 of every 100, the next thing the store recorded was another view of the product just added. A busy department can account for many such views even when they happen less often per shopper.</p></div>
+<figure class="figure" id="research-priority"><figcaption><span class="figure-num">Figure 2</span><h3>Where does the cart lead back to the item?</h3></figcaption><div class="filters"><label>Month of first cart<select id="cart-month"></select></label><label>Rank departments by<select id="rank"><option value="share">Share of first carts</option><option value="count">Number of shoppers</option></select></label></div><p class="scope">The bar shows another view of the carted item. The vertical mark shows the next-most-common action. Select a department to follow its shoppers below.</p><div id="ranks"></div><p class="fine" id="rank-note" aria-live="polite"></p><details><summary>What counts as a next action?</summary><p>We use the first timestamp strictly after the cart addition. A tied action means two kinds of event share that timestamp, so their order is unknown. Another cart addition can involve any product. Shoppers with no later event within seven days stay in the denominator. Missing department labels are included in storewide totals.</p></details></figure></section>
+<section><div class="prose"><h2>The next view gives the owner a clue</h2><p>Suppose two shoppers each add a product. One shopper’s next recorded action is a view of that same product. The other’s next recorded action is a view of a different product. Which shopper is more likely to buy the original item within the week?</p></div>
+<figure class="figure" id="flow-figure"><figcaption><span class="figure-num">Figure 3</span><h3>What difference does the next view make?</h3></figcaption><div class="filters"><label>Cart department<select id="department"></select></label><label>Count a shopper who<select id="metric"><option value="same">Bought the carted item</option><option value="buy">Bought anything</option></select></label></div><p class="scope" id="compare-scope"></p><div id="comparison"></div><p class="readout" id="compare-note" aria-live="polite"></p></figure><div class="prose"><p>These groups formed through shoppers’ recorded actions. A second view could reflect a deliberate return, or the page could have reloaded. The difference gives the owner a reason to check how the site records a view before changing checkout.</p></div></section>
+<section><div class="prose"><h2>One purchase can have two endings</h2><p>Counting every sale as a success for the carted product hides an important distinction. Follow the purchase ribbon below. Some buyers took home the original product. Others bought only different products.</p></div>
+<figure class="figure" id="outcome-figure"><figcaption><span class="figure-num">Figure 4</span><h3>What became of the carted item?</h3></figcaption><div class="filters"><label>Department<select id="out-dept"></select></label><label>Month of first cart<select id="out-month"></select></label><label>Next action<select id="branch"></select></label></div><p class="scope" id="flow-scope"></p><div id="purchase-flow" class="sankey-wrap"></div><p class="readout" id="end-note" aria-live="polite"></p><details><summary>Read the outcome counts</summary><div id="outcome-counts"></div></details><p class="fine">Ribbon width represents shoppers. Buying the carted item includes buying it alongside other products. Follow-up ends seven days after the first cart addition.</p></figure></section>
+<section class="prose"><h2>Which products belong together?</h2><p>Buying something else over a week leaves an open question. What actually sells together in one shopping session? We grouped purchase records by shopper and session and counted each product once. Of 5,449,934 purchase sessions, 477,391 contained at least two distinct products.</p><p>Cooktops and ovens offer a concrete merchandising test. In April, <strong>14.4% of purchase sessions containing a cooktop also contained an oven</strong>. Ovens appeared in 0.94% of all purchase sessions. Both products appeared together in 172 sessions that month, and the pairing also appeared in March. <a href="eda/baskets.html">See the purchase-session pairs and their counts.</a></p><p>First check what the storefront logs when someone adds an item and waits. Then test a compatible-oven suggestion against the existing cart experience for shoppers adding a cooktop. Compare the share of assigned shoppers who buy both products and the share who buy the cooktop. Those two outcomes will tell the owner whether the suggestion helps shoppers complete the purchase they started.</p></section>
+<footer class="methods"><details><summary>Sources, timing and how we counted</summary><p>REES46 marketplace records cover October 2019 through April 2020 in UTC. The first-view and first-cart groups each need seven complete days of follow-up, including across month boundaries. First carts require a single identifiable product and only cart additions at the entry timestamp.</p><p>Among the 821,248 shoppers who finished the ordered funnel, mean elapsed time from the first view was 13.15 hours to cart and 18.13 hours to purchase. Elapsed time includes time away from the store.</p><div class="clockstrip"><span>First view<br>0 hours</span><span>First cart<br>13.15 hours</span><span>First purchase<br>18.13 hours</span></div><p>Purchase sessions approximate baskets because the files lack an order ID. The basket analysis counts associations across all valid sessions, including single-item sessions. A session can contain several purchase events.</p><a href="https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store">Dataset documentation</a> · <a href="eda/index.html">Explore the underlying data</a></details></footer></main></body></html>

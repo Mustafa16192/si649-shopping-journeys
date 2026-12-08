@@ -234,3 +234,25 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .trend-point:focus-visible {outline:3px solid black;z-index:2}
 
 #hero-dots {grid-template-columns:repeat(13,1fr);width:min(100%,240px)}
+
+.funnel-plot {height:125px;margin-top:14px}
+.trend-point[aria-pressed=true] {outline:2px solid var(--ink);outline-offset:2px}
+.storebar {display:grid;grid-template-columns:minmax(92px,1fr) 3fr minmax(55px,auto);gap:12px;align-items:center;width:100%;padding:6px 5px;border:0;border-bottom:1px solid var(--rule);background:transparent;text-align:left}
+.storebar:hover,.storebar[aria-pressed=true]{background:var(--tint)}
+.storebar strong{text-align:right;font-variant-numeric:tabular-nums}
+.store-rail{height:13px;background:#f1f2eb;position:relative}
+.store-rail i:first-child{display:block;background:var(--fern);height:100%}
+.store-rail .runner{position:absolute;top:-2px;height:17px;border-left:2px solid #80351c}
+#comparison .storebar{padding-block:16px;grid-template-columns:minmax(95px,1fr) 2fr auto}
+#comparison .storebar:nth-child(2) i{background:var(--clay)}
+.clockstrip{display:flex;justify-content:space-between;border-top:3px solid var(--fern);margin-top:20px}
+#funnel-table{overflow:auto}
+#funnel-table table{width:100%;font-variant-numeric:tabular-nums}
+#funnel-table td,#funnel-table th{text-align:right;padding:3px}
+h1 em{color:var(--fern)}
+.clockstrip {position:relative;height:76px;margin-inline:4px}
+.clockstrip span{position:absolute;top:0;font-size:14px}
+.clockstrip span:nth-child(2){left:72.53%;transform:translateX(-100%);text-align:right}
+.clockstrip span:last-child{right:0;text-align:right}
+.clockstrip span::before{content:"";display:block;height:8px;width:2px;background:var(--fern);margin:0 0 3px}
+.clockstrip span:not(:first-child)::before{margin-left:auto}
