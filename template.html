@@ -32,7 +32,7 @@
 <section><div class="prose"><h2>Where do shoppers stop?</h2><p>Follow shoppers from their first recorded view through the next seven days. The funnel shows who carted and then bought. The side branches show where shoppers went without a recorded purchase.</p></div>
 <figure class="figure" id="shopping-funnel"><figcaption><span class="figure-num">Figure 2</span><h3>From first view to purchase</h3></figcaption>
 <div class="filters"><label>First-view category<select id="overview-category"></select></label></div>
-<p class="scope">Seven-day outcomes · Funnel widths show the order of stages.</p>
+<p class="scope">Seven days after the first recorded view · Counts and rates show how many shoppers reached each stage.</p>
 <div class="sf-diagram" aria-live="polite">
   <ol class="sf-stages">
     <li><span class="sf-stage">Views</span><strong id="sf-views"></strong><small>Shoppers with a qualifying first view</small></li>
@@ -40,14 +40,16 @@
     <li><span class="sf-stage">Purchase after cart</span><strong id="sf-purchase"></strong><small id="sf-purchase-rate"></small></li>
   </ol>
   <svg class="sf-branches" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M2 45 H36 Q54 45 54 64 V141 Q54 150 66 150 H96 M2 150 H54"/>
+    <path d="M0 50 H26 C66 50 28 150 78 150 H100 M0 150 H78"/>
   </svg>
   <aside class="sf-drop">
-    <span class="sf-stage">No purchase</span><strong id="sf-lost"></strong>
+    <span class="sf-stage">No purchase in 7 days</span><strong id="sf-lost"></strong>
+    <small id="sf-lost-rate"></small>
+    <div class="sf-drop-bar" id="sf-drop-bar" aria-hidden="true"><span></span></div>
     <dl><div><dt>Never carted</dt><dd id="sf-no-cart"></dd></div><div><dt>Carted</dt><dd id="sf-cart-lost"></dd></div></dl>
   </aside>
 </div>
-<p class="readout" id="sf-bypass" aria-live="polite"></p>
+<p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>
 <details><summary>How we count funnel stages</summary><p>The funnel uses the same qualifying first-view cohort as the decision tree. The cart stage counts a cart recorded before any purchase, including shoppers who carted and never purchased. A purchase can be for the viewed item or for another product. “No purchase” means none was recorded during the seven-day window. A purchase without a preceding cart is shown separately.</p></details>
 </figure></section>
 <section><div class="prose"><h2>Follow the product that first drew attention</h2><p>The funnel shows how many shoppers reached each step. The decision tree shows which items they carted and bought, following them across sessions from their first recorded product view. Among shoppers who started with one identifiable product and bought within seven days, 448,070 bought that product and 544,998 bought only other items. Trace a branch to see how often shoppers bought their first product after carting it, carting something else, or making no recorded cart addition before purchase.</p></div>

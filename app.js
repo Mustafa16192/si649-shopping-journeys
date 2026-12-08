@@ -98,11 +98,13 @@
       "sf-purchase":count(purchases),
       "sf-purchase-rate":percent(purchases, carts)+" of shoppers who carted",
       "sf-lost":count(lost),
+      "sf-lost-rate":percent(lost,root.count)+" of first viewers",
       "sf-no-cart":count(noCart.outcomes.noPurchase),
       "sf-cart-lost":count(cartLost),
-      "sf-bypass":count(direct)+" shoppers purchased without a preceding cart ("+percent(direct,root.count)+" of first viewers)."
+      "sf-bypass":count(direct)+" shoppers · "+percent(direct,root.count)+" of first viewers"
     };
     for (const [id,value] of Object.entries(metrics)) byId(id).textContent = value;
+    byId("sf-drop-bar").style.setProperty("--cart-drop-share", lost ? (100*cartLost/lost)+"%" : "0%");
   }
 
   const firstViewCategories = [...new Set(data.journey.rows.map(row=>row.category))].sort();
