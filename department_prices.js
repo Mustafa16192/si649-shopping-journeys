@@ -337,6 +337,7 @@ window.renderDepartmentPrices = function (rows) {
       const volume = document.createElement("small");
       volume.textContent = compact.format(row.shoppers);
       button.append(value,volume);
+      button.addEventListener("pointerenter",() => inspect(row));
       button.addEventListener("focus",() => inspect(row));
       button.addEventListener("click",() => {
         inspect(row);

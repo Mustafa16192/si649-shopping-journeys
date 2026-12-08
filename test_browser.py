@@ -136,12 +136,23 @@ def department_prices(page):
     check(all('#department-comparison .dp-muted').length===select.options.length-1,'Legend brings one series forward');
     choose([]);
     check($('#comparison-detail').textContent.includes('559,240 of 1,269,293'), 'Clearing restores pooled any-item rate');
+    const pooled = $('#comparison-detail').textContent;
+    heatmap[2].dispatchEvent(new PointerEvent('pointerenter'));
+    check($('#heatmap-detail').textContent.includes('100–<200'), 'Hover previews the cart price band');
+    check(select.selectedOptions.length===0 && $('#comparison-detail').textContent===pooled &&
+      $('#comparison-handoff').hidden, 'Preview leaves the comparison alone');
     heatmap[2].click();
     check($('#comparison-detail').textContent.startsWith('100–<200') &&
         heatmap[2].getAttribute('aria-label').startsWith(select.selectedOptions[0].text+', '), 'Heatmap drilldown');
     check($('#price-same').getAttribute('aria-pressed')==='true', 'Heatmap uses same-item rate');
     check(document.activeElement.id==='comparison-handoff' && !$('#comparison-handoff').hidden &&
       heatmap[2].getAttribute('aria-pressed')==='true', 'Heatmap handoff names the opened cell and receives focus');
+    heatmap[7].focus();
+    check($('#heatmap-detail').textContent.includes('50–<100') && select.selectedOptions.length===1,
+      'Keyboard focus previews without adding a department');
+    heatmap[7].click();
+    check(select.selectedOptions.length===2 && $('#comparison-detail').textContent.startsWith('50–<100'),
+      'Opening a second department keeps both lines and inspects its price band');
     return heatmap.length+' cells and both outcomes';
     """)
 
