@@ -53,3 +53,11 @@ python build.py
 - `eda` contains source profiles, event totals, missing values, price bins, unique entity counts, and dates flagged by the recording check. `qa` reports cube reconciliation and the number of department-months where the same-item view led.
 
 The article and analysis were developed with AI assistance. Team members are Christopher Lee, Mustafa Mirza and Issaram Laouan. The earlier two-month article can be found in the repository history at commit `da83eb9`.
+
+## Monthly category sales
+
+Run `python export_sales.py` after EDA ingestion to rebuild `data/sales.json` from the seven cached monthly event Parquets. Use `--cache PATH` to select another EDA cache or `--output PATH` for a separate export. Each row contains `cat`, `month`, `sales`, and `orders`. Category is the purchased product’s top-level department, with `Unknown` for missing labels. Month is the purchase event’s UTC calendar month (`YYYY-MM`). Either axis can be `All`. Use the matching rollup row for each dashboard total.
+
+Sales sum the recorded price of every purchase event, including repeated events, to the cent. Returns, quantities and realized revenue cannot be verified from these records. The dataset has no order ID, so orders count distinct (user ID, session ID) pairs with a purchase in the selected scope. A session purchasing in two categories or months counts once in each and once in their combined scope. Adding order counts across categories or months can therefore double-count sessions.
+
+The October 2019 through April 2020 extract contains 6,848,824 purchase events totaling 2,057,447,227.86 in recorded sales. Four events lack a complete user/session key and contribute only to sales. The 5,449,934 distinct identified purchasing sessions reconcile with the basket profile in `data/store.json`. The exporter checks the overall sales and order counts against the source purchases and reconciles sales across both axes.

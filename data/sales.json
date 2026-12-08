@@ -1,0 +1,722 @@
+[
+  {
+    "cat": "All",
+    "month": "2019-10",
+    "sales": 229957502.27,
+    "orders": 629560
+  },
+  {
+    "cat": "All",
+    "month": "2019-11",
+    "sales": 275194890.5,
+    "orders": 773214
+  },
+  {
+    "cat": "All",
+    "month": "2019-12",
+    "sales": 344176829.14,
+    "orders": 970005
+  },
+  {
+    "cat": "All",
+    "month": "2020-01",
+    "sales": 261034870.1,
+    "orders": 690931
+  },
+  {
+    "cat": "All",
+    "month": "2020-02",
+    "sales": 381178935.42,
+    "orders": 754013
+  },
+  {
+    "cat": "All",
+    "month": "2020-03",
+    "sales": 321378408.32,
+    "orders": 849142
+  },
+  {
+    "cat": "All",
+    "month": "2020-04",
+    "sales": 244525792.11,
+    "orders": 786003
+  },
+  {
+    "cat": "All",
+    "month": "All",
+    "sales": 2057447227.86,
+    "orders": 5449934
+  },
+  {
+    "cat": "Unknown",
+    "month": "2019-10",
+    "sales": 22924937.13,
+    "orders": 154557
+  },
+  {
+    "cat": "Unknown",
+    "month": "2019-11",
+    "sales": 29880506.68,
+    "orders": 208621
+  },
+  {
+    "cat": "Unknown",
+    "month": "2019-12",
+    "sales": 9802944.49,
+    "orders": 80918
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-01",
+    "sales": 5672252.98,
+    "orders": 45180
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-02",
+    "sales": 7671860.74,
+    "orders": 45778
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-03",
+    "sales": 11707345.36,
+    "orders": 75359
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-04",
+    "sales": 12183027.22,
+    "orders": 66711
+  },
+  {
+    "cat": "Unknown",
+    "month": "All",
+    "sales": 99842874.6,
+    "orders": 676904
+  },
+  {
+    "cat": "accessories",
+    "month": "2019-10",
+    "sales": 68783.88,
+    "orders": 1481
+  },
+  {
+    "cat": "accessories",
+    "month": "2019-11",
+    "sales": 98203.02,
+    "orders": 2019
+  },
+  {
+    "cat": "accessories",
+    "month": "2019-12",
+    "sales": 598847.25,
+    "orders": 6833
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-01",
+    "sales": 397868.37,
+    "orders": 5136
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-02",
+    "sales": 500232.26,
+    "orders": 5448
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-03",
+    "sales": 410580.36,
+    "orders": 5901
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-04",
+    "sales": 298857.73,
+    "orders": 5783
+  },
+  {
+    "cat": "accessories",
+    "month": "All",
+    "sales": 2373372.87,
+    "orders": 32599
+  },
+  {
+    "cat": "apparel",
+    "month": "2019-10",
+    "sales": 624937.75,
+    "orders": 7233
+  },
+  {
+    "cat": "apparel",
+    "month": "2019-11",
+    "sales": 1181025.12,
+    "orders": 12659
+  },
+  {
+    "cat": "apparel",
+    "month": "2019-12",
+    "sales": 14482741.91,
+    "orders": 99468
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-01",
+    "sales": 9263129.0,
+    "orders": 59432
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-02",
+    "sales": 12851443.13,
+    "orders": 65273
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-03",
+    "sales": 12279459.61,
+    "orders": 74253
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-04",
+    "sales": 11869306.76,
+    "orders": 70546
+  },
+  {
+    "cat": "apparel",
+    "month": "All",
+    "sales": 62552043.28,
+    "orders": 388777
+  },
+  {
+    "cat": "appliances",
+    "month": "2019-10",
+    "sales": 13583121.92,
+    "orders": 67302
+  },
+  {
+    "cat": "appliances",
+    "month": "2019-11",
+    "sales": 18640501.67,
+    "orders": 88356
+  },
+  {
+    "cat": "appliances",
+    "month": "2019-12",
+    "sales": 50515555.18,
+    "orders": 154115
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-01",
+    "sales": 34519439.85,
+    "orders": 101618
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-02",
+    "sales": 37292548.54,
+    "orders": 96415
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-03",
+    "sales": 39714396.11,
+    "orders": 125815
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-04",
+    "sales": 42755125.22,
+    "orders": 152937
+  },
+  {
+    "cat": "appliances",
+    "month": "All",
+    "sales": 237020688.49,
+    "orders": 786186
+  },
+  {
+    "cat": "auto",
+    "month": "2019-10",
+    "sales": 1274031.65,
+    "orders": 9748
+  },
+  {
+    "cat": "auto",
+    "month": "2019-11",
+    "sales": 1375004.82,
+    "orders": 10054
+  },
+  {
+    "cat": "auto",
+    "month": "2019-12",
+    "sales": 1685413.35,
+    "orders": 7176
+  },
+  {
+    "cat": "auto",
+    "month": "2020-01",
+    "sales": 1149918.92,
+    "orders": 4748
+  },
+  {
+    "cat": "auto",
+    "month": "2020-02",
+    "sales": 2131955.17,
+    "orders": 5540
+  },
+  {
+    "cat": "auto",
+    "month": "2020-03",
+    "sales": 1727712.65,
+    "orders": 5961
+  },
+  {
+    "cat": "auto",
+    "month": "2020-04",
+    "sales": 742645.48,
+    "orders": 4856
+  },
+  {
+    "cat": "auto",
+    "month": "All",
+    "sales": 10086682.04,
+    "orders": 48078
+  },
+  {
+    "cat": "computers",
+    "month": "2019-10",
+    "sales": 11378874.65,
+    "orders": 24434
+  },
+  {
+    "cat": "computers",
+    "month": "2019-11",
+    "sales": 13994330.69,
+    "orders": 30137
+  },
+  {
+    "cat": "computers",
+    "month": "2019-12",
+    "sales": 7716097.72,
+    "orders": 31734
+  },
+  {
+    "cat": "computers",
+    "month": "2020-01",
+    "sales": 4865968.29,
+    "orders": 20612
+  },
+  {
+    "cat": "computers",
+    "month": "2020-02",
+    "sales": 5001734.69,
+    "orders": 21977
+  },
+  {
+    "cat": "computers",
+    "month": "2020-03",
+    "sales": 4420412.86,
+    "orders": 26208
+  },
+  {
+    "cat": "computers",
+    "month": "2020-04",
+    "sales": 2609908.76,
+    "orders": 18787
+  },
+  {
+    "cat": "computers",
+    "month": "All",
+    "sales": 49987327.66,
+    "orders": 173853
+  },
+  {
+    "cat": "construction",
+    "month": "2019-10",
+    "sales": 932995.02,
+    "orders": 7122
+  },
+  {
+    "cat": "construction",
+    "month": "2019-11",
+    "sales": 1080390.7,
+    "orders": 7998
+  },
+  {
+    "cat": "construction",
+    "month": "2019-12",
+    "sales": 217877857.62,
+    "orders": 439044
+  },
+  {
+    "cat": "construction",
+    "month": "2020-01",
+    "sales": 176061725.35,
+    "orders": 350124
+  },
+  {
+    "cat": "construction",
+    "month": "2020-02",
+    "sales": 269727985.57,
+    "orders": 386484
+  },
+  {
+    "cat": "construction",
+    "month": "2020-03",
+    "sales": 206191334.45,
+    "orders": 388372
+  },
+  {
+    "cat": "construction",
+    "month": "2020-04",
+    "sales": 136651670.39,
+    "orders": 320074
+  },
+  {
+    "cat": "construction",
+    "month": "All",
+    "sales": 1008523959.1,
+    "orders": 1898779
+  },
+  {
+    "cat": "country_yard",
+    "month": "2019-10",
+    "sales": 15695.45,
+    "orders": 70
+  },
+  {
+    "cat": "country_yard",
+    "month": "2019-11",
+    "sales": 12447.13,
+    "orders": 60
+  },
+  {
+    "cat": "country_yard",
+    "month": "2019-12",
+    "sales": 96773.6,
+    "orders": 1131
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-01",
+    "sales": 83728.99,
+    "orders": 1069
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-02",
+    "sales": 50391.22,
+    "orders": 1656
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-03",
+    "sales": 50946.79,
+    "orders": 1902
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-04",
+    "sales": 79116.39,
+    "orders": 3646
+  },
+  {
+    "cat": "country_yard",
+    "month": "All",
+    "sales": 389099.57,
+    "orders": 9532
+  },
+  {
+    "cat": "electronics",
+    "month": "2019-10",
+    "sales": 176464168.36,
+    "orders": 357464
+  },
+  {
+    "cat": "electronics",
+    "month": "2019-11",
+    "sales": 205250118.21,
+    "orders": 417753
+  },
+  {
+    "cat": "electronics",
+    "month": "2019-12",
+    "sales": 25401524.08,
+    "orders": 83198
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-01",
+    "sales": 17871134.36,
+    "orders": 57426
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-02",
+    "sales": 28022138.59,
+    "orders": 63592
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-03",
+    "sales": 30391852.16,
+    "orders": 78899
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-04",
+    "sales": 27770856.06,
+    "orders": 72710
+  },
+  {
+    "cat": "electronics",
+    "month": "All",
+    "sales": 511171791.82,
+    "orders": 1130860
+  },
+  {
+    "cat": "furniture",
+    "month": "2019-10",
+    "sales": 1673728.99,
+    "orders": 7594
+  },
+  {
+    "cat": "furniture",
+    "month": "2019-11",
+    "sales": 2543251.02,
+    "orders": 10332
+  },
+  {
+    "cat": "furniture",
+    "month": "2019-12",
+    "sales": 4306726.2,
+    "orders": 33942
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-01",
+    "sales": 3148919.3,
+    "orders": 23090
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-02",
+    "sales": 4723799.44,
+    "orders": 26813
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-03",
+    "sales": 3885581.12,
+    "orders": 31488
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-04",
+    "sales": 2840278.52,
+    "orders": 39663
+  },
+  {
+    "cat": "furniture",
+    "month": "All",
+    "sales": 23122284.59,
+    "orders": 172881
+  },
+  {
+    "cat": "kids",
+    "month": "2019-10",
+    "sales": 678140.67,
+    "orders": 4977
+  },
+  {
+    "cat": "kids",
+    "month": "2019-11",
+    "sales": 723763.26,
+    "orders": 5598
+  },
+  {
+    "cat": "kids",
+    "month": "2019-12",
+    "sales": 2014307.49,
+    "orders": 15970
+  },
+  {
+    "cat": "kids",
+    "month": "2020-01",
+    "sales": 1404661.49,
+    "orders": 10505
+  },
+  {
+    "cat": "kids",
+    "month": "2020-02",
+    "sales": 2080237.97,
+    "orders": 11933
+  },
+  {
+    "cat": "kids",
+    "month": "2020-03",
+    "sales": 2155052.05,
+    "orders": 15069
+  },
+  {
+    "cat": "kids",
+    "month": "2020-04",
+    "sales": 1600577.16,
+    "orders": 18384
+  },
+  {
+    "cat": "kids",
+    "month": "All",
+    "sales": 10656740.09,
+    "orders": 82423
+  },
+  {
+    "cat": "medicine",
+    "month": "2019-10",
+    "sales": 13500.42,
+    "orders": 296
+  },
+  {
+    "cat": "medicine",
+    "month": "2019-11",
+    "sales": 16442.95,
+    "orders": 330
+  },
+  {
+    "cat": "medicine",
+    "month": "2019-12",
+    "sales": 4451.31,
+    "orders": 199
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-01",
+    "sales": 8390.46,
+    "orders": 263
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-02",
+    "sales": 15427.67,
+    "orders": 506
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-03",
+    "sales": 10587.38,
+    "orders": 377
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-04",
+    "sales": 8616.3,
+    "orders": 342
+  },
+  {
+    "cat": "medicine",
+    "month": "All",
+    "sales": 77416.49,
+    "orders": 2313
+  },
+  {
+    "cat": "sport",
+    "month": "2019-10",
+    "sales": 322559.0,
+    "orders": 1136
+  },
+  {
+    "cat": "sport",
+    "month": "2019-11",
+    "sales": 395692.75,
+    "orders": 1368
+  },
+  {
+    "cat": "sport",
+    "month": "2019-12",
+    "sales": 9602982.94,
+    "orders": 64215
+  },
+  {
+    "cat": "sport",
+    "month": "2020-01",
+    "sales": 6575001.55,
+    "orders": 44873
+  },
+  {
+    "cat": "sport",
+    "month": "2020-02",
+    "sales": 11098503.56,
+    "orders": 55196
+  },
+  {
+    "cat": "sport",
+    "month": "2020-03",
+    "sales": 8421468.34,
+    "orders": 55401
+  },
+  {
+    "cat": "sport",
+    "month": "2020-04",
+    "sales": 5102579.26,
+    "orders": 43518
+  },
+  {
+    "cat": "sport",
+    "month": "All",
+    "sales": 41518787.4,
+    "orders": 265666
+  },
+  {
+    "cat": "stationery",
+    "month": "2019-10",
+    "sales": 2027.38,
+    "orders": 106
+  },
+  {
+    "cat": "stationery",
+    "month": "2019-11",
+    "sales": 3212.48,
+    "orders": 159
+  },
+  {
+    "cat": "stationery",
+    "month": "2019-12",
+    "sales": 70606.0,
+    "orders": 414
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-01",
+    "sales": 12731.19,
+    "orders": 210
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-02",
+    "sales": 10676.87,
+    "orders": 176
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-03",
+    "sales": 11679.08,
+    "orders": 189
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-04",
+    "sales": 13226.86,
+    "orders": 248
+  },
+  {
+    "cat": "stationery",
+    "month": "All",
+    "sales": 124159.86,
+    "orders": 1502
+  }
+]

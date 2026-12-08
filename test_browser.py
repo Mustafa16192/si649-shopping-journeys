@@ -17,10 +17,20 @@ def check(url):
         page.goto(url)
         page.wait_for_selector('html[data-ready=true]')
         assert page.locator('figure').count() == 4
-        assert page.locator('#lines button').count() == 14
-        assert '141 reached a cart and 62 went on to buy' in page.locator('#funnel-note').inner_text()
-        page.select_option('#view-month','2019-10')
-        assert '76 reached a cart and 42 went on to buy' in page.locator('#funnel-note').inner_text()
+        sales=json.loads((ROOT/'data/sales.json').read_text())
+        totals={r['cat']:r for r in sales if r['month']=='All'}
+        assert page.locator('#sales-chart button').count()==7
+        for cat,r in totals.items():
+            page.select_option('#sales-cat',cat)
+            assert page.locator('#sales-value').inner_text()==f"{r['sales']:,.2f}"
+            assert page.locator('#sales-orders').inner_text()==f"{r['orders']:,}"
+        page.click('#compare-sales')
+        assert page.locator('#sales-chart button').count()==14
+        page.locator('#sales-chart button').first.click()
+        assert page.locator('#sales-cat').input_value()!='All'
+        page.click('#monthly-sales')
+        page.locator('#sales-chart button').first.click()
+        assert 'Oct 2019' in page.locator('#sales-note').inner_text()
         assert page.locator('#ranks button').count() == 14
         assert '20.8%' in page.locator('#compare-note').inner_text()
         assert '196,185 of 570,225' in page.locator('#end-note').inner_text()

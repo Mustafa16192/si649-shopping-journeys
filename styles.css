@@ -256,3 +256,8 @@ h1 em{color:var(--fern)}
 .clockstrip span:last-child{right:0;text-align:right}
 .clockstrip span::before{content:"";display:block;height:8px;width:2px;background:var(--fern);margin:0 0 3px}
 .clockstrip span:not(:first-child)::before{margin-left:auto}
+
+.sales-totals{display:flex;justify-content:space-between;gap:.5rem;border-block:1px solid var(--rule);padding:16px 0;margin:0 0 18px;color:var(--muted)}
+.sales-totals div:last-child{text-align:right}
+.sales-totals strong{display:block;color:var(--ink);font:550 clamp(17px,3.4vw,39px)/1.25 var(--serif);font-variant-numeric:tabular-nums}
+.sales-plot {height:clamp(150px,22vw,235px);margin-left:52px}

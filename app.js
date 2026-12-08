@@ -19,27 +19,59 @@
     const n=document.createElementNS("http://www.w3.org/2000/svg",tag);
     Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;
   }
-  function funnel(){
-    const selected=byId("view-month").value, host=byId("lines");host.replaceChildren();
-    for(const [field,base,title] of [["cart","n","First viewers who reached a cart"],["buy","cart","Cart shoppers who went on to buy"]]){
-      host.append(el("strong","",title));
-      const plot=el("div","trend-plot funnel-plot");
-      for(const rate of [0,20,40,60]){
-        const grid=el("div","trend-grid");grid.style.bottom=rate/60*100+"%";grid.append(el("span","",rate+"%"));plot.append(grid);
+  const salesIndex = new Map(data.sales.map(r=>[[r.cat,r.month].join("|"),r]));
+  const salesRow = (c,m) => salesIndex.get(c+"|"+m) || {sales:0,orders:0};
+  const money = v => v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+  const short = v => Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(v);
+  let salesMode="monthly", activeMonth=null;
+  function renderSales(){
+    const cat=byId("sales-cat").value, total=salesRow(cat,"All"), host=byId("sales-chart");
+    const monthly=salesMode==="monthly";
+    byId("sales-value").textContent=money(total.sales);
+    byId("sales-orders").textContent=count(total.orders);
+    byId("monthly-sales").setAttribute("aria-pressed",String(monthly));
+    byId("compare-sales").setAttribute("aria-pressed",String(!monthly));
+    byId("sales-scope").textContent=monthly ? display(cat)+" · Monthly sales in recorded price units" :
+      "Sales across all seven months · Select a category to update the totals above.";
+    host.replaceChildren();
+    const rows=monthly ? months.map(({month})=>({label:monthLabel(month),...salesRow(cat,month)})) :
+      categories.map(c=>({label:display(c),...salesRow(c,"All")})).sort((a,b)=>b.sales-a.sales);
+    const max=Math.max(1,...rows.map(r=>r.sales));
+    if(monthly){
+      const plot=el("div","trend-plot sales-plot");
+      const magnitude=10**Math.floor(Math.log10(max/4));
+      const step=Math.ceil(max/4/magnitude)*magnitude, ceiling=step*4;
+      for(let i=0;i<=4;i++){
+        const grid=el("div","trend-grid");grid.style.bottom=i*25+"%";grid.append(el("span","",short(step*i)));plot.append(grid);
       }
       const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
-      const points=months.map((r,i)=>[i*100/(months.length-1),100*r[field]/r[base]]);
-      svg.append(svgNode("polyline",{points:points.map(([x,v])=>x+","+(100-v/60*100)).join(" "),fill:"none",stroke:field==="buy"?"#994627":"#146458","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
-      months.forEach((r,i)=>{
-        const [x,v]=points[i], b=el("button","trend-point "+(field==="buy"?"series-1":""));
-        b.style.left=x+"%";b.style.bottom=v/60*100+"%";b.title=monthLabel(r.month)+" · "+title+" · "+v.toFixed(1)+"%";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(selected===r.month));
-        b.onclick=()=>{byId("view-month").value=r.month;funnel();byId("view-month").focus()};plot.append(b);
-        const tick=el("span","trend-month",monthLabel(r.month).slice(0,3));tick.style.left=x+"%";plot.append(tick);
-      });host.append(plot);
+      const points=rows.map((r,i)=>[100*i/(rows.length-1),100*r.sales/ceiling]);
+      svg.append(svgNode("polyline",{points:points.map(([x,y])=>x+","+(100-y)).join(" "),fill:"none",stroke:"#146458","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
+      rows.forEach((r,i)=>{
+        const [x,y]=points[i],button=el("button","trend-point");
+        button.style.left=x+"%";button.style.bottom=y+"%";
+        button.title=r.label+" · "+money(r.sales)+" sales · "+count(r.orders)+" orders";
+        button.setAttribute("aria-label",button.title);
+        button.setAttribute("aria-pressed",String(i===activeMonth));
+        button.onclick=()=>{activeMonth=i;renderSales();host.querySelectorAll("button")[i].focus({preventScroll:true})};
+        const tick=el("span","trend-month",r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
+      });
+      host.append(plot);
+      const r=activeMonth===null ? rows.find(r=>r.sales===max) : rows[activeMonth];
+      byId("sales-note").textContent=(activeMonth===null?"Highest monthly sales · ":"")+r.label+" · "+money(r.sales)+" in sales across "+count(r.orders)+" orders.";
+    } else {
+      for(const r of rows){
+        const b=bar(r.label,short(r.sales),r.sales/max,r.label+" · "+money(r.sales)+" in sales");
+        b.setAttribute("aria-pressed",String(r.cat===cat));
+        b.onclick=()=>{byId("sales-cat").value=r.cat;renderSales();host.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+        host.append(b);
+      }
+      const lead=rows[0];byId("sales-note").textContent=lead.label+" accounted for "+percent(lead.sales,salesRow("All","All").sales)+" of recorded storewide sales.";
     }
-    const r=months.find(x=>x.month===selected);byId("funnel-note").textContent=monthLabel(selected)+": for every 1,000 first viewers, about "+Math.round(1000*r.cart/r.n)+" reached a cart and "+Math.round(1000*r.buy/r.n)+" went on to buy.";
-    const table=el("table");const tr=table.insertRow();["First view","Viewers","Reached cart","Then bought"].forEach(t=>tr.append(el("th","",t)));
-    months.forEach(r=>{const tr=table.insertRow();[monthLabel(r.month),count(r.n),count(r.cart),count(r.buy)].forEach(t=>tr.insertCell().textContent=t)});byId("funnel-table").replaceChildren(table);
+    const table=el("table"),heading=table.insertRow();
+    [monthly?"Month":"Category","Sales","Orders"].forEach(s=>heading.append(el("th","",s)));
+    for(const r of rows){const tr=table.insertRow();[r.label,money(r.sales),count(r.orders)].forEach(t=>tr.insertCell().textContent=t)}
+    byId("funnel-table").replaceChildren(table);
   }
   function bar(label,value,fraction,title){
     const b=el("button","storebar");b.type="button";b.title=title;
@@ -140,15 +172,17 @@
     byId("end-note").textContent=r.buy?count(r.buy-r.same)+" of "+count(r.buy)+" buyers ("+percent(r.buy-r.same,r.buy)+") bought only other products. That is "+percent(r.buy-r.same,r.n)+" of the starting group.":"No purchase was recorded for this group in the seven-day window.";
   }
   const keys=months.map(r=>r.month);
-  options("view-month",keys,monthLabel,"2019-11");
+  options("sales-cat",["All",...categories],display,"All");
   for(const id of ["cart-month","out-month"])options(id,["All",...keys],monthLabel,"All");
   for(const id of ["department","out-dept"])options(id,["All",...categories],display,"All");
   options("branch",["All",...Object.keys(labels)],k=>labels[k]||"All qualifying carts","same");
   document.querySelectorAll("button:disabled,select:disabled").forEach(e=>e.disabled=false);
-  byId("view-month").onchange=funnel;
+  byId("sales-cat").onchange=()=>{activeMonth=null;renderSales()};
+  byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
+  byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   for(const id of ["cart-month","out-month"])byId(id).onchange=e=>{month=e.target.value;render()};
   for(const id of ["department","out-dept"])byId(id).onchange=e=>{cat=e.target.value;render()};
   byId("branch").onchange=e=>{path=e.target.value;render()};
   byId("rank").onchange=byId("metric").onchange=render;
-  funnel();render();document.documentElement.dataset.ready="true";
+  renderSales();render();document.documentElement.dataset.ready="true";
 })();

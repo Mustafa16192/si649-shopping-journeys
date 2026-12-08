@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent
 
 def render(root=ROOT):
     bundle = json.loads((root / "data/store.json").read_text())
+    bundle["sales"] = json.loads((root / "data/sales.json").read_text())
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False),
               "STYLE_VERSION": hashlib.sha256((root / "styles.css").read_bytes()).hexdigest()[:12],
               "APP_VERSION": hashlib.sha256((root / "app.js").read_bytes()).hexdigest()[:12]}
