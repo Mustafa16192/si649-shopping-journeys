@@ -265,3 +265,15 @@ h1 em{color:var(--fern)}
 #timing-table{overflow:auto}
 #timing-table table{width:100%}
 #timing-table th,#timing-table td{text-align:right}
+
+.outcome-bars {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.outcome-bars th,.outcome-bars td {padding:10px 6px;border-bottom:1px solid var(--rule);text-align:left}
+.outcome-bars tbody th {font-weight:500}
+.outcome-bars td:nth-child(2),.outcome-bars th:nth-child(2){text-align:right;white-space:nowrap}
+.outcome-bars td:last-child {width:39%}
+.outcome-bars td:last-child span:last-child {display:inline-block;min-width:4em;text-align:right}
+.outcome-rail {display:inline-block;width:calc(100% - 4.5em);height:.65em;background:var(--tint);vertical-align:middle}
+.outcome-rail i {display:block;height:100%;background:var(--fern)}
+@media(max-width:600px){.outcome-bars{font-size:14px}.outcome-bars th,.outcome-bars td{padding:8px 3px}.outcome-bars td:last-child{width:27%}.outcome-rail{width:100%}.outcome-bars td:last-child span:last-child{display:block;min-width:0}}
+
+.outcome-bars .with-purchase i {background:var(--clay)}

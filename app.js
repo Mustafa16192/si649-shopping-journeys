@@ -76,6 +76,33 @@
     b.append(el("span","",label),rail,el("strong","",value));return b;
   }
 
+  function renderSessionOutcomes(){
+    const category=byId("session-category").value;
+    const rows=Object.entries(data.outcomes[category]).sort((a,b)=>b[1]-a[1]);
+    const total=rows.reduce((sum,[,n])=>sum+n,0);
+    const label=category==="All"?"across the store":"with events in "+display(category);
+    byId("session-base").textContent=count(total)+" recorded sessions "+label+" · October 2019 to April 2020";
+    const body=byId("session-rows");
+    body.replaceChildren();
+    for(const [name,n] of rows){
+      const row=body.insertRow(), header=el("th","",name);
+      header.scope="row";row.append(header);
+      if(name.startsWith("Purchase")) row.className="with-purchase";
+      row.insertCell().textContent=count(n);
+      const cell=row.insertCell(), rail=el("span","outcome-rail"), fill=el("i");
+      rail.setAttribute("aria-hidden","true");fill.style.width=(100*n/total)+"%";rail.append(fill);
+      cell.append(rail,el("span","",n>0 && n/total<0.001?"<0.1%":percent(n,total)));
+    }
+    const purchases=rows.filter(([name])=>name.startsWith("Purchase")).reduce((sum,[,n])=>sum+n,0);
+    const without=data.outcomes[category]["Purchase without earlier cart"] || 0;
+    byId("session-insight").textContent=purchases
+      ? "Of "+count(purchases)+" purchasing sessions "+label+", "+count(without)+" ("+percent(without,purchases)+") had no earlier recorded cart"+(category==="All"?".":" in this category.")+" Requiring a cart step would leave those purchases out of a funnel."
+      : "This category has no recorded purchasing sessions.";
+  }
+  options("session-category",["All",...Object.keys(data.outcomes).filter(c=>c!=="All").sort()],c=>c==="All"?"All categories":display(c),"All");
+  byId("session-category").onchange=renderSessionOutcomes;
+  renderSessionOutcomes();
+
   const cutoffs=[3600,86400,172800,259200,345600,432000,518400,604800];
   const cutoffLabel=s=>s===3600?"1 hour":s===86400?"24 hours":(s/86400)+" days";
   function timing(){
@@ -109,6 +136,6 @@
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   byId("timing-cat").onchange=byId("cutoff").onchange=timing;
   document.querySelectorAll("button:disabled, select:disabled").forEach(e=>e.disabled=false);
-  renderSales();window.renderJourneyFlow(data.journey);window.renderProductPairs(data.pairs);timing();
+  renderSales();window.renderJourneyFlow(data.journey);window.renderBrandPairs(data.brandPairs);window.renderProductPairs(data.pairs);timing();
   document.documentElement.dataset.ready="true";
 })();

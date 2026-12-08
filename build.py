@@ -11,12 +11,12 @@ ROOT = Path(__file__).resolve().parent
 
 
 def render(root=ROOT):
-    files = {"sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json"}
+    files = {"sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json","outcomes":"session_outcomes.json","brandPairs":"brand_pairs.json"}
     bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
     curves = json.loads((root/"eda/data/journeys.json").read_text())["curves"]
     bundle["timing"] = [r for r in curves if r["period"] == "All"]
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
-    for key,file in {"STYLE_VERSION":"styles.css","APP_VERSION":"app.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js"}.items():
+    for key,file in {"STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js","BRAND_VERSION":"brand_pairs.js"}.items():
         values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]
     html = re.sub(r"__([A-Z_]+)__", lambda match: str(values[match.group(1)]), (root / "template.html").read_text())
     with NamedTemporaryFile("w", suffix=".html", dir=root, encoding="utf-8") as temp:
@@ -27,7 +27,11 @@ def render(root=ROOT):
             page = browser.new_page()
             page.goto(Path(temp.name).as_uri())
             page.wait_for_selector('html[data-ready="true"]')
-            page.evaluate("""() => {
+            # Freeze the offline tree at its minimum width so its SVG links and HTML
+            # cards stay aligned even when the reader opens it without JavaScript.
+            page.evaluate("""async () => {
+                document.querySelector('.jt-canvas').style.width = '960px';
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 for (const select of document.querySelectorAll('select'))
                     for (const option of select.options) option.toggleAttribute('selected', option.selected);
                 document.querySelectorAll('button,select').forEach(el => el.disabled = true);

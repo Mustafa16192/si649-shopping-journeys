@@ -1,0 +1,6328 @@
+{
+  "months": [
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04"
+  ],
+  "baskets": 5449934,
+  "categories": [
+    "accessories",
+    "apparel",
+    "appliances",
+    "auto",
+    "computers",
+    "construction",
+    "country_yard",
+    "electronics",
+    "furniture",
+    "kids",
+    "medicine",
+    "sport",
+    "stationery"
+  ],
+  "coverage": {
+    "purchaseEvents": 6848824,
+    "identifiedEvents": 6848820,
+    "missingProduct": 0,
+    "missingCategory": 768059,
+    "missingBrand": 527927,
+    "labeledEvents": 5708950,
+    "conflictedBaskets": 553,
+    "excludedPairBasketOccurrences": 488,
+    "labeledBaskets": 4545199
+  },
+  "products": {
+    "69": {
+      "category": "accessories.bag",
+      "brand": "dauscher",
+      "department": "accessories",
+      "baskets": 1049
+    },
+    "72": {
+      "category": "accessories.bag",
+      "brand": "defacto",
+      "department": "accessories",
+      "baskets": 908
+    },
+    "124": {
+      "category": "accessories.bag",
+      "brand": "glasman",
+      "department": "accessories",
+      "baskets": 1066
+    },
+    "129": {
+      "category": "accessories.bag",
+      "brand": "granhel",
+      "department": "accessories",
+      "baskets": 272
+    },
+    "143": {
+      "category": "accessories.bag",
+      "brand": "huggies",
+      "department": "accessories",
+      "baskets": 3261
+    },
+    "174": {
+      "category": "accessories.bag",
+      "brand": "lenovo",
+      "department": "accessories",
+      "baskets": 217
+    },
+    "227": {
+      "category": "accessories.bag",
+      "brand": "pampers",
+      "department": "accessories",
+      "baskets": 263
+    },
+    "246": {
+      "category": "accessories.bag",
+      "brand": "pupa",
+      "department": "accessories",
+      "baskets": 206
+    },
+    "256": {
+      "category": "accessories.bag",
+      "brand": "respect",
+      "department": "accessories",
+      "baskets": 708
+    },
+    "263": {
+      "category": "accessories.bag",
+      "brand": "rondell",
+      "department": "accessories",
+      "baskets": 552
+    },
+    "301": {
+      "category": "accessories.bag",
+      "brand": "tefal",
+      "department": "accessories",
+      "baskets": 144
+    },
+    "366": {
+      "category": "accessories.umbrella",
+      "brand": "nutricia",
+      "department": "accessories",
+      "baskets": 124
+    },
+    "410": {
+      "category": "accessories.wallet",
+      "brand": "sho-me",
+      "department": "accessories",
+      "baskets": 2385
+    },
+    "482": {
+      "category": "apparel.costume",
+      "brand": "defacto",
+      "department": "apparel",
+      "baskets": 757
+    },
+    "750": {
+      "category": "apparel.jeans",
+      "brand": "defacto",
+      "department": "apparel",
+      "baskets": 584
+    },
+    "810": {
+      "category": "apparel.jeans",
+      "brand": "mutant",
+      "department": "apparel",
+      "baskets": 259
+    },
+    "1022": {
+      "category": "apparel.scarf",
+      "brand": "defender",
+      "department": "apparel",
+      "baskets": 2055
+    },
+    "1026": {
+      "category": "apparel.scarf",
+      "brand": "ea",
+      "department": "apparel",
+      "baskets": 573
+    },
+    "1086": {
+      "category": "apparel.scarf",
+      "brand": "sony",
+      "department": "apparel",
+      "baskets": 1139
+    },
+    "1158": {
+      "category": "apparel.shirt",
+      "brand": "defacto",
+      "department": "apparel",
+      "baskets": 840
+    },
+    "1285": {
+      "category": "apparel.shirt",
+      "brand": "nan",
+      "department": "apparel",
+      "baskets": 915
+    },
+    "1287": {
+      "category": "apparel.shirt",
+      "brand": "nestogen",
+      "department": "apparel",
+      "baskets": 678
+    },
+    "1288": {
+      "category": "apparel.shirt",
+      "brand": "nika",
+      "department": "apparel",
+      "baskets": 2546
+    },
+    "1293": {
+      "category": "apparel.shirt",
+      "brand": "nutricia",
+      "department": "apparel",
+      "baskets": 365
+    },
+    "1295": {
+      "category": "apparel.shirt",
+      "brand": "nutrilon",
+      "department": "apparel",
+      "baskets": 1105
+    },
+    "1556": {
+      "category": "apparel.shoes",
+      "brand": "drjart",
+      "department": "apparel",
+      "baskets": 13
+    },
+    "1730": {
+      "category": "apparel.shoes",
+      "brand": "lg",
+      "department": "apparel",
+      "baskets": 4876
+    },
+    "1844": {
+      "category": "apparel.shoes",
+      "brand": "perilla",
+      "department": "apparel",
+      "baskets": 2219
+    },
+    "1865": {
+      "category": "apparel.shoes",
+      "brand": "pupa",
+      "department": "apparel",
+      "baskets": 410
+    },
+    "1942": {
+      "category": "apparel.shoes",
+      "brand": "sony",
+      "department": "apparel",
+      "baskets": 29981
+    },
+    "1946": {
+      "category": "apparel.shoes",
+      "brand": "splat",
+      "department": "apparel",
+      "baskets": 5
+    },
+    "1960": {
+      "category": "apparel.shoes",
+      "brand": "sun",
+      "department": "apparel",
+      "baskets": 479
+    },
+    "2022": {
+      "category": "apparel.shoes",
+      "brand": "xiaomi",
+      "department": "apparel",
+      "baskets": 35437
+    },
+    "2206": {
+      "category": "apparel.shoes.keds",
+      "brand": "defacto",
+      "department": "apparel",
+      "baskets": 1141
+    },
+    "2718": {
+      "category": "apparel.shoes.slipons",
+      "brand": "apple",
+      "department": "apparel",
+      "baskets": 6713
+    },
+    "2720": {
+      "category": "apparel.shoes.slipons",
+      "brand": "asrock",
+      "department": "apparel",
+      "baskets": 702
+    },
+    "2721": {
+      "category": "apparel.shoes.slipons",
+      "brand": "asus",
+      "department": "apparel",
+      "baskets": 455
+    },
+    "2746": {
+      "category": "apparel.shoes.slipons",
+      "brand": "gigabyte",
+      "department": "apparel",
+      "baskets": 673
+    },
+    "2752": {
+      "category": "apparel.shoes.slipons",
+      "brand": "huawei",
+      "department": "apparel",
+      "baskets": 3002
+    },
+    "2758": {
+      "category": "apparel.shoes.slipons",
+      "brand": "kingston",
+      "department": "apparel",
+      "baskets": 1487
+    },
+    "2779": {
+      "category": "apparel.shoes.slipons",
+      "brand": "samsung",
+      "department": "apparel",
+      "baskets": 16956
+    },
+    "2797": {
+      "category": "apparel.shoes.step_ins",
+      "brand": "amd",
+      "department": "apparel",
+      "baskets": 1222
+    },
+    "2815": {
+      "category": "apparel.shoes.step_ins",
+      "brand": "intel",
+      "department": "apparel",
+      "baskets": 1186
+    },
+    "2897": {
+      "category": "apparel.shorts",
+      "brand": "sony",
+      "department": "apparel",
+      "baskets": 3055
+    },
+    "3000": {
+      "category": "apparel.trousers",
+      "brand": "defacto",
+      "department": "apparel",
+      "baskets": 397
+    },
+    "3010": {
+      "category": "apparel.trousers",
+      "brand": "gerber",
+      "department": "apparel",
+      "baskets": 182
+    },
+    "3016": {
+      "category": "apparel.trousers",
+      "brand": "huggies",
+      "department": "apparel",
+      "baskets": 132
+    },
+    "3018": {
+      "category": "apparel.trousers",
+      "brand": "iqos",
+      "department": "apparel",
+      "baskets": 8402
+    },
+    "3389": {
+      "category": "appliances.environment.air_conditioner",
+      "brand": "artel",
+      "department": "appliances",
+      "baskets": 415
+    },
+    "3615": {
+      "category": "appliances.environment.vacuum",
+      "brand": "karcher",
+      "department": "appliances",
+      "baskets": 5868
+    },
+    "3647": {
+      "category": "appliances.environment.vacuum",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 38347
+    },
+    "3864": {
+      "category": "appliances.kitchen.coffee_grinder",
+      "brand": "jade",
+      "department": "appliances",
+      "baskets": 527
+    },
+    "3867": {
+      "category": "appliances.kitchen.coffee_grinder",
+      "brand": "lucente",
+      "department": "appliances",
+      "baskets": 34406
+    },
+    "4081": {
+      "category": "appliances.kitchen.hob",
+      "brand": "bosch",
+      "department": "appliances",
+      "baskets": 1349
+    },
+    "4101": {
+      "category": "appliances.kitchen.hob",
+      "brand": "hansa",
+      "department": "appliances",
+      "baskets": 939
+    },
+    "4115": {
+      "category": "appliances.kitchen.hob",
+      "brand": "midea",
+      "department": "appliances",
+      "baskets": 1263
+    },
+    "4252": {
+      "category": "appliances.kitchen.juicer",
+      "brand": "kingston",
+      "department": "appliances",
+      "baskets": 2637
+    },
+    "4659": {
+      "category": "appliances.kitchen.oven",
+      "brand": "bosch",
+      "department": "appliances",
+      "baskets": 1431
+    },
+    "4681": {
+      "category": "appliances.kitchen.oven",
+      "brand": "hansa",
+      "department": "appliances",
+      "baskets": 667
+    },
+    "4691": {
+      "category": "appliances.kitchen.oven",
+      "brand": "midea",
+      "department": "appliances",
+      "baskets": 494
+    },
+    "4786": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "huawei",
+      "department": "appliances",
+      "baskets": 1286
+    },
+    "4789": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "indesit",
+      "department": "appliances",
+      "baskets": 14120
+    },
+    "4797": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "lg",
+      "department": "appliances",
+      "baskets": 11337
+    },
+    "4817": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "pulser",
+      "department": "appliances",
+      "baskets": 5593
+    },
+    "4825": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 25331
+    },
+    "4849": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "xiaomi",
+      "department": "appliances",
+      "baskets": 743
+    },
+    "5109": {
+      "category": "appliances.kitchen.washer",
+      "brand": "indesit",
+      "department": "appliances",
+      "baskets": 13215
+    },
+    "5111": {
+      "category": "appliances.kitchen.washer",
+      "brand": "lg",
+      "department": "appliances",
+      "baskets": 23195
+    },
+    "5120": {
+      "category": "appliances.kitchen.washer",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 27167
+    },
+    "5200": {
+      "category": "appliances.personal.massager",
+      "brand": "artel",
+      "department": "appliances",
+      "baskets": 19990
+    },
+    "5279": {
+      "category": "appliances.personal.massager",
+      "brand": "haier",
+      "department": "appliances",
+      "baskets": 12937
+    },
+    "5317": {
+      "category": "appliances.personal.massager",
+      "brand": "lg",
+      "department": "appliances",
+      "baskets": 21220
+    },
+    "5363": {
+      "category": "appliances.personal.massager",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 50103
+    },
+    "5444": {
+      "category": "appliances.personal.scales",
+      "brand": "elenberg",
+      "department": "appliances",
+      "baskets": 1109
+    },
+    "5566": {
+      "category": "auto.accessories.alarm",
+      "brand": "starline",
+      "department": "auto",
+      "baskets": 4472
+    },
+    "5622": {
+      "category": "auto.accessories.compressor",
+      "brand": "dinastia",
+      "department": "auto",
+      "baskets": 3059
+    },
+    "5623": {
+      "category": "auto.accessories.compressor",
+      "brand": "efremov",
+      "department": "auto",
+      "baskets": 1128
+    },
+    "5638": {
+      "category": "auto.accessories.compressor",
+      "brand": "lucente",
+      "department": "auto",
+      "baskets": 2172
+    },
+    "5652": {
+      "category": "auto.accessories.compressor",
+      "brand": "rusgoldart",
+      "department": "auto",
+      "baskets": 1046
+    },
+    "5655": {
+      "category": "auto.accessories.compressor",
+      "brand": "sokolov",
+      "department": "auto",
+      "baskets": 555
+    },
+    "5722": {
+      "category": "auto.accessories.player",
+      "brand": "kenwood",
+      "department": "auto",
+      "baskets": 716
+    },
+    "5726": {
+      "category": "auto.accessories.player",
+      "brand": "pioneer",
+      "department": "auto",
+      "baskets": 2428
+    },
+    "5834": {
+      "category": "auto.accessories.videoregister",
+      "brand": "sho-me",
+      "department": "auto",
+      "baskets": 1329
+    },
+    "5977": {
+      "category": "computers.components.cooler",
+      "brand": "maxler",
+      "department": "computers",
+      "baskets": 181
+    },
+    "5987": {
+      "category": "computers.components.cooler",
+      "brand": "now",
+      "department": "computers",
+      "baskets": 231
+    },
+    "5998": {
+      "category": "computers.components.cooler",
+      "brand": "redmond",
+      "department": "computers",
+      "baskets": 6340
+    },
+    "6019": {
+      "category": "computers.components.cooler",
+      "brand": "weider",
+      "department": "computers",
+      "baskets": 29
+    },
+    "6092": {
+      "category": "computers.components.motherboard",
+      "brand": "defacto",
+      "department": "computers",
+      "baskets": 1716
+    },
+    "6108": {
+      "category": "computers.components.power_supply",
+      "brand": "aerocool",
+      "department": "computers",
+      "baskets": 1102
+    },
+    "6159": {
+      "category": "computers.components.power_supply",
+      "brand": "jbl",
+      "department": "computers",
+      "baskets": 4304
+    },
+    "6267": {
+      "category": "computers.desktop",
+      "brand": "beyond",
+      "department": "computers",
+      "baskets": 173
+    },
+    "6402": {
+      "category": "computers.desktop",
+      "brand": "maxler",
+      "department": "computers",
+      "baskets": 92
+    },
+    "6414": {
+      "category": "computers.desktop",
+      "brand": "mutant",
+      "department": "computers",
+      "baskets": 719
+    },
+    "6561": {
+      "category": "computers.notebook",
+      "brand": "acer",
+      "department": "computers",
+      "baskets": 12187
+    },
+    "6565": {
+      "category": "computers.notebook",
+      "brand": "apple",
+      "department": "computers",
+      "baskets": 2444
+    },
+    "6569": {
+      "category": "computers.notebook",
+      "brand": "asus",
+      "department": "computers",
+      "baskets": 5537
+    },
+    "6593": {
+      "category": "computers.notebook",
+      "brand": "hp",
+      "department": "computers",
+      "baskets": 5371
+    },
+    "6599": {
+      "category": "computers.notebook",
+      "brand": "lenovo",
+      "department": "computers",
+      "baskets": 10764
+    },
+    "6743": {
+      "category": "computers.peripherals.mouse",
+      "brand": "deepcool",
+      "department": "computers",
+      "baskets": 623
+    },
+    "6846": {
+      "category": "computers.peripherals.printer",
+      "brand": "efremov",
+      "department": "computers",
+      "baskets": 1227
+    },
+    "6849": {
+      "category": "computers.peripherals.printer",
+      "brand": "epson",
+      "department": "computers",
+      "baskets": 4230
+    },
+    "6876": {
+      "category": "computers.peripherals.printer",
+      "brand": "lucente",
+      "department": "computers",
+      "baskets": 16236
+    },
+    "6898": {
+      "category": "computers.peripherals.printer",
+      "brand": "sokolov",
+      "department": "computers",
+      "baskets": 4936
+    },
+    "6922": {
+      "category": "construction.components.faucet",
+      "brand": "delta",
+      "department": "construction",
+      "baskets": 1275
+    },
+    "6936": {
+      "category": "construction.components.faucet",
+      "brand": "jade",
+      "department": "construction",
+      "baskets": 1461
+    },
+    "6939": {
+      "category": "construction.components.faucet",
+      "brand": "lucente",
+      "department": "construction",
+      "baskets": 6629
+    },
+    "6954": {
+      "category": "construction.components.faucet",
+      "brand": "sokolov",
+      "department": "construction",
+      "baskets": 3997
+    },
+    "7048": {
+      "category": "construction.tools.drill",
+      "brand": "nike",
+      "department": "construction",
+      "baskets": 2142
+    },
+    "7057": {
+      "category": "construction.tools.drill",
+      "brand": "pride",
+      "department": "construction",
+      "baskets": 535
+    },
+    "7134": {
+      "category": "construction.tools.generator",
+      "brand": "granhel",
+      "department": "construction",
+      "baskets": 960
+    },
+    "7174": {
+      "category": "construction.tools.generator",
+      "brand": "rondell",
+      "department": "construction",
+      "baskets": 1702
+    },
+    "7191": {
+      "category": "construction.tools.generator",
+      "brand": "tefal",
+      "department": "construction",
+      "baskets": 4405
+    },
+    "7211": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 559322
+    },
+    "7282": {
+      "category": "construction.tools.light",
+      "brand": "huawei",
+      "department": "construction",
+      "baskets": 133310
+    },
+    "7327": {
+      "category": "construction.tools.light",
+      "brand": "oppo",
+      "department": "construction",
+      "baskets": 76193
+    },
+    "7350": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 779608
+    },
+    "7390": {
+      "category": "construction.tools.light",
+      "brand": "xiaomi",
+      "department": "construction",
+      "baskets": 242800
+    },
+    "7478": {
+      "category": "construction.tools.pump",
+      "brand": "drjart",
+      "department": "construction",
+      "baskets": 83
+    },
+    "7479": {
+      "category": "construction.tools.pump",
+      "brand": "ducray",
+      "department": "construction",
+      "baskets": 12
+    },
+    "7746": {
+      "category": "construction.tools.welding",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 1222
+    },
+    "7811": {
+      "category": "construction.tools.welding",
+      "brand": "karcher",
+      "department": "construction",
+      "baskets": 1026
+    },
+    "7858": {
+      "category": "construction.tools.welding",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 2866
+    },
+    "7888": {
+      "category": "country_yard.cultivator",
+      "brand": "apple",
+      "department": "country_yard",
+      "baskets": 1467
+    },
+    "7898": {
+      "category": "country_yard.cultivator",
+      "brand": "continent",
+      "department": "country_yard",
+      "baskets": 149
+    },
+    "7902": {
+      "category": "country_yard.cultivator",
+      "brand": "defacto",
+      "department": "country_yard",
+      "baskets": 1613
+    },
+    "7907": {
+      "category": "country_yard.cultivator",
+      "brand": "etor",
+      "department": "country_yard",
+      "baskets": 37
+    },
+    "7943": {
+      "category": "country_yard.cultivator",
+      "brand": "samsung",
+      "department": "country_yard",
+      "baskets": 564
+    },
+    "7954": {
+      "category": "country_yard.cultivator",
+      "brand": "xiaomi",
+      "department": "country_yard",
+      "baskets": 221
+    },
+    "7985": {
+      "category": "country_yard.furniture.hammok",
+      "brand": "sony",
+      "department": "country_yard",
+      "baskets": 1304
+    },
+    "8159": {
+      "category": "electronics.audio.headphone",
+      "brand": "acer",
+      "department": "electronics",
+      "baskets": 33529
+    },
+    "8164": {
+      "category": "electronics.audio.headphone",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 48940
+    },
+    "8165": {
+      "category": "electronics.audio.headphone",
+      "brand": "asus",
+      "department": "electronics",
+      "baskets": 19792
+    },
+    "8201": {
+      "category": "electronics.audio.headphone",
+      "brand": "hp",
+      "department": "electronics",
+      "baskets": 16760
+    },
+    "8214": {
+      "category": "electronics.audio.headphone",
+      "brand": "lenovo",
+      "department": "electronics",
+      "baskets": 31373
+    },
+    "8256": {
+      "category": "electronics.audio.headphone",
+      "brand": "xiaomi",
+      "department": "electronics",
+      "baskets": 9869
+    },
+    "8357": {
+      "category": "electronics.audio.music_tools.piano",
+      "brand": "defacto",
+      "department": "electronics",
+      "baskets": 1535
+    },
+    "8467": {
+      "category": "electronics.audio.subwoofer",
+      "brand": "pioneer",
+      "department": "electronics",
+      "baskets": 2118
+    },
+    "8469": {
+      "category": "electronics.audio.subwoofer",
+      "brand": "pride",
+      "department": "electronics",
+      "baskets": 1470
+    },
+    "8589": {
+      "category": "electronics.camera.video",
+      "brand": "nokia",
+      "department": "electronics",
+      "baskets": 10402
+    },
+    "8617": {
+      "category": "electronics.clocks",
+      "brand": "amazfit",
+      "department": "electronics",
+      "baskets": 4757
+    },
+    "8618": {
+      "category": "electronics.clocks",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 59094
+    },
+    "8774": {
+      "category": "electronics.clocks",
+      "brand": "samsung",
+      "department": "electronics",
+      "baskets": 19227
+    },
+    "8831": {
+      "category": "electronics.smartphone",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 213096
+    },
+    "8846": {
+      "category": "electronics.smartphone",
+      "brand": "huawei",
+      "department": "electronics",
+      "baskets": 39254
+    },
+    "8862": {
+      "category": "electronics.smartphone",
+      "brand": "oppo",
+      "department": "electronics",
+      "baskets": 23373
+    },
+    "8867": {
+      "category": "electronics.smartphone",
+      "brand": "samsung",
+      "department": "electronics",
+      "baskets": 265101
+    },
+    "8878": {
+      "category": "electronics.smartphone",
+      "brand": "xiaomi",
+      "department": "electronics",
+      "baskets": 78941
+    },
+    "8883": {
+      "category": "electronics.tablet",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 2469
+    },
+    "9013": {
+      "category": "electronics.telephone",
+      "brand": "nokia",
+      "department": "electronics",
+      "baskets": 3602
+    },
+    "9102": {
+      "category": "electronics.video.tv",
+      "brand": "lg",
+      "department": "electronics",
+      "baskets": 6356
+    },
+    "9109": {
+      "category": "electronics.video.tv",
+      "brand": "pioneer",
+      "department": "electronics",
+      "baskets": 5507
+    },
+    "9115": {
+      "category": "electronics.video.tv",
+      "brand": "samsung",
+      "department": "electronics",
+      "baskets": 19263
+    },
+    "9154": {
+      "category": "furniture.bathroom.bath",
+      "brand": "elenberg",
+      "department": "furniture",
+      "baskets": 4099
+    },
+    "9196": {
+      "category": "furniture.bathroom.bath",
+      "brand": "polaris",
+      "department": "furniture",
+      "baskets": 2063
+    },
+    "9208": {
+      "category": "furniture.bathroom.bath",
+      "brand": "tefal",
+      "department": "furniture",
+      "baskets": 3305
+    },
+    "9321": {
+      "category": "furniture.bedroom.bed",
+      "brand": "lucente",
+      "department": "furniture",
+      "baskets": 523
+    },
+    "9358": {
+      "category": "furniture.bedroom.bed",
+      "brand": "sokolov",
+      "department": "furniture",
+      "baskets": 893
+    },
+    "9394": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "arg",
+      "department": "furniture",
+      "baskets": 7215
+    },
+    "9413": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "canon",
+      "department": "furniture",
+      "baskets": 1722
+    },
+    "9431": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "elenberg",
+      "department": "furniture",
+      "baskets": 1773
+    },
+    "9478": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "midea",
+      "department": "furniture",
+      "baskets": 4736
+    },
+    "9485": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "nikon",
+      "department": "furniture",
+      "baskets": 1518
+    },
+    "9508": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "samsung",
+      "department": "furniture",
+      "baskets": 3553
+    },
+    "9722": {
+      "category": "furniture.kitchen.chair",
+      "brand": "xiaomi",
+      "department": "furniture",
+      "baskets": 6484
+    },
+    "9767": {
+      "category": "furniture.kitchen.table",
+      "brand": "canyon",
+      "department": "furniture",
+      "baskets": 1321
+    },
+    "9781": {
+      "category": "furniture.kitchen.table",
+      "brand": "defacto",
+      "department": "furniture",
+      "baskets": 908
+    },
+    "9782": {
+      "category": "furniture.kitchen.table",
+      "brand": "defender",
+      "department": "furniture",
+      "baskets": 1543
+    },
+    "9784": {
+      "category": "furniture.kitchen.table",
+      "brand": "delux",
+      "department": "furniture",
+      "baskets": 444
+    },
+    "9872": {
+      "category": "furniture.kitchen.table",
+      "brand": "mart",
+      "department": "furniture",
+      "baskets": 1557
+    },
+    "9986": {
+      "category": "furniture.living_room.cabinet",
+      "brand": "defacto",
+      "department": "furniture",
+      "baskets": 18
+    },
+    "10039": {
+      "category": "furniture.living_room.cabinet",
+      "brand": "saeshin",
+      "department": "furniture",
+      "baskets": 873
+    },
+    "10062": {
+      "category": "furniture.living_room.cabinet",
+      "brand": "x-game",
+      "department": "furniture",
+      "baskets": 401
+    },
+    "10372": {
+      "category": "furniture.universal.light",
+      "brand": "pnb",
+      "department": "furniture",
+      "baskets": 122
+    },
+    "10462": {
+      "category": "kids.dolls",
+      "brand": "bestoy",
+      "department": "kids",
+      "baskets": 1601
+    },
+    "10604": {
+      "category": "kids.skates",
+      "brand": "belecoo",
+      "department": "kids",
+      "baskets": 2474
+    },
+    "10712": {
+      "category": "kids.skates",
+      "brand": "pnb",
+      "department": "kids",
+      "baskets": 127
+    },
+    "10751": {
+      "category": "kids.skates",
+      "brand": "wingoffly",
+      "department": "kids",
+      "baskets": 1717
+    },
+    "10803": {
+      "category": "kids.swing",
+      "brand": "elenberg",
+      "department": "kids",
+      "baskets": 2268
+    },
+    "10897": {
+      "category": "kids.swing",
+      "brand": "vitek",
+      "department": "kids",
+      "baskets": 1561
+    },
+    "10988": {
+      "category": "kids.toys",
+      "brand": "epson",
+      "department": "kids",
+      "baskets": 3120
+    },
+    "11023": {
+      "category": "kids.toys",
+      "brand": "hp",
+      "department": "kids",
+      "baskets": 1376
+    },
+    "11064": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 7777
+    },
+    "11133": {
+      "category": "kids.toys",
+      "brand": "respect",
+      "department": "kids",
+      "baskets": 726
+    },
+    "11238": {
+      "category": "medicine.tools.tonometer",
+      "brand": "arcodoro",
+      "department": "medicine",
+      "baskets": 188
+    },
+    "11240": {
+      "category": "medicine.tools.tonometer",
+      "brand": "beyond",
+      "department": "medicine",
+      "baskets": 142
+    },
+    "11244": {
+      "category": "medicine.tools.tonometer",
+      "brand": "csmedica",
+      "department": "medicine",
+      "baskets": 5
+    },
+    "11245": {
+      "category": "medicine.tools.tonometer",
+      "brand": "dda",
+      "department": "medicine",
+      "baskets": 52
+    },
+    "11253": {
+      "category": "medicine.tools.tonometer",
+      "brand": "maxler",
+      "department": "medicine",
+      "baskets": 63
+    },
+    "11255": {
+      "category": "medicine.tools.tonometer",
+      "brand": "mutant",
+      "department": "medicine",
+      "baskets": 93
+    },
+    "11256": {
+      "category": "medicine.tools.tonometer",
+      "brand": "omron",
+      "department": "medicine",
+      "baskets": 615
+    },
+    "11261": {
+      "category": "medicine.tools.tonometer",
+      "brand": "witerra",
+      "department": "medicine",
+      "baskets": 133
+    },
+    "11275": {
+      "category": "sport.bicycle",
+      "brand": "apple",
+      "department": "sport",
+      "baskets": 115650
+    },
+    "11326": {
+      "category": "sport.bicycle",
+      "brand": "defacto",
+      "department": "sport",
+      "baskets": 480
+    },
+    "11337": {
+      "category": "sport.bicycle",
+      "brand": "elari",
+      "department": "sport",
+      "baskets": 2772
+    },
+    "11375": {
+      "category": "sport.bicycle",
+      "brand": "huawei",
+      "department": "sport",
+      "baskets": 5965
+    },
+    "11383": {
+      "category": "sport.bicycle",
+      "brand": "jbl",
+      "department": "sport",
+      "baskets": 10569
+    },
+    "11473": {
+      "category": "sport.bicycle",
+      "brand": "samsung",
+      "department": "sport",
+      "baskets": 19155
+    },
+    "11500": {
+      "category": "sport.bicycle",
+      "brand": "sven",
+      "department": "sport",
+      "baskets": 1942
+    },
+    "11520": {
+      "category": "sport.bicycle",
+      "brand": "xiaomi",
+      "department": "sport",
+      "baskets": 33594
+    },
+    "11568": {
+      "category": "sport.ski",
+      "brand": "defacto",
+      "department": "sport",
+      "baskets": 430
+    },
+    "11583": {
+      "category": "sport.ski",
+      "brand": "efremov",
+      "department": "sport",
+      "baskets": 317
+    },
+    "11613": {
+      "category": "sport.ski",
+      "brand": "lucente",
+      "department": "sport",
+      "baskets": 845
+    },
+    "11667": {
+      "category": "sport.ski",
+      "brand": "sokolov",
+      "department": "sport",
+      "baskets": 2027
+    },
+    "11732": {
+      "category": "sport.snowboard",
+      "brand": "prologic",
+      "department": "sport",
+      "baskets": 23
+    },
+    "11844": {
+      "category": "sport.trainer",
+      "brand": "adil",
+      "department": "sport",
+      "baskets": 712
+    },
+    "11846": {
+      "category": "sport.trainer",
+      "brand": "aerocool",
+      "department": "sport",
+      "baskets": 612
+    },
+    "11945": {
+      "category": "sport.trainer",
+      "brand": "kukmara",
+      "department": "sport",
+      "baskets": 1349
+    },
+    "12048": {
+      "category": "stationery.cartrige",
+      "brand": "adil",
+      "department": "stationery",
+      "baskets": 79
+    },
+    "12061": {
+      "category": "stationery.cartrige",
+      "brand": "buggy",
+      "department": "stationery",
+      "baskets": 31
+    },
+    "12067": {
+      "category": "stationery.cartrige",
+      "brand": "deviser",
+      "department": "stationery",
+      "baskets": 56
+    },
+    "12069": {
+      "category": "stationery.cartrige",
+      "brand": "drjart",
+      "department": "stationery",
+      "baskets": 11
+    },
+    "12070": {
+      "category": "stationery.cartrige",
+      "brand": "ducray",
+      "department": "stationery",
+      "baskets": 3
+    },
+    "12071": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 189
+    },
+    "12072": {
+      "category": "stationery.cartrige",
+      "brand": "europrint",
+      "department": "stationery",
+      "baskets": 110
+    },
+    "12073": {
+      "category": "stationery.cartrige",
+      "brand": "gerat",
+      "department": "stationery",
+      "baskets": 55
+    },
+    "12078": {
+      "category": "stationery.cartrige",
+      "brand": "hp",
+      "department": "stationery",
+      "baskets": 271
+    },
+    "12093": {
+      "category": "stationery.cartrige",
+      "brand": "prologic",
+      "department": "stationery",
+      "baskets": 16
+    },
+    "12100": {
+      "category": "stationery.cartrige",
+      "brand": "sonata",
+      "department": "stationery",
+      "baskets": 22
+    },
+    "12101": {
+      "category": "stationery.cartrige",
+      "brand": "sony",
+      "department": "stationery",
+      "baskets": 103
+    },
+    "12109": {
+      "category": "stationery.paper",
+      "brand": "zewa",
+      "department": "stationery",
+      "baskets": 4
+    }
+  },
+  "pairs": {
+    "All": [
+      {
+        "a": "7211",
+        "b": "7350",
+        "baskets": 20758,
+        "shoppers": 15213
+      },
+      {
+        "a": "7350",
+        "b": "7390",
+        "baskets": 8650,
+        "shoppers": 6688
+      },
+      {
+        "a": "7282",
+        "b": "7350",
+        "baskets": 7864,
+        "shoppers": 6119
+      },
+      {
+        "a": "8831",
+        "b": "8867",
+        "baskets": 6599,
+        "shoppers": 5272
+      },
+      {
+        "a": "7211",
+        "b": "11275",
+        "baskets": 5108,
+        "shoppers": 4107
+      },
+      {
+        "a": "7327",
+        "b": "7350",
+        "baskets": 3943,
+        "shoppers": 3314
+      },
+      {
+        "a": "7282",
+        "b": "7390",
+        "baskets": 3361,
+        "shoppers": 2666
+      },
+      {
+        "a": "7211",
+        "b": "7390",
+        "baskets": 3104,
+        "shoppers": 2439
+      },
+      {
+        "a": "7211",
+        "b": "8618",
+        "baskets": 2680,
+        "shoppers": 2150
+      },
+      {
+        "a": "4825",
+        "b": "7350",
+        "baskets": 2665,
+        "shoppers": 2228
+      },
+      {
+        "a": "8867",
+        "b": "8878",
+        "baskets": 2118,
+        "shoppers": 1771
+      },
+      {
+        "a": "7350",
+        "b": "11275",
+        "baskets": 2096,
+        "shoppers": 1716
+      },
+      {
+        "a": "7211",
+        "b": "7282",
+        "baskets": 1986,
+        "shoppers": 1677
+      },
+      {
+        "a": "8846",
+        "b": "8867",
+        "baskets": 1760,
+        "shoppers": 1558
+      },
+      {
+        "a": "5363",
+        "b": "7350",
+        "baskets": 1757,
+        "shoppers": 1293
+      },
+      {
+        "a": "8164",
+        "b": "8831",
+        "baskets": 1501,
+        "shoppers": 1353
+      },
+      {
+        "a": "7282",
+        "b": "7327",
+        "baskets": 1459,
+        "shoppers": 1224
+      },
+      {
+        "a": "7327",
+        "b": "7390",
+        "baskets": 1448,
+        "shoppers": 1278
+      },
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "4825",
+        "b": "7211",
+        "baskets": 1302,
+        "shoppers": 1115
+      }
+    ],
+    "accessories": [
+      {
+        "a": "143",
+        "b": "7350",
+        "baskets": 67,
+        "shoppers": 53
+      },
+      {
+        "a": "124",
+        "b": "7350",
+        "baskets": 58,
+        "shoppers": 56
+      },
+      {
+        "a": "143",
+        "b": "1295",
+        "baskets": 56,
+        "shoppers": 45
+      },
+      {
+        "a": "143",
+        "b": "3016",
+        "baskets": 41,
+        "shoppers": 38
+      },
+      {
+        "a": "143",
+        "b": "1285",
+        "baskets": 41,
+        "shoppers": 37
+      },
+      {
+        "a": "129",
+        "b": "7134",
+        "baskets": 39,
+        "shoppers": 39
+      },
+      {
+        "a": "143",
+        "b": "1287",
+        "baskets": 38,
+        "shoppers": 34
+      },
+      {
+        "a": "72",
+        "b": "7350",
+        "baskets": 33,
+        "shoppers": 29
+      },
+      {
+        "a": "72",
+        "b": "7902",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "143",
+        "b": "1293",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "69",
+        "b": "7350",
+        "baskets": 22,
+        "shoppers": 22
+      },
+      {
+        "a": "124",
+        "b": "7211",
+        "baskets": 21,
+        "shoppers": 21
+      },
+      {
+        "a": "410",
+        "b": "7350",
+        "baskets": 21,
+        "shoppers": 19
+      },
+      {
+        "a": "143",
+        "b": "227",
+        "baskets": 17,
+        "shoppers": 14
+      },
+      {
+        "a": "69",
+        "b": "7211",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "256",
+        "b": "7350",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "410",
+        "b": "7211",
+        "baskets": 16,
+        "shoppers": 15
+      },
+      {
+        "a": "143",
+        "b": "7211",
+        "baskets": 16,
+        "shoppers": 14
+      },
+      {
+        "a": "124",
+        "b": "7390",
+        "baskets": 15,
+        "shoppers": 14
+      },
+      {
+        "a": "72",
+        "b": "7211",
+        "baskets": 14,
+        "shoppers": 12
+      }
+    ],
+    "apparel": [
+      {
+        "a": "1942",
+        "b": "7211",
+        "baskets": 912,
+        "shoppers": 782
+      },
+      {
+        "a": "2022",
+        "b": "7350",
+        "baskets": 884,
+        "shoppers": 797
+      },
+      {
+        "a": "1942",
+        "b": "7350",
+        "baskets": 766,
+        "shoppers": 709
+      },
+      {
+        "a": "2779",
+        "b": "7350",
+        "baskets": 651,
+        "shoppers": 566
+      },
+      {
+        "a": "2022",
+        "b": "7211",
+        "baskets": 598,
+        "shoppers": 540
+      },
+      {
+        "a": "2022",
+        "b": "7390",
+        "baskets": 477,
+        "shoppers": 430
+      },
+      {
+        "a": "1942",
+        "b": "2897",
+        "baskets": 330,
+        "shoppers": 302
+      },
+      {
+        "a": "2022",
+        "b": "11275",
+        "baskets": 329,
+        "shoppers": 306
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "2718",
+        "b": "7211",
+        "baskets": 280,
+        "shoppers": 229
+      },
+      {
+        "a": "1942",
+        "b": "11275",
+        "baskets": 232,
+        "shoppers": 205
+      },
+      {
+        "a": "1942",
+        "b": "7390",
+        "baskets": 203,
+        "shoppers": 186
+      },
+      {
+        "a": "2779",
+        "b": "7211",
+        "baskets": 195,
+        "shoppers": 179
+      },
+      {
+        "a": "2022",
+        "b": "7282",
+        "baskets": 193,
+        "shoppers": 173
+      },
+      {
+        "a": "1942",
+        "b": "5363",
+        "baskets": 164,
+        "shoppers": 150
+      },
+      {
+        "a": "2022",
+        "b": "8618",
+        "baskets": 154,
+        "shoppers": 151
+      },
+      {
+        "a": "2779",
+        "b": "7282",
+        "baskets": 149,
+        "shoppers": 133
+      },
+      {
+        "a": "2779",
+        "b": "7390",
+        "baskets": 145,
+        "shoppers": 131
+      },
+      {
+        "a": "1730",
+        "b": "7350",
+        "baskets": 126,
+        "shoppers": 112
+      },
+      {
+        "a": "2752",
+        "b": "2779",
+        "baskets": 124,
+        "shoppers": 112
+      }
+    ],
+    "appliances": [
+      {
+        "a": "4825",
+        "b": "7350",
+        "baskets": 2665,
+        "shoppers": 2228
+      },
+      {
+        "a": "5363",
+        "b": "7350",
+        "baskets": 1757,
+        "shoppers": 1293
+      },
+      {
+        "a": "4825",
+        "b": "7211",
+        "baskets": 1302,
+        "shoppers": 1115
+      },
+      {
+        "a": "5363",
+        "b": "7211",
+        "baskets": 1067,
+        "shoppers": 775
+      },
+      {
+        "a": "3867",
+        "b": "7350",
+        "baskets": 989,
+        "shoppers": 819
+      },
+      {
+        "a": "3867",
+        "b": "7211",
+        "baskets": 803,
+        "shoppers": 688
+      },
+      {
+        "a": "3647",
+        "b": "7350",
+        "baskets": 667,
+        "shoppers": 568
+      },
+      {
+        "a": "5317",
+        "b": "5363",
+        "baskets": 568,
+        "shoppers": 496
+      },
+      {
+        "a": "5317",
+        "b": "7350",
+        "baskets": 553,
+        "shoppers": 402
+      },
+      {
+        "a": "5200",
+        "b": "7350",
+        "baskets": 494,
+        "shoppers": 450
+      },
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "5111",
+        "b": "7350",
+        "baskets": 488,
+        "shoppers": 251
+      },
+      {
+        "a": "4797",
+        "b": "5111",
+        "baskets": 456,
+        "shoppers": 273
+      },
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "4797",
+        "b": "7350",
+        "baskets": 414,
+        "shoppers": 229
+      },
+      {
+        "a": "5111",
+        "b": "5120",
+        "baskets": 409,
+        "shoppers": 363
+      },
+      {
+        "a": "5200",
+        "b": "5363",
+        "baskets": 303,
+        "shoppers": 293
+      },
+      {
+        "a": "5279",
+        "b": "5363",
+        "baskets": 295,
+        "shoppers": 273
+      },
+      {
+        "a": "5120",
+        "b": "7350",
+        "baskets": 293,
+        "shoppers": 233
+      },
+      {
+        "a": "5279",
+        "b": "7350",
+        "baskets": 287,
+        "shoppers": 268
+      }
+    ],
+    "auto": [
+      {
+        "a": "3867",
+        "b": "5622",
+        "baskets": 122,
+        "shoppers": 110
+      },
+      {
+        "a": "3867",
+        "b": "5638",
+        "baskets": 83,
+        "shoppers": 71
+      },
+      {
+        "a": "5622",
+        "b": "6876",
+        "baskets": 66,
+        "shoppers": 59
+      },
+      {
+        "a": "5622",
+        "b": "7350",
+        "baskets": 66,
+        "shoppers": 59
+      },
+      {
+        "a": "5638",
+        "b": "7350",
+        "baskets": 54,
+        "shoppers": 53
+      },
+      {
+        "a": "5638",
+        "b": "6876",
+        "baskets": 46,
+        "shoppers": 46
+      },
+      {
+        "a": "3867",
+        "b": "5623",
+        "baskets": 45,
+        "shoppers": 40
+      },
+      {
+        "a": "5622",
+        "b": "5652",
+        "baskets": 41,
+        "shoppers": 40
+      },
+      {
+        "a": "5726",
+        "b": "8467",
+        "baskets": 40,
+        "shoppers": 40
+      },
+      {
+        "a": "3867",
+        "b": "5652",
+        "baskets": 40,
+        "shoppers": 37
+      },
+      {
+        "a": "5566",
+        "b": "8831",
+        "baskets": 34,
+        "shoppers": 32
+      },
+      {
+        "a": "5622",
+        "b": "7211",
+        "baskets": 32,
+        "shoppers": 29
+      },
+      {
+        "a": "5566",
+        "b": "8867",
+        "baskets": 31,
+        "shoppers": 28
+      },
+      {
+        "a": "5638",
+        "b": "7211",
+        "baskets": 29,
+        "shoppers": 29
+      },
+      {
+        "a": "5726",
+        "b": "8867",
+        "baskets": 28,
+        "shoppers": 28
+      },
+      {
+        "a": "5623",
+        "b": "7350",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "5623",
+        "b": "6876",
+        "baskets": 23,
+        "shoppers": 23
+      },
+      {
+        "a": "3867",
+        "b": "5655",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "5652",
+        "b": "6876",
+        "baskets": 23,
+        "shoppers": 20
+      },
+      {
+        "a": "5623",
+        "b": "5638",
+        "baskets": 22,
+        "shoppers": 19
+      }
+    ],
+    "computers": [
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "6876",
+        "b": "7350",
+        "baskets": 442,
+        "shoppers": 388
+      },
+      {
+        "a": "6561",
+        "b": "8867",
+        "baskets": 289,
+        "shoppers": 258
+      },
+      {
+        "a": "6876",
+        "b": "7211",
+        "baskets": 256,
+        "shoppers": 229
+      },
+      {
+        "a": "6561",
+        "b": "6599",
+        "baskets": 229,
+        "shoppers": 208
+      },
+      {
+        "a": "6599",
+        "b": "8867",
+        "baskets": 212,
+        "shoppers": 191
+      },
+      {
+        "a": "6561",
+        "b": "8831",
+        "baskets": 202,
+        "shoppers": 190
+      },
+      {
+        "a": "6876",
+        "b": "6898",
+        "baskets": 161,
+        "shoppers": 134
+      },
+      {
+        "a": "6593",
+        "b": "6599",
+        "baskets": 131,
+        "shoppers": 123
+      },
+      {
+        "a": "6561",
+        "b": "6569",
+        "baskets": 128,
+        "shoppers": 117
+      },
+      {
+        "a": "6599",
+        "b": "8831",
+        "baskets": 127,
+        "shoppers": 120
+      },
+      {
+        "a": "6876",
+        "b": "6939",
+        "baskets": 126,
+        "shoppers": 116
+      },
+      {
+        "a": "6561",
+        "b": "6593",
+        "baskets": 122,
+        "shoppers": 112
+      },
+      {
+        "a": "6876",
+        "b": "11064",
+        "baskets": 120,
+        "shoppers": 105
+      },
+      {
+        "a": "6593",
+        "b": "8867",
+        "baskets": 119,
+        "shoppers": 109
+      },
+      {
+        "a": "6898",
+        "b": "6954",
+        "baskets": 102,
+        "shoppers": 97
+      },
+      {
+        "a": "6565",
+        "b": "8831",
+        "baskets": 94,
+        "shoppers": 90
+      },
+      {
+        "a": "5998",
+        "b": "7350",
+        "baskets": 90,
+        "shoppers": 83
+      },
+      {
+        "a": "6569",
+        "b": "6599",
+        "baskets": 89,
+        "shoppers": 79
+      },
+      {
+        "a": "6561",
+        "b": "8159",
+        "baskets": 83,
+        "shoppers": 74
+      }
+    ],
+    "construction": [
+      {
+        "a": "7211",
+        "b": "7350",
+        "baskets": 20758,
+        "shoppers": 15213
+      },
+      {
+        "a": "7350",
+        "b": "7390",
+        "baskets": 8650,
+        "shoppers": 6688
+      },
+      {
+        "a": "7282",
+        "b": "7350",
+        "baskets": 7864,
+        "shoppers": 6119
+      },
+      {
+        "a": "7211",
+        "b": "11275",
+        "baskets": 5108,
+        "shoppers": 4107
+      },
+      {
+        "a": "7327",
+        "b": "7350",
+        "baskets": 3943,
+        "shoppers": 3314
+      },
+      {
+        "a": "7282",
+        "b": "7390",
+        "baskets": 3361,
+        "shoppers": 2666
+      },
+      {
+        "a": "7211",
+        "b": "7390",
+        "baskets": 3104,
+        "shoppers": 2439
+      },
+      {
+        "a": "7211",
+        "b": "8618",
+        "baskets": 2680,
+        "shoppers": 2150
+      },
+      {
+        "a": "4825",
+        "b": "7350",
+        "baskets": 2665,
+        "shoppers": 2228
+      },
+      {
+        "a": "7350",
+        "b": "11275",
+        "baskets": 2096,
+        "shoppers": 1716
+      },
+      {
+        "a": "7211",
+        "b": "7282",
+        "baskets": 1986,
+        "shoppers": 1677
+      },
+      {
+        "a": "5363",
+        "b": "7350",
+        "baskets": 1757,
+        "shoppers": 1293
+      },
+      {
+        "a": "7282",
+        "b": "7327",
+        "baskets": 1459,
+        "shoppers": 1224
+      },
+      {
+        "a": "7327",
+        "b": "7390",
+        "baskets": 1448,
+        "shoppers": 1278
+      },
+      {
+        "a": "4825",
+        "b": "7211",
+        "baskets": 1302,
+        "shoppers": 1115
+      },
+      {
+        "a": "5363",
+        "b": "7211",
+        "baskets": 1067,
+        "shoppers": 775
+      },
+      {
+        "a": "3867",
+        "b": "7350",
+        "baskets": 989,
+        "shoppers": 819
+      },
+      {
+        "a": "7211",
+        "b": "7327",
+        "baskets": 919,
+        "shoppers": 820
+      },
+      {
+        "a": "1942",
+        "b": "7211",
+        "baskets": 912,
+        "shoppers": 782
+      },
+      {
+        "a": "2022",
+        "b": "7350",
+        "baskets": 884,
+        "shoppers": 797
+      }
+    ],
+    "country_yard": [
+      {
+        "a": "7350",
+        "b": "7902",
+        "baskets": 36,
+        "shoppers": 36
+      },
+      {
+        "a": "7888",
+        "b": "11275",
+        "baskets": 30,
+        "shoppers": 28
+      },
+      {
+        "a": "750",
+        "b": "7902",
+        "baskets": 29,
+        "shoppers": 29
+      },
+      {
+        "a": "7902",
+        "b": "11326",
+        "baskets": 27,
+        "shoppers": 26
+      },
+      {
+        "a": "7211",
+        "b": "7902",
+        "baskets": 25,
+        "shoppers": 24
+      },
+      {
+        "a": "72",
+        "b": "7902",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "482",
+        "b": "7902",
+        "baskets": 23,
+        "shoppers": 21
+      },
+      {
+        "a": "7211",
+        "b": "7888",
+        "baskets": 20,
+        "shoppers": 20
+      },
+      {
+        "a": "7902",
+        "b": "11568",
+        "baskets": 20,
+        "shoppers": 19
+      },
+      {
+        "a": "7902",
+        "b": "8357",
+        "baskets": 19,
+        "shoppers": 19
+      },
+      {
+        "a": "7350",
+        "b": "7943",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "7390",
+        "b": "7902",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "2897",
+        "b": "7985",
+        "baskets": 12,
+        "shoppers": 10
+      },
+      {
+        "a": "7943",
+        "b": "11473",
+        "baskets": 12,
+        "shoppers": 9
+      },
+      {
+        "a": "7350",
+        "b": "7888",
+        "baskets": 11,
+        "shoppers": 11
+      },
+      {
+        "a": "7048",
+        "b": "7902",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "7211",
+        "b": "7898",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "7888",
+        "b": "9722",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "2206",
+        "b": "7902",
+        "baskets": 7,
+        "shoppers": 6
+      },
+      {
+        "a": "7282",
+        "b": "7902",
+        "baskets": 7,
+        "shoppers": 6
+      }
+    ],
+    "electronics": [
+      {
+        "a": "8831",
+        "b": "8867",
+        "baskets": 6599,
+        "shoppers": 5272
+      },
+      {
+        "a": "7211",
+        "b": "8618",
+        "baskets": 2680,
+        "shoppers": 2150
+      },
+      {
+        "a": "8867",
+        "b": "8878",
+        "baskets": 2118,
+        "shoppers": 1771
+      },
+      {
+        "a": "8846",
+        "b": "8867",
+        "baskets": 1760,
+        "shoppers": 1558
+      },
+      {
+        "a": "8164",
+        "b": "8831",
+        "baskets": 1501,
+        "shoppers": 1353
+      },
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "8862",
+        "b": "8867",
+        "baskets": 1014,
+        "shoppers": 924
+      },
+      {
+        "a": "8618",
+        "b": "8831",
+        "baskets": 967,
+        "shoppers": 851
+      },
+      {
+        "a": "7350",
+        "b": "8214",
+        "baskets": 840,
+        "shoppers": 760
+      },
+      {
+        "a": "8831",
+        "b": "8878",
+        "baskets": 839,
+        "shoppers": 715
+      },
+      {
+        "a": "7350",
+        "b": "8159",
+        "baskets": 816,
+        "shoppers": 742
+      },
+      {
+        "a": "7211",
+        "b": "8831",
+        "baskets": 775,
+        "shoppers": 709
+      },
+      {
+        "a": "7350",
+        "b": "8618",
+        "baskets": 758,
+        "shoppers": 638
+      },
+      {
+        "a": "8846",
+        "b": "8878",
+        "baskets": 701,
+        "shoppers": 607
+      },
+      {
+        "a": "8159",
+        "b": "8214",
+        "baskets": 685,
+        "shoppers": 621
+      },
+      {
+        "a": "7211",
+        "b": "8159",
+        "baskets": 667,
+        "shoppers": 595
+      },
+      {
+        "a": "8831",
+        "b": "8846",
+        "baskets": 623,
+        "shoppers": 589
+      },
+      {
+        "a": "8164",
+        "b": "8618",
+        "baskets": 581,
+        "shoppers": 526
+      },
+      {
+        "a": "7350",
+        "b": "8589",
+        "baskets": 573,
+        "shoppers": 503
+      },
+      {
+        "a": "8867",
+        "b": "9115",
+        "baskets": 532,
+        "shoppers": 482
+      }
+    ],
+    "furniture": [
+      {
+        "a": "7350",
+        "b": "9394",
+        "baskets": 164,
+        "shoppers": 140
+      },
+      {
+        "a": "7350",
+        "b": "9722",
+        "baskets": 118,
+        "shoppers": 111
+      },
+      {
+        "a": "7350",
+        "b": "9478",
+        "baskets": 112,
+        "shoppers": 101
+      },
+      {
+        "a": "7350",
+        "b": "9154",
+        "baskets": 108,
+        "shoppers": 105
+      },
+      {
+        "a": "3647",
+        "b": "9394",
+        "baskets": 84,
+        "shoppers": 73
+      },
+      {
+        "a": "7390",
+        "b": "9722",
+        "baskets": 81,
+        "shoppers": 72
+      },
+      {
+        "a": "7211",
+        "b": "9722",
+        "baskets": 78,
+        "shoppers": 71
+      },
+      {
+        "a": "9722",
+        "b": "11520",
+        "baskets": 75,
+        "shoppers": 73
+      },
+      {
+        "a": "9722",
+        "b": "11275",
+        "baskets": 67,
+        "shoppers": 59
+      },
+      {
+        "a": "1022",
+        "b": "9782",
+        "baskets": 66,
+        "shoppers": 65
+      },
+      {
+        "a": "7211",
+        "b": "9394",
+        "baskets": 64,
+        "shoppers": 61
+      },
+      {
+        "a": "7350",
+        "b": "9508",
+        "baskets": 61,
+        "shoppers": 59
+      },
+      {
+        "a": "7211",
+        "b": "9485",
+        "baskets": 57,
+        "shoppers": 53
+      },
+      {
+        "a": "3647",
+        "b": "9154",
+        "baskets": 56,
+        "shoppers": 55
+      },
+      {
+        "a": "7211",
+        "b": "9413",
+        "baskets": 55,
+        "shoppers": 49
+      },
+      {
+        "a": "3867",
+        "b": "9358",
+        "baskets": 54,
+        "shoppers": 53
+      },
+      {
+        "a": "3647",
+        "b": "9508",
+        "baskets": 49,
+        "shoppers": 47
+      },
+      {
+        "a": "1288",
+        "b": "9154",
+        "baskets": 47,
+        "shoppers": 46
+      },
+      {
+        "a": "9394",
+        "b": "9478",
+        "baskets": 45,
+        "shoppers": 44
+      },
+      {
+        "a": "7282",
+        "b": "9394",
+        "baskets": 43,
+        "shoppers": 39
+      }
+    ],
+    "kids": [
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "7350",
+        "b": "11064",
+        "baskets": 175,
+        "shoppers": 147
+      },
+      {
+        "a": "6876",
+        "b": "11064",
+        "baskets": 120,
+        "shoppers": 105
+      },
+      {
+        "a": "7211",
+        "b": "11064",
+        "baskets": 111,
+        "shoppers": 103
+      },
+      {
+        "a": "6939",
+        "b": "11064",
+        "baskets": 77,
+        "shoppers": 69
+      },
+      {
+        "a": "7350",
+        "b": "10462",
+        "baskets": 56,
+        "shoppers": 51
+      },
+      {
+        "a": "11064",
+        "b": "11275",
+        "baskets": 44,
+        "shoppers": 37
+      },
+      {
+        "a": "10604",
+        "b": "10751",
+        "baskets": 38,
+        "shoppers": 33
+      },
+      {
+        "a": "7350",
+        "b": "10988",
+        "baskets": 38,
+        "shoppers": 28
+      },
+      {
+        "a": "7350",
+        "b": "10604",
+        "baskets": 35,
+        "shoppers": 33
+      },
+      {
+        "a": "7211",
+        "b": "10462",
+        "baskets": 34,
+        "shoppers": 33
+      },
+      {
+        "a": "7390",
+        "b": "11064",
+        "baskets": 28,
+        "shoppers": 27
+      },
+      {
+        "a": "8618",
+        "b": "11064",
+        "baskets": 28,
+        "shoppers": 26
+      },
+      {
+        "a": "7211",
+        "b": "10988",
+        "baskets": 27,
+        "shoppers": 25
+      },
+      {
+        "a": "7350",
+        "b": "11133",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "8214",
+        "b": "10988",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "9431",
+        "b": "10803",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "6954",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "6898",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 23
+      },
+      {
+        "a": "7211",
+        "b": "10604",
+        "baskets": 24,
+        "shoppers": 23
+      }
+    ],
+    "medicine": [
+      {
+        "a": "6414",
+        "b": "11255",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "8867",
+        "b": "11256",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "11238",
+        "b": "11261",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "6267",
+        "b": "11240",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "11245",
+        "b": "11261",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "5444",
+        "b": "11256",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "7211",
+        "b": "11238",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "8831",
+        "b": "11256",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "8867",
+        "b": "11244",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "810",
+        "b": "11255",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "5977",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "5987",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6019",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6402",
+        "b": "11253",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6414",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6876",
+        "b": "11245",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7282",
+        "b": "11261",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7390",
+        "b": "11238",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ],
+    "sport": [
+      {
+        "a": "7211",
+        "b": "11275",
+        "baskets": 5108,
+        "shoppers": 4107
+      },
+      {
+        "a": "7350",
+        "b": "11275",
+        "baskets": 2096,
+        "shoppers": 1716
+      },
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "7350",
+        "b": "11473",
+        "baskets": 848,
+        "shoppers": 712
+      },
+      {
+        "a": "7350",
+        "b": "11520",
+        "baskets": 782,
+        "shoppers": 715
+      },
+      {
+        "a": "7390",
+        "b": "11520",
+        "baskets": 581,
+        "shoppers": 525
+      },
+      {
+        "a": "11275",
+        "b": "11473",
+        "baskets": 555,
+        "shoppers": 471
+      },
+      {
+        "a": "7390",
+        "b": "11275",
+        "baskets": 493,
+        "shoppers": 435
+      },
+      {
+        "a": "11275",
+        "b": "11520",
+        "baskets": 430,
+        "shoppers": 384
+      },
+      {
+        "a": "7211",
+        "b": "11520",
+        "baskets": 404,
+        "shoppers": 379
+      },
+      {
+        "a": "7211",
+        "b": "11473",
+        "baskets": 347,
+        "shoppers": 314
+      },
+      {
+        "a": "2022",
+        "b": "11275",
+        "baskets": 329,
+        "shoppers": 306
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "11473",
+        "b": "11520",
+        "baskets": 257,
+        "shoppers": 234
+      },
+      {
+        "a": "7282",
+        "b": "11275",
+        "baskets": 256,
+        "shoppers": 228
+      },
+      {
+        "a": "8164",
+        "b": "11275",
+        "baskets": 233,
+        "shoppers": 210
+      },
+      {
+        "a": "1942",
+        "b": "11275",
+        "baskets": 232,
+        "shoppers": 205
+      },
+      {
+        "a": "7350",
+        "b": "11383",
+        "baskets": 228,
+        "shoppers": 210
+      },
+      {
+        "a": "7282",
+        "b": "11520",
+        "baskets": 195,
+        "shoppers": 183
+      },
+      {
+        "a": "11275",
+        "b": "11383",
+        "baskets": 161,
+        "shoppers": 148
+      }
+    ],
+    "stationery": [
+      {
+        "a": "2897",
+        "b": "12101",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "11732",
+        "b": "12093",
+        "baskets": 4,
+        "shoppers": 3
+      },
+      {
+        "a": "1942",
+        "b": "12101",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "7350",
+        "b": "12073",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "1026",
+        "b": "12101",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1556",
+        "b": "12069",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1942",
+        "b": "12100",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1946",
+        "b": "12109",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6849",
+        "b": "12071",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7211",
+        "b": "12067",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7350",
+        "b": "12048",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7390",
+        "b": "12078",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7478",
+        "b": "12069",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7479",
+        "b": "12070",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "8618",
+        "b": "12067",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "9784",
+        "b": "12078",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "11844",
+        "b": "12061",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "12072",
+        "b": "12078",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ]
+  },
+  "crossPairs": {
+    "All": [
+      {
+        "a": "7211",
+        "b": "11275",
+        "baskets": 5108,
+        "shoppers": 4107
+      },
+      {
+        "a": "7211",
+        "b": "8618",
+        "baskets": 2680,
+        "shoppers": 2150
+      },
+      {
+        "a": "4825",
+        "b": "7350",
+        "baskets": 2665,
+        "shoppers": 2228
+      },
+      {
+        "a": "7350",
+        "b": "11275",
+        "baskets": 2096,
+        "shoppers": 1716
+      },
+      {
+        "a": "5363",
+        "b": "7350",
+        "baskets": 1757,
+        "shoppers": 1293
+      },
+      {
+        "a": "8164",
+        "b": "8831",
+        "baskets": 1501,
+        "shoppers": 1353
+      },
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "4825",
+        "b": "7211",
+        "baskets": 1302,
+        "shoppers": 1115
+      },
+      {
+        "a": "5363",
+        "b": "7211",
+        "baskets": 1067,
+        "shoppers": 775
+      },
+      {
+        "a": "3867",
+        "b": "7350",
+        "baskets": 989,
+        "shoppers": 819
+      },
+      {
+        "a": "8618",
+        "b": "8831",
+        "baskets": 967,
+        "shoppers": 851
+      },
+      {
+        "a": "1942",
+        "b": "7211",
+        "baskets": 912,
+        "shoppers": 782
+      },
+      {
+        "a": "2022",
+        "b": "7350",
+        "baskets": 884,
+        "shoppers": 797
+      },
+      {
+        "a": "7350",
+        "b": "11473",
+        "baskets": 848,
+        "shoppers": 712
+      },
+      {
+        "a": "7350",
+        "b": "8214",
+        "baskets": 840,
+        "shoppers": 760
+      },
+      {
+        "a": "7350",
+        "b": "8159",
+        "baskets": 816,
+        "shoppers": 742
+      },
+      {
+        "a": "3867",
+        "b": "7211",
+        "baskets": 803,
+        "shoppers": 688
+      },
+      {
+        "a": "7350",
+        "b": "11520",
+        "baskets": 782,
+        "shoppers": 715
+      },
+      {
+        "a": "7211",
+        "b": "8831",
+        "baskets": 775,
+        "shoppers": 709
+      },
+      {
+        "a": "1942",
+        "b": "7350",
+        "baskets": 766,
+        "shoppers": 709
+      }
+    ],
+    "accessories": [
+      {
+        "a": "143",
+        "b": "7350",
+        "baskets": 67,
+        "shoppers": 53
+      },
+      {
+        "a": "124",
+        "b": "7350",
+        "baskets": 58,
+        "shoppers": 56
+      },
+      {
+        "a": "143",
+        "b": "1295",
+        "baskets": 56,
+        "shoppers": 45
+      },
+      {
+        "a": "143",
+        "b": "3016",
+        "baskets": 41,
+        "shoppers": 38
+      },
+      {
+        "a": "143",
+        "b": "1285",
+        "baskets": 41,
+        "shoppers": 37
+      },
+      {
+        "a": "129",
+        "b": "7134",
+        "baskets": 39,
+        "shoppers": 39
+      },
+      {
+        "a": "143",
+        "b": "1287",
+        "baskets": 38,
+        "shoppers": 34
+      },
+      {
+        "a": "72",
+        "b": "7350",
+        "baskets": 33,
+        "shoppers": 29
+      },
+      {
+        "a": "72",
+        "b": "7902",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "143",
+        "b": "1293",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "69",
+        "b": "7350",
+        "baskets": 22,
+        "shoppers": 22
+      },
+      {
+        "a": "124",
+        "b": "7211",
+        "baskets": 21,
+        "shoppers": 21
+      },
+      {
+        "a": "410",
+        "b": "7350",
+        "baskets": 21,
+        "shoppers": 19
+      },
+      {
+        "a": "69",
+        "b": "7211",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "256",
+        "b": "7350",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "410",
+        "b": "7211",
+        "baskets": 16,
+        "shoppers": 15
+      },
+      {
+        "a": "143",
+        "b": "7211",
+        "baskets": 16,
+        "shoppers": 14
+      },
+      {
+        "a": "124",
+        "b": "7390",
+        "baskets": 15,
+        "shoppers": 14
+      },
+      {
+        "a": "72",
+        "b": "7211",
+        "baskets": 14,
+        "shoppers": 12
+      },
+      {
+        "a": "72",
+        "b": "750",
+        "baskets": 13,
+        "shoppers": 13
+      }
+    ],
+    "apparel": [
+      {
+        "a": "1942",
+        "b": "7211",
+        "baskets": 912,
+        "shoppers": 782
+      },
+      {
+        "a": "2022",
+        "b": "7350",
+        "baskets": 884,
+        "shoppers": 797
+      },
+      {
+        "a": "1942",
+        "b": "7350",
+        "baskets": 766,
+        "shoppers": 709
+      },
+      {
+        "a": "2779",
+        "b": "7350",
+        "baskets": 651,
+        "shoppers": 566
+      },
+      {
+        "a": "2022",
+        "b": "7211",
+        "baskets": 598,
+        "shoppers": 540
+      },
+      {
+        "a": "2022",
+        "b": "7390",
+        "baskets": 477,
+        "shoppers": 430
+      },
+      {
+        "a": "1942",
+        "b": "2897",
+        "baskets": 330,
+        "shoppers": 302
+      },
+      {
+        "a": "2022",
+        "b": "11275",
+        "baskets": 329,
+        "shoppers": 306
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "2718",
+        "b": "7211",
+        "baskets": 280,
+        "shoppers": 229
+      },
+      {
+        "a": "1942",
+        "b": "11275",
+        "baskets": 232,
+        "shoppers": 205
+      },
+      {
+        "a": "1942",
+        "b": "7390",
+        "baskets": 203,
+        "shoppers": 186
+      },
+      {
+        "a": "2779",
+        "b": "7211",
+        "baskets": 195,
+        "shoppers": 179
+      },
+      {
+        "a": "2022",
+        "b": "7282",
+        "baskets": 193,
+        "shoppers": 173
+      },
+      {
+        "a": "1942",
+        "b": "5363",
+        "baskets": 164,
+        "shoppers": 150
+      },
+      {
+        "a": "2022",
+        "b": "8618",
+        "baskets": 154,
+        "shoppers": 151
+      },
+      {
+        "a": "2779",
+        "b": "7282",
+        "baskets": 149,
+        "shoppers": 133
+      },
+      {
+        "a": "2779",
+        "b": "7390",
+        "baskets": 145,
+        "shoppers": 131
+      },
+      {
+        "a": "1730",
+        "b": "7350",
+        "baskets": 126,
+        "shoppers": 112
+      },
+      {
+        "a": "3018",
+        "b": "7211",
+        "baskets": 122,
+        "shoppers": 107
+      }
+    ],
+    "appliances": [
+      {
+        "a": "4825",
+        "b": "7350",
+        "baskets": 2665,
+        "shoppers": 2228
+      },
+      {
+        "a": "5363",
+        "b": "7350",
+        "baskets": 1757,
+        "shoppers": 1293
+      },
+      {
+        "a": "4825",
+        "b": "7211",
+        "baskets": 1302,
+        "shoppers": 1115
+      },
+      {
+        "a": "5363",
+        "b": "7211",
+        "baskets": 1067,
+        "shoppers": 775
+      },
+      {
+        "a": "3867",
+        "b": "7350",
+        "baskets": 989,
+        "shoppers": 819
+      },
+      {
+        "a": "3867",
+        "b": "7211",
+        "baskets": 803,
+        "shoppers": 688
+      },
+      {
+        "a": "3647",
+        "b": "7350",
+        "baskets": 667,
+        "shoppers": 568
+      },
+      {
+        "a": "5317",
+        "b": "7350",
+        "baskets": 553,
+        "shoppers": 402
+      },
+      {
+        "a": "5200",
+        "b": "7350",
+        "baskets": 494,
+        "shoppers": 450
+      },
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "5111",
+        "b": "7350",
+        "baskets": 488,
+        "shoppers": 251
+      },
+      {
+        "a": "4797",
+        "b": "5111",
+        "baskets": 456,
+        "shoppers": 273
+      },
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "4797",
+        "b": "7350",
+        "baskets": 414,
+        "shoppers": 229
+      },
+      {
+        "a": "5120",
+        "b": "7350",
+        "baskets": 293,
+        "shoppers": 233
+      },
+      {
+        "a": "5279",
+        "b": "7350",
+        "baskets": 287,
+        "shoppers": 268
+      },
+      {
+        "a": "4797",
+        "b": "5363",
+        "baskets": 276,
+        "shoppers": 153
+      },
+      {
+        "a": "4797",
+        "b": "7211",
+        "baskets": 250,
+        "shoppers": 122
+      },
+      {
+        "a": "4081",
+        "b": "4659",
+        "baskets": 224,
+        "shoppers": 210
+      },
+      {
+        "a": "5111",
+        "b": "5363",
+        "baskets": 212,
+        "shoppers": 130
+      }
+    ],
+    "auto": [
+      {
+        "a": "3867",
+        "b": "5622",
+        "baskets": 122,
+        "shoppers": 110
+      },
+      {
+        "a": "3867",
+        "b": "5638",
+        "baskets": 83,
+        "shoppers": 71
+      },
+      {
+        "a": "5622",
+        "b": "6876",
+        "baskets": 66,
+        "shoppers": 59
+      },
+      {
+        "a": "5622",
+        "b": "7350",
+        "baskets": 66,
+        "shoppers": 59
+      },
+      {
+        "a": "5638",
+        "b": "7350",
+        "baskets": 54,
+        "shoppers": 53
+      },
+      {
+        "a": "5638",
+        "b": "6876",
+        "baskets": 46,
+        "shoppers": 46
+      },
+      {
+        "a": "3867",
+        "b": "5623",
+        "baskets": 45,
+        "shoppers": 40
+      },
+      {
+        "a": "5726",
+        "b": "8467",
+        "baskets": 40,
+        "shoppers": 40
+      },
+      {
+        "a": "3867",
+        "b": "5652",
+        "baskets": 40,
+        "shoppers": 37
+      },
+      {
+        "a": "5566",
+        "b": "8831",
+        "baskets": 34,
+        "shoppers": 32
+      },
+      {
+        "a": "5622",
+        "b": "7211",
+        "baskets": 32,
+        "shoppers": 29
+      },
+      {
+        "a": "5566",
+        "b": "8867",
+        "baskets": 31,
+        "shoppers": 28
+      },
+      {
+        "a": "5638",
+        "b": "7211",
+        "baskets": 29,
+        "shoppers": 29
+      },
+      {
+        "a": "5726",
+        "b": "8867",
+        "baskets": 28,
+        "shoppers": 28
+      },
+      {
+        "a": "5623",
+        "b": "7350",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "5623",
+        "b": "6876",
+        "baskets": 23,
+        "shoppers": 23
+      },
+      {
+        "a": "3867",
+        "b": "5655",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "5652",
+        "b": "6876",
+        "baskets": 23,
+        "shoppers": 20
+      },
+      {
+        "a": "5638",
+        "b": "6939",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "5638",
+        "b": "11064",
+        "baskets": 17,
+        "shoppers": 17
+      }
+    ],
+    "computers": [
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "6876",
+        "b": "7350",
+        "baskets": 442,
+        "shoppers": 388
+      },
+      {
+        "a": "6561",
+        "b": "8867",
+        "baskets": 289,
+        "shoppers": 258
+      },
+      {
+        "a": "6876",
+        "b": "7211",
+        "baskets": 256,
+        "shoppers": 229
+      },
+      {
+        "a": "6599",
+        "b": "8867",
+        "baskets": 212,
+        "shoppers": 191
+      },
+      {
+        "a": "6561",
+        "b": "8831",
+        "baskets": 202,
+        "shoppers": 190
+      },
+      {
+        "a": "6599",
+        "b": "8831",
+        "baskets": 127,
+        "shoppers": 120
+      },
+      {
+        "a": "6876",
+        "b": "6939",
+        "baskets": 126,
+        "shoppers": 116
+      },
+      {
+        "a": "6876",
+        "b": "11064",
+        "baskets": 120,
+        "shoppers": 105
+      },
+      {
+        "a": "6593",
+        "b": "8867",
+        "baskets": 119,
+        "shoppers": 109
+      },
+      {
+        "a": "6898",
+        "b": "6954",
+        "baskets": 102,
+        "shoppers": 97
+      },
+      {
+        "a": "6565",
+        "b": "8831",
+        "baskets": 94,
+        "shoppers": 90
+      },
+      {
+        "a": "5998",
+        "b": "7350",
+        "baskets": 90,
+        "shoppers": 83
+      },
+      {
+        "a": "6561",
+        "b": "8159",
+        "baskets": 83,
+        "shoppers": 74
+      },
+      {
+        "a": "6569",
+        "b": "8831",
+        "baskets": 75,
+        "shoppers": 70
+      },
+      {
+        "a": "6876",
+        "b": "7390",
+        "baskets": 75,
+        "shoppers": 60
+      },
+      {
+        "a": "6898",
+        "b": "7350",
+        "baskets": 74,
+        "shoppers": 71
+      },
+      {
+        "a": "6159",
+        "b": "7350",
+        "baskets": 71,
+        "shoppers": 62
+      },
+      {
+        "a": "6593",
+        "b": "8831",
+        "baskets": 70,
+        "shoppers": 67
+      },
+      {
+        "a": "6569",
+        "b": "8867",
+        "baskets": 70,
+        "shoppers": 65
+      }
+    ],
+    "construction": [
+      {
+        "a": "7211",
+        "b": "11275",
+        "baskets": 5108,
+        "shoppers": 4107
+      },
+      {
+        "a": "7211",
+        "b": "8618",
+        "baskets": 2680,
+        "shoppers": 2150
+      },
+      {
+        "a": "4825",
+        "b": "7350",
+        "baskets": 2665,
+        "shoppers": 2228
+      },
+      {
+        "a": "7350",
+        "b": "11275",
+        "baskets": 2096,
+        "shoppers": 1716
+      },
+      {
+        "a": "5363",
+        "b": "7350",
+        "baskets": 1757,
+        "shoppers": 1293
+      },
+      {
+        "a": "4825",
+        "b": "7211",
+        "baskets": 1302,
+        "shoppers": 1115
+      },
+      {
+        "a": "5363",
+        "b": "7211",
+        "baskets": 1067,
+        "shoppers": 775
+      },
+      {
+        "a": "3867",
+        "b": "7350",
+        "baskets": 989,
+        "shoppers": 819
+      },
+      {
+        "a": "1942",
+        "b": "7211",
+        "baskets": 912,
+        "shoppers": 782
+      },
+      {
+        "a": "2022",
+        "b": "7350",
+        "baskets": 884,
+        "shoppers": 797
+      },
+      {
+        "a": "7350",
+        "b": "11473",
+        "baskets": 848,
+        "shoppers": 712
+      },
+      {
+        "a": "7350",
+        "b": "8214",
+        "baskets": 840,
+        "shoppers": 760
+      },
+      {
+        "a": "7350",
+        "b": "8159",
+        "baskets": 816,
+        "shoppers": 742
+      },
+      {
+        "a": "3867",
+        "b": "7211",
+        "baskets": 803,
+        "shoppers": 688
+      },
+      {
+        "a": "7350",
+        "b": "11520",
+        "baskets": 782,
+        "shoppers": 715
+      },
+      {
+        "a": "7211",
+        "b": "8831",
+        "baskets": 775,
+        "shoppers": 709
+      },
+      {
+        "a": "1942",
+        "b": "7350",
+        "baskets": 766,
+        "shoppers": 709
+      },
+      {
+        "a": "7350",
+        "b": "8618",
+        "baskets": 758,
+        "shoppers": 638
+      },
+      {
+        "a": "7211",
+        "b": "8159",
+        "baskets": 667,
+        "shoppers": 595
+      },
+      {
+        "a": "3647",
+        "b": "7350",
+        "baskets": 667,
+        "shoppers": 568
+      }
+    ],
+    "country_yard": [
+      {
+        "a": "7350",
+        "b": "7902",
+        "baskets": 36,
+        "shoppers": 36
+      },
+      {
+        "a": "7888",
+        "b": "11275",
+        "baskets": 30,
+        "shoppers": 28
+      },
+      {
+        "a": "750",
+        "b": "7902",
+        "baskets": 29,
+        "shoppers": 29
+      },
+      {
+        "a": "7902",
+        "b": "11326",
+        "baskets": 27,
+        "shoppers": 26
+      },
+      {
+        "a": "7211",
+        "b": "7902",
+        "baskets": 25,
+        "shoppers": 24
+      },
+      {
+        "a": "72",
+        "b": "7902",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "482",
+        "b": "7902",
+        "baskets": 23,
+        "shoppers": 21
+      },
+      {
+        "a": "7211",
+        "b": "7888",
+        "baskets": 20,
+        "shoppers": 20
+      },
+      {
+        "a": "7902",
+        "b": "11568",
+        "baskets": 20,
+        "shoppers": 19
+      },
+      {
+        "a": "7902",
+        "b": "8357",
+        "baskets": 19,
+        "shoppers": 19
+      },
+      {
+        "a": "7350",
+        "b": "7943",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "7390",
+        "b": "7902",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "2897",
+        "b": "7985",
+        "baskets": 12,
+        "shoppers": 10
+      },
+      {
+        "a": "7943",
+        "b": "11473",
+        "baskets": 12,
+        "shoppers": 9
+      },
+      {
+        "a": "7350",
+        "b": "7888",
+        "baskets": 11,
+        "shoppers": 11
+      },
+      {
+        "a": "7048",
+        "b": "7902",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "7211",
+        "b": "7898",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "7888",
+        "b": "9722",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "2206",
+        "b": "7902",
+        "baskets": 7,
+        "shoppers": 6
+      },
+      {
+        "a": "7282",
+        "b": "7902",
+        "baskets": 7,
+        "shoppers": 6
+      }
+    ],
+    "electronics": [
+      {
+        "a": "7211",
+        "b": "8618",
+        "baskets": 2680,
+        "shoppers": 2150
+      },
+      {
+        "a": "8164",
+        "b": "8831",
+        "baskets": 1501,
+        "shoppers": 1353
+      },
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "8618",
+        "b": "8831",
+        "baskets": 967,
+        "shoppers": 851
+      },
+      {
+        "a": "7350",
+        "b": "8214",
+        "baskets": 840,
+        "shoppers": 760
+      },
+      {
+        "a": "7350",
+        "b": "8159",
+        "baskets": 816,
+        "shoppers": 742
+      },
+      {
+        "a": "7211",
+        "b": "8831",
+        "baskets": 775,
+        "shoppers": 709
+      },
+      {
+        "a": "7350",
+        "b": "8618",
+        "baskets": 758,
+        "shoppers": 638
+      },
+      {
+        "a": "7211",
+        "b": "8159",
+        "baskets": 667,
+        "shoppers": 595
+      },
+      {
+        "a": "8164",
+        "b": "8618",
+        "baskets": 581,
+        "shoppers": 526
+      },
+      {
+        "a": "7350",
+        "b": "8589",
+        "baskets": 573,
+        "shoppers": 503
+      },
+      {
+        "a": "8867",
+        "b": "9115",
+        "baskets": 532,
+        "shoppers": 482
+      },
+      {
+        "a": "7211",
+        "b": "8164",
+        "baskets": 529,
+        "shoppers": 475
+      },
+      {
+        "a": "7211",
+        "b": "8214",
+        "baskets": 520,
+        "shoppers": 470
+      },
+      {
+        "a": "7350",
+        "b": "8201",
+        "baskets": 467,
+        "shoppers": 431
+      },
+      {
+        "a": "7350",
+        "b": "8831",
+        "baskets": 410,
+        "shoppers": 370
+      },
+      {
+        "a": "7350",
+        "b": "8774",
+        "baskets": 406,
+        "shoppers": 367
+      },
+      {
+        "a": "8164",
+        "b": "8867",
+        "baskets": 386,
+        "shoppers": 343
+      },
+      {
+        "a": "7350",
+        "b": "8867",
+        "baskets": 370,
+        "shoppers": 345
+      },
+      {
+        "a": "7211",
+        "b": "8774",
+        "baskets": 327,
+        "shoppers": 298
+      }
+    ],
+    "furniture": [
+      {
+        "a": "7350",
+        "b": "9394",
+        "baskets": 164,
+        "shoppers": 140
+      },
+      {
+        "a": "7350",
+        "b": "9722",
+        "baskets": 118,
+        "shoppers": 111
+      },
+      {
+        "a": "7350",
+        "b": "9478",
+        "baskets": 112,
+        "shoppers": 101
+      },
+      {
+        "a": "7350",
+        "b": "9154",
+        "baskets": 108,
+        "shoppers": 105
+      },
+      {
+        "a": "3647",
+        "b": "9394",
+        "baskets": 84,
+        "shoppers": 73
+      },
+      {
+        "a": "7390",
+        "b": "9722",
+        "baskets": 81,
+        "shoppers": 72
+      },
+      {
+        "a": "7211",
+        "b": "9722",
+        "baskets": 78,
+        "shoppers": 71
+      },
+      {
+        "a": "9722",
+        "b": "11520",
+        "baskets": 75,
+        "shoppers": 73
+      },
+      {
+        "a": "9722",
+        "b": "11275",
+        "baskets": 67,
+        "shoppers": 59
+      },
+      {
+        "a": "1022",
+        "b": "9782",
+        "baskets": 66,
+        "shoppers": 65
+      },
+      {
+        "a": "7211",
+        "b": "9394",
+        "baskets": 64,
+        "shoppers": 61
+      },
+      {
+        "a": "7350",
+        "b": "9508",
+        "baskets": 61,
+        "shoppers": 59
+      },
+      {
+        "a": "7211",
+        "b": "9485",
+        "baskets": 57,
+        "shoppers": 53
+      },
+      {
+        "a": "3647",
+        "b": "9154",
+        "baskets": 56,
+        "shoppers": 55
+      },
+      {
+        "a": "7211",
+        "b": "9413",
+        "baskets": 55,
+        "shoppers": 49
+      },
+      {
+        "a": "3867",
+        "b": "9358",
+        "baskets": 54,
+        "shoppers": 53
+      },
+      {
+        "a": "3647",
+        "b": "9508",
+        "baskets": 49,
+        "shoppers": 47
+      },
+      {
+        "a": "1288",
+        "b": "9154",
+        "baskets": 47,
+        "shoppers": 46
+      },
+      {
+        "a": "7282",
+        "b": "9394",
+        "baskets": 43,
+        "shoppers": 39
+      },
+      {
+        "a": "3867",
+        "b": "9321",
+        "baskets": 42,
+        "shoppers": 40
+      }
+    ],
+    "kids": [
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "7350",
+        "b": "11064",
+        "baskets": 175,
+        "shoppers": 147
+      },
+      {
+        "a": "6876",
+        "b": "11064",
+        "baskets": 120,
+        "shoppers": 105
+      },
+      {
+        "a": "7211",
+        "b": "11064",
+        "baskets": 111,
+        "shoppers": 103
+      },
+      {
+        "a": "6939",
+        "b": "11064",
+        "baskets": 77,
+        "shoppers": 69
+      },
+      {
+        "a": "7350",
+        "b": "10462",
+        "baskets": 56,
+        "shoppers": 51
+      },
+      {
+        "a": "11064",
+        "b": "11275",
+        "baskets": 44,
+        "shoppers": 37
+      },
+      {
+        "a": "7350",
+        "b": "10988",
+        "baskets": 38,
+        "shoppers": 28
+      },
+      {
+        "a": "7350",
+        "b": "10604",
+        "baskets": 35,
+        "shoppers": 33
+      },
+      {
+        "a": "7211",
+        "b": "10462",
+        "baskets": 34,
+        "shoppers": 33
+      },
+      {
+        "a": "7390",
+        "b": "11064",
+        "baskets": 28,
+        "shoppers": 27
+      },
+      {
+        "a": "8618",
+        "b": "11064",
+        "baskets": 28,
+        "shoppers": 26
+      },
+      {
+        "a": "7211",
+        "b": "10988",
+        "baskets": 27,
+        "shoppers": 25
+      },
+      {
+        "a": "7350",
+        "b": "11133",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "8214",
+        "b": "10988",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "9431",
+        "b": "10803",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "6954",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "6898",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 23
+      },
+      {
+        "a": "7211",
+        "b": "10604",
+        "baskets": 24,
+        "shoppers": 23
+      },
+      {
+        "a": "6846",
+        "b": "11064",
+        "baskets": 23,
+        "shoppers": 19
+      }
+    ],
+    "medicine": [
+      {
+        "a": "6414",
+        "b": "11255",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "8867",
+        "b": "11256",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "6267",
+        "b": "11240",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "5444",
+        "b": "11256",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "7211",
+        "b": "11238",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "8831",
+        "b": "11256",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "8867",
+        "b": "11244",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "810",
+        "b": "11255",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "5977",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "5987",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6019",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6402",
+        "b": "11253",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6414",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6876",
+        "b": "11245",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7282",
+        "b": "11261",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7390",
+        "b": "11238",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ],
+    "sport": [
+      {
+        "a": "7211",
+        "b": "11275",
+        "baskets": 5108,
+        "shoppers": 4107
+      },
+      {
+        "a": "7350",
+        "b": "11275",
+        "baskets": 2096,
+        "shoppers": 1716
+      },
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "7350",
+        "b": "11473",
+        "baskets": 848,
+        "shoppers": 712
+      },
+      {
+        "a": "7350",
+        "b": "11520",
+        "baskets": 782,
+        "shoppers": 715
+      },
+      {
+        "a": "7390",
+        "b": "11520",
+        "baskets": 581,
+        "shoppers": 525
+      },
+      {
+        "a": "7390",
+        "b": "11275",
+        "baskets": 493,
+        "shoppers": 435
+      },
+      {
+        "a": "7211",
+        "b": "11520",
+        "baskets": 404,
+        "shoppers": 379
+      },
+      {
+        "a": "7211",
+        "b": "11473",
+        "baskets": 347,
+        "shoppers": 314
+      },
+      {
+        "a": "2022",
+        "b": "11275",
+        "baskets": 329,
+        "shoppers": 306
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "7282",
+        "b": "11275",
+        "baskets": 256,
+        "shoppers": 228
+      },
+      {
+        "a": "8164",
+        "b": "11275",
+        "baskets": 233,
+        "shoppers": 210
+      },
+      {
+        "a": "1942",
+        "b": "11275",
+        "baskets": 232,
+        "shoppers": 205
+      },
+      {
+        "a": "7350",
+        "b": "11383",
+        "baskets": 228,
+        "shoppers": 210
+      },
+      {
+        "a": "7282",
+        "b": "11520",
+        "baskets": 195,
+        "shoppers": 183
+      },
+      {
+        "a": "7390",
+        "b": "11473",
+        "baskets": 160,
+        "shoppers": 143
+      },
+      {
+        "a": "8774",
+        "b": "11275",
+        "baskets": 142,
+        "shoppers": 118
+      },
+      {
+        "a": "7350",
+        "b": "11337",
+        "baskets": 135,
+        "shoppers": 118
+      },
+      {
+        "a": "7350",
+        "b": "11375",
+        "baskets": 134,
+        "shoppers": 126
+      }
+    ],
+    "stationery": [
+      {
+        "a": "2897",
+        "b": "12101",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "11732",
+        "b": "12093",
+        "baskets": 4,
+        "shoppers": 3
+      },
+      {
+        "a": "1942",
+        "b": "12101",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "7350",
+        "b": "12073",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "1026",
+        "b": "12101",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1556",
+        "b": "12069",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1942",
+        "b": "12100",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1946",
+        "b": "12109",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6849",
+        "b": "12071",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7211",
+        "b": "12067",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7350",
+        "b": "12048",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7390",
+        "b": "12078",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7478",
+        "b": "12069",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7479",
+        "b": "12070",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "8618",
+        "b": "12067",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "9784",
+        "b": "12078",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "11844",
+        "b": "12061",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ]
+  },
+  "candidatePairs": {
+    "All": [
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "8164",
+        "b": "8618",
+        "baskets": 581,
+        "shoppers": 526
+      },
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "4797",
+        "b": "5111",
+        "baskets": 456,
+        "shoppers": 273
+      },
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "1942",
+        "b": "2897",
+        "baskets": 330,
+        "shoppers": 302
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "4797",
+        "b": "5363",
+        "baskets": 276,
+        "shoppers": 153
+      },
+      {
+        "a": "4081",
+        "b": "4659",
+        "baskets": 224,
+        "shoppers": 210
+      },
+      {
+        "a": "3647",
+        "b": "5120",
+        "baskets": 206,
+        "shoppers": 199
+      },
+      {
+        "a": "3867",
+        "b": "6939",
+        "baskets": 200,
+        "shoppers": 183
+      },
+      {
+        "a": "8867",
+        "b": "9013",
+        "baskets": 185,
+        "shoppers": 176
+      },
+      {
+        "a": "5111",
+        "b": "5317",
+        "baskets": 177,
+        "shoppers": 106
+      },
+      {
+        "a": "8256",
+        "b": "8878",
+        "baskets": 169,
+        "shoppers": 154
+      },
+      {
+        "a": "4797",
+        "b": "5120",
+        "baskets": 146,
+        "shoppers": 127
+      },
+      {
+        "a": "4797",
+        "b": "5317",
+        "baskets": 144,
+        "shoppers": 84
+      },
+      {
+        "a": "8774",
+        "b": "11473",
+        "baskets": 128,
+        "shoppers": 119
+      },
+      {
+        "a": "4789",
+        "b": "5109",
+        "baskets": 126,
+        "shoppers": 123
+      },
+      {
+        "a": "6876",
+        "b": "6939",
+        "baskets": 126,
+        "shoppers": 116
+      },
+      {
+        "a": "4789",
+        "b": "5120",
+        "baskets": 125,
+        "shoppers": 118
+      }
+    ],
+    "accessories": [
+      {
+        "a": "143",
+        "b": "1295",
+        "baskets": 56,
+        "shoppers": 45
+      },
+      {
+        "a": "143",
+        "b": "3016",
+        "baskets": 41,
+        "shoppers": 38
+      },
+      {
+        "a": "143",
+        "b": "1285",
+        "baskets": 41,
+        "shoppers": 37
+      },
+      {
+        "a": "129",
+        "b": "7134",
+        "baskets": 39,
+        "shoppers": 39
+      },
+      {
+        "a": "143",
+        "b": "1287",
+        "baskets": 38,
+        "shoppers": 34
+      },
+      {
+        "a": "72",
+        "b": "7902",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "143",
+        "b": "1293",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "72",
+        "b": "750",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "143",
+        "b": "3010",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "72",
+        "b": "6092",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "366",
+        "b": "3010",
+        "baskets": 12,
+        "shoppers": 11
+      },
+      {
+        "a": "263",
+        "b": "7174",
+        "baskets": 11,
+        "shoppers": 11
+      },
+      {
+        "a": "143",
+        "b": "366",
+        "baskets": 10,
+        "shoppers": 10
+      },
+      {
+        "a": "301",
+        "b": "7191",
+        "baskets": 10,
+        "shoppers": 10
+      },
+      {
+        "a": "246",
+        "b": "1865",
+        "baskets": 10,
+        "shoppers": 8
+      },
+      {
+        "a": "69",
+        "b": "3647",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "69",
+        "b": "11945",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "174",
+        "b": "6599",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "72",
+        "b": "8357",
+        "baskets": 9,
+        "shoppers": 8
+      },
+      {
+        "a": "366",
+        "b": "1295",
+        "baskets": 8,
+        "shoppers": 8
+      }
+    ],
+    "apparel": [
+      {
+        "a": "1942",
+        "b": "2897",
+        "baskets": 330,
+        "shoppers": 302
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "2720",
+        "b": "2797",
+        "baskets": 115,
+        "shoppers": 105
+      },
+      {
+        "a": "2746",
+        "b": "2797",
+        "baskets": 87,
+        "shoppers": 84
+      },
+      {
+        "a": "2022",
+        "b": "8617",
+        "baskets": 78,
+        "shoppers": 71
+      },
+      {
+        "a": "2718",
+        "b": "7746",
+        "baskets": 71,
+        "shoppers": 69
+      },
+      {
+        "a": "2746",
+        "b": "2815",
+        "baskets": 70,
+        "shoppers": 63
+      },
+      {
+        "a": "2758",
+        "b": "2815",
+        "baskets": 69,
+        "shoppers": 66
+      },
+      {
+        "a": "2720",
+        "b": "2815",
+        "baskets": 69,
+        "shoppers": 64
+      },
+      {
+        "a": "1022",
+        "b": "9782",
+        "baskets": 66,
+        "shoppers": 65
+      },
+      {
+        "a": "2758",
+        "b": "2797",
+        "baskets": 63,
+        "shoppers": 61
+      },
+      {
+        "a": "143",
+        "b": "1295",
+        "baskets": 56,
+        "shoppers": 45
+      },
+      {
+        "a": "1288",
+        "b": "9154",
+        "baskets": 47,
+        "shoppers": 46
+      },
+      {
+        "a": "2758",
+        "b": "4252",
+        "baskets": 45,
+        "shoppers": 42
+      },
+      {
+        "a": "2721",
+        "b": "2815",
+        "baskets": 45,
+        "shoppers": 41
+      },
+      {
+        "a": "1288",
+        "b": "1844",
+        "baskets": 44,
+        "shoppers": 43
+      },
+      {
+        "a": "1158",
+        "b": "8357",
+        "baskets": 44,
+        "shoppers": 42
+      },
+      {
+        "a": "482",
+        "b": "8357",
+        "baskets": 42,
+        "shoppers": 40
+      },
+      {
+        "a": "143",
+        "b": "3016",
+        "baskets": 41,
+        "shoppers": 38
+      },
+      {
+        "a": "143",
+        "b": "1285",
+        "baskets": 41,
+        "shoppers": 37
+      }
+    ],
+    "appliances": [
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "4797",
+        "b": "5111",
+        "baskets": 456,
+        "shoppers": 273
+      },
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "4797",
+        "b": "5363",
+        "baskets": 276,
+        "shoppers": 153
+      },
+      {
+        "a": "4081",
+        "b": "4659",
+        "baskets": 224,
+        "shoppers": 210
+      },
+      {
+        "a": "3647",
+        "b": "5120",
+        "baskets": 206,
+        "shoppers": 199
+      },
+      {
+        "a": "3867",
+        "b": "6939",
+        "baskets": 200,
+        "shoppers": 183
+      },
+      {
+        "a": "5111",
+        "b": "5317",
+        "baskets": 177,
+        "shoppers": 106
+      },
+      {
+        "a": "4797",
+        "b": "5120",
+        "baskets": 146,
+        "shoppers": 127
+      },
+      {
+        "a": "4797",
+        "b": "5317",
+        "baskets": 144,
+        "shoppers": 84
+      },
+      {
+        "a": "4789",
+        "b": "5109",
+        "baskets": 126,
+        "shoppers": 123
+      },
+      {
+        "a": "4789",
+        "b": "5120",
+        "baskets": 125,
+        "shoppers": 118
+      },
+      {
+        "a": "3867",
+        "b": "5622",
+        "baskets": 122,
+        "shoppers": 110
+      },
+      {
+        "a": "4101",
+        "b": "4681",
+        "baskets": 114,
+        "shoppers": 109
+      },
+      {
+        "a": "5120",
+        "b": "9115",
+        "baskets": 112,
+        "shoppers": 108
+      },
+      {
+        "a": "4789",
+        "b": "5111",
+        "baskets": 106,
+        "shoppers": 101
+      },
+      {
+        "a": "4115",
+        "b": "4691",
+        "baskets": 90,
+        "shoppers": 89
+      },
+      {
+        "a": "3647",
+        "b": "9394",
+        "baskets": 84,
+        "shoppers": 73
+      },
+      {
+        "a": "3867",
+        "b": "5638",
+        "baskets": 83,
+        "shoppers": 71
+      },
+      {
+        "a": "3647",
+        "b": "4797",
+        "baskets": 83,
+        "shoppers": 67
+      }
+    ],
+    "auto": [
+      {
+        "a": "3867",
+        "b": "5622",
+        "baskets": 122,
+        "shoppers": 110
+      },
+      {
+        "a": "3867",
+        "b": "5638",
+        "baskets": 83,
+        "shoppers": 71
+      },
+      {
+        "a": "5622",
+        "b": "6876",
+        "baskets": 66,
+        "shoppers": 59
+      },
+      {
+        "a": "5638",
+        "b": "6876",
+        "baskets": 46,
+        "shoppers": 46
+      },
+      {
+        "a": "3867",
+        "b": "5623",
+        "baskets": 45,
+        "shoppers": 40
+      },
+      {
+        "a": "5726",
+        "b": "8467",
+        "baskets": 40,
+        "shoppers": 40
+      },
+      {
+        "a": "3867",
+        "b": "5652",
+        "baskets": 40,
+        "shoppers": 37
+      },
+      {
+        "a": "5623",
+        "b": "6876",
+        "baskets": 23,
+        "shoppers": 23
+      },
+      {
+        "a": "3867",
+        "b": "5655",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "5652",
+        "b": "6876",
+        "baskets": 23,
+        "shoppers": 20
+      },
+      {
+        "a": "5638",
+        "b": "6939",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "5638",
+        "b": "11064",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "5622",
+        "b": "6939",
+        "baskets": 16,
+        "shoppers": 15
+      },
+      {
+        "a": "5638",
+        "b": "6898",
+        "baskets": 14,
+        "shoppers": 14
+      },
+      {
+        "a": "5655",
+        "b": "6876",
+        "baskets": 14,
+        "shoppers": 13
+      },
+      {
+        "a": "5622",
+        "b": "11064",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "5655",
+        "b": "6898",
+        "baskets": 13,
+        "shoppers": 10
+      },
+      {
+        "a": "5566",
+        "b": "5834",
+        "baskets": 11,
+        "shoppers": 11
+      },
+      {
+        "a": "5722",
+        "b": "8467",
+        "baskets": 10,
+        "shoppers": 10
+      },
+      {
+        "a": "5652",
+        "b": "11064",
+        "baskets": 9,
+        "shoppers": 9
+      }
+    ],
+    "computers": [
+      {
+        "a": "3867",
+        "b": "6876",
+        "baskets": 490,
+        "shoppers": 428
+      },
+      {
+        "a": "6876",
+        "b": "6939",
+        "baskets": 126,
+        "shoppers": 116
+      },
+      {
+        "a": "6876",
+        "b": "11064",
+        "baskets": 120,
+        "shoppers": 105
+      },
+      {
+        "a": "6898",
+        "b": "6954",
+        "baskets": 102,
+        "shoppers": 97
+      },
+      {
+        "a": "6561",
+        "b": "8159",
+        "baskets": 83,
+        "shoppers": 74
+      },
+      {
+        "a": "3867",
+        "b": "6898",
+        "baskets": 69,
+        "shoppers": 59
+      },
+      {
+        "a": "5622",
+        "b": "6876",
+        "baskets": 66,
+        "shoppers": 59
+      },
+      {
+        "a": "5638",
+        "b": "6876",
+        "baskets": 46,
+        "shoppers": 46
+      },
+      {
+        "a": "6565",
+        "b": "8164",
+        "baskets": 45,
+        "shoppers": 45
+      },
+      {
+        "a": "6876",
+        "b": "6954",
+        "baskets": 44,
+        "shoppers": 42
+      },
+      {
+        "a": "6108",
+        "b": "6743",
+        "baskets": 44,
+        "shoppers": 39
+      },
+      {
+        "a": "6569",
+        "b": "8165",
+        "baskets": 44,
+        "shoppers": 37
+      },
+      {
+        "a": "6569",
+        "b": "8159",
+        "baskets": 43,
+        "shoppers": 38
+      },
+      {
+        "a": "3867",
+        "b": "6846",
+        "baskets": 42,
+        "shoppers": 39
+      },
+      {
+        "a": "2758",
+        "b": "6108",
+        "baskets": 40,
+        "shoppers": 38
+      },
+      {
+        "a": "6569",
+        "b": "8214",
+        "baskets": 37,
+        "shoppers": 33
+      },
+      {
+        "a": "2758",
+        "b": "6743",
+        "baskets": 35,
+        "shoppers": 34
+      },
+      {
+        "a": "2797",
+        "b": "6743",
+        "baskets": 35,
+        "shoppers": 34
+      },
+      {
+        "a": "6108",
+        "b": "11846",
+        "baskets": 34,
+        "shoppers": 33
+      },
+      {
+        "a": "2797",
+        "b": "6108",
+        "baskets": 34,
+        "shoppers": 32
+      }
+    ],
+    "construction": [
+      {
+        "a": "3867",
+        "b": "6939",
+        "baskets": 200,
+        "shoppers": 183
+      },
+      {
+        "a": "6876",
+        "b": "6939",
+        "baskets": 126,
+        "shoppers": 116
+      },
+      {
+        "a": "6898",
+        "b": "6954",
+        "baskets": 102,
+        "shoppers": 97
+      },
+      {
+        "a": "4786",
+        "b": "7282",
+        "baskets": 81,
+        "shoppers": 77
+      },
+      {
+        "a": "6939",
+        "b": "11064",
+        "baskets": 77,
+        "shoppers": 69
+      },
+      {
+        "a": "2718",
+        "b": "7746",
+        "baskets": 71,
+        "shoppers": 69
+      },
+      {
+        "a": "4849",
+        "b": "7390",
+        "baskets": 60,
+        "shoppers": 57
+      },
+      {
+        "a": "3867",
+        "b": "6954",
+        "baskets": 58,
+        "shoppers": 54
+      },
+      {
+        "a": "7057",
+        "b": "8469",
+        "baskets": 45,
+        "shoppers": 33
+      },
+      {
+        "a": "6876",
+        "b": "6954",
+        "baskets": 44,
+        "shoppers": 42
+      },
+      {
+        "a": "129",
+        "b": "7134",
+        "baskets": 39,
+        "shoppers": 39
+      },
+      {
+        "a": "3867",
+        "b": "6936",
+        "baskets": 39,
+        "shoppers": 34
+      },
+      {
+        "a": "3867",
+        "b": "6922",
+        "baskets": 35,
+        "shoppers": 34
+      },
+      {
+        "a": "6954",
+        "b": "11667",
+        "baskets": 34,
+        "shoppers": 34
+      },
+      {
+        "a": "3615",
+        "b": "7811",
+        "baskets": 33,
+        "shoppers": 29
+      },
+      {
+        "a": "6898",
+        "b": "6939",
+        "baskets": 32,
+        "shoppers": 29
+      },
+      {
+        "a": "7746",
+        "b": "11275",
+        "baskets": 28,
+        "shoppers": 27
+      },
+      {
+        "a": "7858",
+        "b": "11473",
+        "baskets": 28,
+        "shoppers": 26
+      },
+      {
+        "a": "6954",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "6876",
+        "b": "6936",
+        "baskets": 24,
+        "shoppers": 24
+      }
+    ],
+    "country_yard": [
+      {
+        "a": "750",
+        "b": "7902",
+        "baskets": 29,
+        "shoppers": 29
+      },
+      {
+        "a": "7902",
+        "b": "11326",
+        "baskets": 27,
+        "shoppers": 26
+      },
+      {
+        "a": "72",
+        "b": "7902",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "482",
+        "b": "7902",
+        "baskets": 23,
+        "shoppers": 21
+      },
+      {
+        "a": "7902",
+        "b": "11568",
+        "baskets": 20,
+        "shoppers": 19
+      },
+      {
+        "a": "7902",
+        "b": "8357",
+        "baskets": 19,
+        "shoppers": 19
+      },
+      {
+        "a": "2897",
+        "b": "7985",
+        "baskets": 12,
+        "shoppers": 10
+      },
+      {
+        "a": "7943",
+        "b": "11473",
+        "baskets": 12,
+        "shoppers": 9
+      },
+      {
+        "a": "7048",
+        "b": "7902",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "7888",
+        "b": "9722",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "2206",
+        "b": "7902",
+        "baskets": 7,
+        "shoppers": 6
+      },
+      {
+        "a": "7902",
+        "b": "9781",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "7943",
+        "b": "11383",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "3000",
+        "b": "7902",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "6092",
+        "b": "7902",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "7211",
+        "b": "7907",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "7943",
+        "b": "9722",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "7954",
+        "b": "9722",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "7902",
+        "b": "9986",
+        "baskets": 5,
+        "shoppers": 3
+      },
+      {
+        "a": "1086",
+        "b": "7985",
+        "baskets": 4,
+        "shoppers": 4
+      }
+    ],
+    "electronics": [
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "8164",
+        "b": "8618",
+        "baskets": 581,
+        "shoppers": 526
+      },
+      {
+        "a": "8867",
+        "b": "9013",
+        "baskets": 185,
+        "shoppers": 176
+      },
+      {
+        "a": "8256",
+        "b": "8878",
+        "baskets": 169,
+        "shoppers": 154
+      },
+      {
+        "a": "8774",
+        "b": "11473",
+        "baskets": 128,
+        "shoppers": 119
+      },
+      {
+        "a": "5120",
+        "b": "9115",
+        "baskets": 112,
+        "shoppers": 108
+      },
+      {
+        "a": "8831",
+        "b": "8883",
+        "baskets": 97,
+        "shoppers": 78
+      },
+      {
+        "a": "6561",
+        "b": "8159",
+        "baskets": 83,
+        "shoppers": 74
+      },
+      {
+        "a": "2022",
+        "b": "8617",
+        "baskets": 78,
+        "shoppers": 71
+      },
+      {
+        "a": "3389",
+        "b": "9102",
+        "baskets": 78,
+        "shoppers": 12
+      },
+      {
+        "a": "8467",
+        "b": "9109",
+        "baskets": 72,
+        "shoppers": 68
+      },
+      {
+        "a": "5111",
+        "b": "9102",
+        "baskets": 65,
+        "shoppers": 41
+      },
+      {
+        "a": "4797",
+        "b": "9102",
+        "baskets": 62,
+        "shoppers": 35
+      },
+      {
+        "a": "6565",
+        "b": "8164",
+        "baskets": 45,
+        "shoppers": 45
+      },
+      {
+        "a": "7057",
+        "b": "8469",
+        "baskets": 45,
+        "shoppers": 33
+      },
+      {
+        "a": "1158",
+        "b": "8357",
+        "baskets": 44,
+        "shoppers": 42
+      },
+      {
+        "a": "4817",
+        "b": "8159",
+        "baskets": 44,
+        "shoppers": 41
+      },
+      {
+        "a": "6569",
+        "b": "8165",
+        "baskets": 44,
+        "shoppers": 37
+      },
+      {
+        "a": "6569",
+        "b": "8159",
+        "baskets": 43,
+        "shoppers": 38
+      },
+      {
+        "a": "482",
+        "b": "8357",
+        "baskets": 42,
+        "shoppers": 40
+      }
+    ],
+    "furniture": [
+      {
+        "a": "3647",
+        "b": "9394",
+        "baskets": 84,
+        "shoppers": 73
+      },
+      {
+        "a": "9722",
+        "b": "11520",
+        "baskets": 75,
+        "shoppers": 73
+      },
+      {
+        "a": "1022",
+        "b": "9782",
+        "baskets": 66,
+        "shoppers": 65
+      },
+      {
+        "a": "3647",
+        "b": "9154",
+        "baskets": 56,
+        "shoppers": 55
+      },
+      {
+        "a": "3867",
+        "b": "9358",
+        "baskets": 54,
+        "shoppers": 53
+      },
+      {
+        "a": "3647",
+        "b": "9508",
+        "baskets": 49,
+        "shoppers": 47
+      },
+      {
+        "a": "1288",
+        "b": "9154",
+        "baskets": 47,
+        "shoppers": 46
+      },
+      {
+        "a": "3867",
+        "b": "9321",
+        "baskets": 42,
+        "shoppers": 40
+      },
+      {
+        "a": "3647",
+        "b": "9478",
+        "baskets": 42,
+        "shoppers": 38
+      },
+      {
+        "a": "1158",
+        "b": "9781",
+        "baskets": 39,
+        "shoppers": 37
+      },
+      {
+        "a": "3647",
+        "b": "9208",
+        "baskets": 38,
+        "shoppers": 38
+      },
+      {
+        "a": "1288",
+        "b": "9196",
+        "baskets": 37,
+        "shoppers": 36
+      },
+      {
+        "a": "1288",
+        "b": "9208",
+        "baskets": 33,
+        "shoppers": 33
+      },
+      {
+        "a": "1960",
+        "b": "10039",
+        "baskets": 33,
+        "shoppers": 33
+      },
+      {
+        "a": "8357",
+        "b": "9781",
+        "baskets": 31,
+        "shoppers": 28
+      },
+      {
+        "a": "5317",
+        "b": "9872",
+        "baskets": 30,
+        "shoppers": 30
+      },
+      {
+        "a": "9767",
+        "b": "10062",
+        "baskets": 30,
+        "shoppers": 29
+      },
+      {
+        "a": "5120",
+        "b": "9508",
+        "baskets": 29,
+        "shoppers": 27
+      },
+      {
+        "a": "5363",
+        "b": "9872",
+        "baskets": 28,
+        "shoppers": 28
+      },
+      {
+        "a": "6092",
+        "b": "9781",
+        "baskets": 28,
+        "shoppers": 27
+      }
+    ],
+    "kids": [
+      {
+        "a": "3867",
+        "b": "11064",
+        "baskets": 431,
+        "shoppers": 348
+      },
+      {
+        "a": "6876",
+        "b": "11064",
+        "baskets": 120,
+        "shoppers": 105
+      },
+      {
+        "a": "6939",
+        "b": "11064",
+        "baskets": 77,
+        "shoppers": 69
+      },
+      {
+        "a": "8214",
+        "b": "10988",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "9431",
+        "b": "10803",
+        "baskets": 26,
+        "shoppers": 26
+      },
+      {
+        "a": "6954",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "6898",
+        "b": "11064",
+        "baskets": 25,
+        "shoppers": 23
+      },
+      {
+        "a": "6846",
+        "b": "11064",
+        "baskets": 23,
+        "shoppers": 19
+      },
+      {
+        "a": "8201",
+        "b": "11023",
+        "baskets": 21,
+        "shoppers": 21
+      },
+      {
+        "a": "6922",
+        "b": "11064",
+        "baskets": 21,
+        "shoppers": 16
+      },
+      {
+        "a": "9431",
+        "b": "10897",
+        "baskets": 18,
+        "shoppers": 18
+      },
+      {
+        "a": "11064",
+        "b": "11613",
+        "baskets": 18,
+        "shoppers": 16
+      },
+      {
+        "a": "5638",
+        "b": "11064",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "11064",
+        "b": "11667",
+        "baskets": 17,
+        "shoppers": 15
+      },
+      {
+        "a": "3864",
+        "b": "11064",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "6849",
+        "b": "10988",
+        "baskets": 15,
+        "shoppers": 15
+      },
+      {
+        "a": "10372",
+        "b": "10712",
+        "baskets": 15,
+        "shoppers": 15
+      },
+      {
+        "a": "8214",
+        "b": "11023",
+        "baskets": 15,
+        "shoppers": 14
+      },
+      {
+        "a": "9358",
+        "b": "11064",
+        "baskets": 15,
+        "shoppers": 14
+      },
+      {
+        "a": "8159",
+        "b": "11023",
+        "baskets": 14,
+        "shoppers": 14
+      }
+    ],
+    "medicine": [
+      {
+        "a": "6414",
+        "b": "11255",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "6267",
+        "b": "11240",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "5444",
+        "b": "11256",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "8867",
+        "b": "11244",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "810",
+        "b": "11255",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "5977",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "5987",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6019",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6402",
+        "b": "11253",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6414",
+        "b": "11240",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6876",
+        "b": "11245",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ],
+    "sport": [
+      {
+        "a": "8618",
+        "b": "11275",
+        "baskets": 1432,
+        "shoppers": 1212
+      },
+      {
+        "a": "2022",
+        "b": "11520",
+        "baskets": 321,
+        "shoppers": 297
+      },
+      {
+        "a": "8774",
+        "b": "11473",
+        "baskets": 128,
+        "shoppers": 119
+      },
+      {
+        "a": "9722",
+        "b": "11520",
+        "baskets": 75,
+        "shoppers": 73
+      },
+      {
+        "a": "3867",
+        "b": "11613",
+        "baskets": 53,
+        "shoppers": 49
+      },
+      {
+        "a": "3867",
+        "b": "11667",
+        "baskets": 42,
+        "shoppers": 39
+      },
+      {
+        "a": "8617",
+        "b": "11520",
+        "baskets": 39,
+        "shoppers": 36
+      },
+      {
+        "a": "6954",
+        "b": "11667",
+        "baskets": 34,
+        "shoppers": 34
+      },
+      {
+        "a": "6108",
+        "b": "11846",
+        "baskets": 34,
+        "shoppers": 33
+      },
+      {
+        "a": "2758",
+        "b": "11846",
+        "baskets": 31,
+        "shoppers": 30
+      },
+      {
+        "a": "1022",
+        "b": "11500",
+        "baskets": 30,
+        "shoppers": 29
+      },
+      {
+        "a": "4252",
+        "b": "11846",
+        "baskets": 30,
+        "shoppers": 27
+      },
+      {
+        "a": "8357",
+        "b": "11326",
+        "baskets": 30,
+        "shoppers": 23
+      },
+      {
+        "a": "7746",
+        "b": "11275",
+        "baskets": 28,
+        "shoppers": 27
+      },
+      {
+        "a": "7858",
+        "b": "11473",
+        "baskets": 28,
+        "shoppers": 26
+      },
+      {
+        "a": "7902",
+        "b": "11326",
+        "baskets": 27,
+        "shoppers": 26
+      },
+      {
+        "a": "8774",
+        "b": "11375",
+        "baskets": 27,
+        "shoppers": 21
+      },
+      {
+        "a": "6743",
+        "b": "11846",
+        "baskets": 24,
+        "shoppers": 23
+      },
+      {
+        "a": "3867",
+        "b": "11583",
+        "baskets": 24,
+        "shoppers": 20
+      },
+      {
+        "a": "2746",
+        "b": "11846",
+        "baskets": 23,
+        "shoppers": 23
+      }
+    ],
+    "stationery": [
+      {
+        "a": "2897",
+        "b": "12101",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "11732",
+        "b": "12093",
+        "baskets": 4,
+        "shoppers": 3
+      },
+      {
+        "a": "1942",
+        "b": "12101",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "1026",
+        "b": "12101",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1556",
+        "b": "12069",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1942",
+        "b": "12100",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1946",
+        "b": "12109",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "6849",
+        "b": "12071",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7478",
+        "b": "12069",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "7479",
+        "b": "12070",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "8618",
+        "b": "12067",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "9784",
+        "b": "12078",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "11844",
+        "b": "12061",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ]
+  }
+}

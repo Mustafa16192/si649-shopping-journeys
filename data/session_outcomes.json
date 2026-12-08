@@ -1,0 +1,107 @@
+{
+  "All": {
+    "Cart without purchase": 5795450,
+    "View without cart or purchase": 78455316,
+    "Purchase without earlier cart": 572754,
+    "Purchase after cart": 4876284,
+    "Purchase/cart time tie": 896
+  },
+  "construction": {
+    "Cart without purchase": 1610377,
+    "View without cart or purchase": 19663060,
+    "Purchase without earlier cart": 52124,
+    "Purchase after cart": 1846016,
+    "Purchase/cart time tie": 639
+  },
+  "electronics": {
+    "Cart without purchase": 1123871,
+    "View without cart or purchase": 17260285,
+    "Purchase without earlier cart": 206335,
+    "Purchase after cart": 924364,
+    "Purchase/cart time tie": 161
+  },
+  "appliances": {
+    "Cart without purchase": 895014,
+    "View without cart or purchase": 14073225,
+    "Purchase without earlier cart": 69978,
+    "Purchase after cart": 716007,
+    "Purchase/cart time tie": 201
+  },
+  "Unknown": {
+    "Cart without purchase": 895320,
+    "View without cart or purchase": 15251489,
+    "Purchase without earlier cart": 180212,
+    "Purchase after cart": 496597,
+    "Purchase/cart time tie": 95
+  },
+  "apparel": {
+    "Cart without purchase": 557515,
+    "View without cart or purchase": 11944214,
+    "Purchase without earlier cart": 18719,
+    "Purchase after cart": 369824,
+    "Purchase/cart time tie": 234
+  },
+  "computers": {
+    "Cart without purchase": 213443,
+    "View without cart or purchase": 5323868,
+    "Purchase without earlier cart": 25518,
+    "Purchase after cart": 148288,
+    "Purchase/cart time tie": 47
+  },
+  "furniture": {
+    "Cart without purchase": 242574,
+    "View without cart or purchase": 5064437,
+    "Purchase without earlier cart": 13042,
+    "Purchase after cart": 159768,
+    "Purchase/cart time tie": 71
+  },
+  "sport": {
+    "Cart without purchase": 334856,
+    "View without cart or purchase": 5146306,
+    "Purchase without earlier cart": 7998,
+    "Purchase after cart": 257406,
+    "Purchase/cart time tie": 262
+  },
+  "kids": {
+    "Cart without purchase": 114608,
+    "View without cart or purchase": 2993903,
+    "Purchase without earlier cart": 7248,
+    "Purchase after cart": 75151,
+    "Purchase/cart time tie": 24
+  },
+  "accessories": {
+    "Cart without purchase": 52926,
+    "View without cart or purchase": 1715821,
+    "Purchase without earlier cart": 2462,
+    "Purchase after cart": 30129,
+    "Purchase/cart time tie": 8
+  },
+  "auto": {
+    "Cart without purchase": 54470,
+    "View without cart or purchase": 1357382,
+    "Purchase without earlier cart": 9517,
+    "Purchase after cart": 38558,
+    "Purchase/cart time tie": 3
+  },
+  "country_yard": {
+    "Cart without purchase": 16982,
+    "View without cart or purchase": 319211,
+    "Purchase without earlier cart": 282,
+    "Purchase after cart": 9246,
+    "Purchase/cart time tie": 4
+  },
+  "medicine": {
+    "Cart without purchase": 3440,
+    "View without cart or purchase": 98963,
+    "Purchase without earlier cart": 265,
+    "Purchase after cart": 2048,
+    "Purchase/cart time tie": 0
+  },
+  "stationery": {
+    "Cart without purchase": 3243,
+    "View without cart or purchase": 79475,
+    "Purchase without earlier cart": 163,
+    "Purchase after cart": 1339,
+    "Purchase/cart time tie": 0
+  }
+}
