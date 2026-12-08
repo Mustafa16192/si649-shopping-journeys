@@ -21,6 +21,68 @@
   const money = v => v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
   const short = v => Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2}).format(v);
   let salesMode="monthly", activeMonth=null;
+  function drawMonthly(host,rows,max,selected,valueOf,describe,xTitle,yTitle,onSelect){
+    const plot=el("div","trend-plot sales-plot");
+    const magnitude=10**Math.floor(Math.log10(max/4));
+    const step=Math.ceil(max/4/magnitude)*magnitude, ceiling=step*4;
+    for(let i=0;i<=4;i++){
+      const grid=el("div","trend-grid");grid.style.bottom=i*25+"%";grid.append(el("span","",short(step*i)));plot.append(grid);
+    }
+    const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
+    const points=rows.map((r,i)=>[100*i/(rows.length-1),100*valueOf(r)/ceiling]);
+    svg.append(svgNode("polyline",{points:points.map(([x,y])=>x+","+(100-y)).join(" "),fill:"none",stroke:"#2453a6","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
+    const shownMonth = selected ?? rows.findIndex(r=>valueOf(r)===max);
+    rows.forEach((r,i)=>{
+      const [x,y]=points[i],button=el("button","trend-point");
+      button.style.left=x+"%";button.style.bottom=y+"%";
+      button.title=describe(r);
+      button.setAttribute("aria-label",button.title);
+      button.setAttribute("aria-pressed",String(i===shownMonth));
+      if(i===shownMonth){
+        const value=el("span","sales-point-label",short(valueOf(r)));
+        value.style.left=x+"%";value.style.bottom=y+"%";
+        value.dataset.position=i===0?"start":i===rows.length-1?"end":"middle";
+        plot.append(value);
+      }
+      button.onclick=()=>{onSelect(i);host.querySelectorAll("button")[i].focus({preventScroll:true})};
+      const tick=el("span","trend-month",(i===0 || r.label.startsWith("Jan")) ? r.label : r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
+    });
+    host.append(el("div","sales-value-axis",yTitle),
+      plot,el("div","sales-month-axis",xTitle));
+  }
+  const visitMonths=data.visits.map(r=>({...r,label:monthLabel(r.month)}));
+  function describeVisit(r){
+    return r.label+" · "+count(r.n)+" visits · "+count(r.purchased)+" included a purchase ("+percent(r.purchased,r.n)+").";
+  }
+  function renderVisits(selected=null){
+    const host=byId("visits-chart"), peak=visitMonths.reduce((a,b)=>a.n>=b.n?a:b);
+    host.replaceChildren();
+    drawMonthly(host,visitMonths,peak.n,selected,r=>r.n,describeVisit,
+      "Month visit began","Recorded visits (sessions)",renderVisits);
+    byId("visits-note").textContent=(selected===null?"Most visits · ":"")+describeVisit(selected===null?peak:visitMonths[selected]);
+  }
+  function initVisits(){
+    const total=visitMonths.reduce((n,r)=>n+r.n,0), buyers=visitMonths.reduce((n,r)=>n+r.purchased,0);
+    byId("visits-total").textContent=count(total);
+    byId("visits-buyers").textContent=count(buyers);
+    byId("visits-conversion").textContent=percent(buyers,total)+" of all visits";
+    const table=el("table"),head=table.insertRow();
+    for(const label of ["Month","Visits","Visits with a purchase","Purchase rate"]) head.append(el("th","",label));
+    for(const r of visitMonths){
+      const row=table.insertRow();
+      for(const value of [r.label,count(r.n),count(r.purchased),percent(r.purchased,r.n)]) row.insertCell().textContent=value;
+    }
+    byId("visits-table").replaceChildren(table);
+    renderVisits();
+    for(const view of ["sales","visits"]){
+      byId("view-"+view).onclick=()=>{
+        for(const option of ["sales","visits"]){
+          byId(option+"-panel").hidden=option!==view;
+          byId("view-"+option).setAttribute("aria-pressed",String(option===view));
+        }
+      };
+    }
+  }
   function renderSales(){
     const cat=byId("sales-cat").value, total=salesRow(cat,"All"), host=byId("sales-chart");
     const monthly=salesMode==="monthly";
@@ -36,33 +98,9 @@
       categories.map(c=>({label:display(c),...salesRow(c,"All")})).sort((a,b)=>b.sales-a.sales);
     const max=Math.max(1,...rows.map(r=>r.sales));
     if(monthly){
-      const plot=el("div","trend-plot sales-plot");
-      const magnitude=10**Math.floor(Math.log10(max/4));
-      const step=Math.ceil(max/4/magnitude)*magnitude, ceiling=step*4;
-      for(let i=0;i<=4;i++){
-        const grid=el("div","trend-grid");grid.style.bottom=i*25+"%";grid.append(el("span","",short(step*i)));plot.append(grid);
-      }
-      const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
-      const points=rows.map((r,i)=>[100*i/(rows.length-1),100*r.sales/ceiling]);
-      svg.append(svgNode("polyline",{points:points.map(([x,y])=>x+","+(100-y)).join(" "),fill:"none",stroke:"#2453a6","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
-      const shownMonth = activeMonth ?? rows.findIndex(r=>r.sales===max);
-      rows.forEach((r,i)=>{
-        const [x,y]=points[i],button=el("button","trend-point");
-        button.style.left=x+"%";button.style.bottom=y+"%";
-        button.title=r.label+" · "+money(r.sales)+" recorded price units · "+count(r.orders)+" purchasing sessions";
-        button.setAttribute("aria-label",button.title);
-        button.setAttribute("aria-pressed",String(i===shownMonth));
-        if(i===shownMonth){
-          const value=el("span","sales-point-label",short(r.sales));
-          value.style.left=x+"%";value.style.bottom=y+"%";
-          value.dataset.position=i===0?"start":i===rows.length-1?"end":"middle";
-          plot.append(value);
-        }
-        button.onclick=()=>{activeMonth=i;renderSales();host.querySelectorAll("button")[i].focus({preventScroll:true})};
-        const tick=el("span","trend-month",(i===0 || r.label.startsWith("Jan")) ? r.label : r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
-      });
-      host.append(el("div","sales-value-axis","Total purchase value (recorded price units)"),
-        plot,el("div","sales-month-axis","Month of purchase"));
+      drawMonthly(host,rows,max,activeMonth,r=>r.sales,
+        r=>r.label+" · "+money(r.sales)+" recorded price units · "+count(r.orders)+" purchasing sessions",
+        "Month of purchase","Total purchase value (recorded price units)",i=>{activeMonth=i;renderSales()});
       const r=activeMonth===null ? rows.find(r=>r.sales===max) : rows[activeMonth];
       const mostSessions=rows.reduce((a,b)=>a.orders>=b.orders ? a : b);
       const note=(activeMonth===null?"Highest recorded purchase value · ":"")+r.label+" · "+money(r.sales)+" price units · "+count(r.orders)+" purchasing sessions.";
@@ -243,6 +281,7 @@
   options("sales-cat",["All",...categories],display,"All");
   document.querySelectorAll("button:disabled, select:disabled, #sf-hide-view-only:disabled").forEach(e=>e.disabled=false);
   renderSales();
+  initVisits();
   renderShoppingFunnel();
   window.renderDepartmentPrices(data.departmentPrices);
   document.documentElement.dataset.ready="true";

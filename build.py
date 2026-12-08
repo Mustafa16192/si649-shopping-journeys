@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 def render(root=ROOT):
     files = {"departmentPrices":"department_prices.json","sales":"sales.json","journey":"full_flow.json"}
     bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
+    sessions = json.loads((root / "eda/data/eda.json").read_text())["sessionMonthly"]
+    bundle["visits"] = [{k: row[k] for k in ("month", "n", "purchased")} for row in sessions]
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
     for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_VERSION":"journey_tree_data.js"}.items():
         values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]

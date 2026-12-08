@@ -330,15 +330,17 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .chart-context { margin: .6rem 0; color: var(--muted); font-size: .92rem; }
 .mobile-chart-hint { display: none; }
 .sf-stage-share { display: block; margin-left: 15px; color: var(--muted); }
-#sales-chart .trend-point {
+:is(#sales-chart,#visits-chart) .trend-point {
   display: grid; place-items: center; border: 0; background: transparent; width: 30px; height: 30px;
 }
-#sales-chart .trend-point::before {
+:is(#sales-chart,#visits-chart) .trend-point::before {
   content: ""; width: 11px; height: 11px; border: 1px solid white; border-radius: 50%; background: #2453a6;
 }
-#sales-chart .trend-point[aria-pressed="true"]:not(:focus-visible) { outline: none; }
-#sales-chart .trend-point[aria-pressed="true"]::before { outline: 2px solid #2453a6; outline-offset: 1px; }
+:is(#sales-chart,#visits-chart) .trend-point[aria-pressed="true"]:not(:focus-visible) { outline: none; }
+:is(#sales-chart,#visits-chart) .trend-point[aria-pressed="true"]::before { outline: 2px solid #2453a6; outline-offset: 1px; }
 @media screen and (max-width: 650px) {
   .mobile-chart-hint { display: block; color: var(--muted); font-size: .875rem; margin: .4rem 0; }
   .trend-month { text-align: center; font-size: 11px; max-width: 32px; }
 }
+
+#funnel-figure > .switch {margin:0 0 16px}

@@ -171,6 +171,14 @@ def sales(page):
     exercise(page, load('data/sales.json'), """
     const cat=$('#sales-cat'), totals=data.filter(r=>r.month==='All');
     sameOptions(cat,totals.map(r=>r.cat));
+    check(!$('#sales-panel').hidden && $('#visits-panel').hidden,'Sales opens first');
+    $('#view-visits').click();
+    check($('#sales-panel').hidden && !$('#visits-panel').hidden,'Store visits opens');
+    check($('#visits-total').textContent==='89,700,700' && $('#visits-buyers').textContent==='5,449,934','Period visits');
+    check($('#visits-note').textContent.includes('15,576,893 visits · 970,560 included a purchase (6.2%)'),'December visit peak');
+    all('#visits-chart button')[0].click();
+    check($('#visits-note').textContent.includes('9,244,770 visits · 629,824 included a purchase (6.8%)'),'October visit rate');
+    $('#view-sales').click();
     for(const r of totals){
         change(cat,r.cat);
         check($('#sales-exact-total').textContent.includes(money(r.sales)) && $('#sales-orders').textContent===num(r.orders),r.cat+' totals');
