@@ -1,0 +1,590 @@
+[
+  {
+    "cat": "Unknown",
+    "month": "2019-10",
+    "n": 3383716,
+    "purchased": 154603
+  },
+  {
+    "cat": "Unknown",
+    "month": "2019-11",
+    "n": 5090028,
+    "purchased": 209289
+  },
+  {
+    "cat": "Unknown",
+    "month": "2019-12",
+    "n": 2166824,
+    "purchased": 80977
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-01",
+    "n": 1515247,
+    "purchased": 45037
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-02",
+    "n": 1346875,
+    "purchased": 45098
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-03",
+    "n": 1557646,
+    "purchased": 75315
+  },
+  {
+    "cat": "Unknown",
+    "month": "2020-04",
+    "n": 1763377,
+    "purchased": 66585
+  },
+  {
+    "cat": "accessories",
+    "month": "2019-10",
+    "n": 68459,
+    "purchased": 1482
+  },
+  {
+    "cat": "accessories",
+    "month": "2019-11",
+    "n": 105325,
+    "purchased": 2065
+  },
+  {
+    "cat": "accessories",
+    "month": "2019-12",
+    "n": 336917,
+    "purchased": 6836
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-01",
+    "n": 300222,
+    "purchased": 5129
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-02",
+    "n": 411606,
+    "purchased": 5412
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-03",
+    "n": 340246,
+    "purchased": 5900
+  },
+  {
+    "cat": "accessories",
+    "month": "2020-04",
+    "n": 238571,
+    "purchased": 5775
+  },
+  {
+    "cat": "apparel",
+    "month": "2019-10",
+    "n": 386747,
+    "purchased": 7262
+  },
+  {
+    "cat": "apparel",
+    "month": "2019-11",
+    "n": 723698,
+    "purchased": 13395
+  },
+  {
+    "cat": "apparel",
+    "month": "2019-12",
+    "n": 2891052,
+    "purchased": 99527
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-01",
+    "n": 2431583,
+    "purchased": 59270
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-02",
+    "n": 2287411,
+    "purchased": 64653
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-03",
+    "n": 2078951,
+    "purchased": 74242
+  },
+  {
+    "cat": "apparel",
+    "month": "2020-04",
+    "n": 2091064,
+    "purchased": 70428
+  },
+  {
+    "cat": "appliances",
+    "month": "2019-10",
+    "n": 1058715,
+    "purchased": 67356
+  },
+  {
+    "cat": "appliances",
+    "month": "2019-11",
+    "n": 1657061,
+    "purchased": 89635
+  },
+  {
+    "cat": "appliances",
+    "month": "2019-12",
+    "n": 3184323,
+    "purchased": 154201
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-01",
+    "n": 2640609,
+    "purchased": 101348
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-02",
+    "n": 2087895,
+    "purchased": 95189
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-03",
+    "n": 2233828,
+    "purchased": 125749
+  },
+  {
+    "cat": "appliances",
+    "month": "2020-04",
+    "n": 2891994,
+    "purchased": 152708
+  },
+  {
+    "cat": "auto",
+    "month": "2019-10",
+    "n": 264203,
+    "purchased": 9751
+  },
+  {
+    "cat": "auto",
+    "month": "2019-11",
+    "n": 307798,
+    "purchased": 10072
+  },
+  {
+    "cat": "auto",
+    "month": "2019-12",
+    "n": 242775,
+    "purchased": 7183
+  },
+  {
+    "cat": "auto",
+    "month": "2020-01",
+    "n": 185002,
+    "purchased": 4748
+  },
+  {
+    "cat": "auto",
+    "month": "2020-02",
+    "n": 151224,
+    "purchased": 5515
+  },
+  {
+    "cat": "auto",
+    "month": "2020-03",
+    "n": 144610,
+    "purchased": 5966
+  },
+  {
+    "cat": "auto",
+    "month": "2020-04",
+    "n": 164318,
+    "purchased": 4843
+  },
+  {
+    "cat": "computers",
+    "month": "2019-10",
+    "n": 512242,
+    "purchased": 24444
+  },
+  {
+    "cat": "computers",
+    "month": "2019-11",
+    "n": 938216,
+    "purchased": 30357
+  },
+  {
+    "cat": "computers",
+    "month": "2019-12",
+    "n": 1234620,
+    "purchased": 31748
+  },
+  {
+    "cat": "computers",
+    "month": "2020-01",
+    "n": 1018383,
+    "purchased": 20566
+  },
+  {
+    "cat": "computers",
+    "month": "2020-02",
+    "n": 721048,
+    "purchased": 21784
+  },
+  {
+    "cat": "computers",
+    "month": "2020-03",
+    "n": 681301,
+    "purchased": 26197
+  },
+  {
+    "cat": "computers",
+    "month": "2020-04",
+    "n": 605354,
+    "purchased": 18757
+  },
+  {
+    "cat": "construction",
+    "month": "2019-10",
+    "n": 186127,
+    "purchased": 7257
+  },
+  {
+    "cat": "construction",
+    "month": "2019-11",
+    "n": 312028,
+    "purchased": 9969
+  },
+  {
+    "cat": "construction",
+    "month": "2019-12",
+    "n": 5142673,
+    "purchased": 439260
+  },
+  {
+    "cat": "construction",
+    "month": "2020-01",
+    "n": 4869602,
+    "purchased": 350029
+  },
+  {
+    "cat": "construction",
+    "month": "2020-02",
+    "n": 4728744,
+    "purchased": 384336
+  },
+  {
+    "cat": "construction",
+    "month": "2020-03",
+    "n": 4244013,
+    "purchased": 388190
+  },
+  {
+    "cat": "construction",
+    "month": "2020-04",
+    "n": 3689029,
+    "purchased": 319738
+  },
+  {
+    "cat": "country_yard",
+    "month": "2019-10",
+    "n": 4958,
+    "purchased": 71
+  },
+  {
+    "cat": "country_yard",
+    "month": "2019-11",
+    "n": 6222,
+    "purchased": 66
+  },
+  {
+    "cat": "country_yard",
+    "month": "2019-12",
+    "n": 38878,
+    "purchased": 1131
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-01",
+    "n": 52932,
+    "purchased": 1068
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-02",
+    "n": 67351,
+    "purchased": 1649
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-03",
+    "n": 68083,
+    "purchased": 1904
+  },
+  {
+    "cat": "country_yard",
+    "month": "2020-04",
+    "n": 107301,
+    "purchased": 3643
+  },
+  {
+    "cat": "electronics",
+    "month": "2019-10",
+    "n": 4228787,
+    "purchased": 357507
+  },
+  {
+    "cat": "electronics",
+    "month": "2019-11",
+    "n": 5980144,
+    "purchased": 418278
+  },
+  {
+    "cat": "electronics",
+    "month": "2019-12",
+    "n": 2397996,
+    "purchased": 83257
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-01",
+    "n": 1836584,
+    "purchased": 57335
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-02",
+    "n": 1676733,
+    "purchased": 62990
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-03",
+    "n": 1741453,
+    "purchased": 78895
+  },
+  {
+    "cat": "electronics",
+    "month": "2020-04",
+    "n": 1653319,
+    "purchased": 72598
+  },
+  {
+    "cat": "furniture",
+    "month": "2019-10",
+    "n": 334614,
+    "purchased": 7612
+  },
+  {
+    "cat": "furniture",
+    "month": "2019-11",
+    "n": 531080,
+    "purchased": 10619
+  },
+  {
+    "cat": "furniture",
+    "month": "2019-12",
+    "n": 1056434,
+    "purchased": 33959
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-01",
+    "n": 873029,
+    "purchased": 23046
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-02",
+    "n": 888749,
+    "purchased": 26550
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-03",
+    "n": 852764,
+    "purchased": 31481
+  },
+  {
+    "cat": "furniture",
+    "month": "2020-04",
+    "n": 943222,
+    "purchased": 39614
+  },
+  {
+    "cat": "kids",
+    "month": "2019-10",
+    "n": 156619,
+    "purchased": 4980
+  },
+  {
+    "cat": "kids",
+    "month": "2019-11",
+    "n": 263961,
+    "purchased": 5696
+  },
+  {
+    "cat": "kids",
+    "month": "2019-12",
+    "n": 694013,
+    "purchased": 15981
+  },
+  {
+    "cat": "kids",
+    "month": "2020-01",
+    "n": 578717,
+    "purchased": 10482
+  },
+  {
+    "cat": "kids",
+    "month": "2020-02",
+    "n": 504670,
+    "purchased": 11857
+  },
+  {
+    "cat": "kids",
+    "month": "2020-03",
+    "n": 476741,
+    "purchased": 15065
+  },
+  {
+    "cat": "kids",
+    "month": "2020-04",
+    "n": 516213,
+    "purchased": 18362
+  },
+  {
+    "cat": "medicine",
+    "month": "2019-10",
+    "n": 4742,
+    "purchased": 296
+  },
+  {
+    "cat": "medicine",
+    "month": "2019-11",
+    "n": 6275,
+    "purchased": 331
+  },
+  {
+    "cat": "medicine",
+    "month": "2019-12",
+    "n": 8023,
+    "purchased": 199
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-01",
+    "n": 12907,
+    "purchased": 263
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-02",
+    "n": 28627,
+    "purchased": 505
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-03",
+    "n": 22237,
+    "purchased": 377
+  },
+  {
+    "cat": "medicine",
+    "month": "2020-04",
+    "n": 21905,
+    "purchased": 342
+  },
+  {
+    "cat": "sport",
+    "month": "2019-10",
+    "n": 61878,
+    "purchased": 1153
+  },
+  {
+    "cat": "sport",
+    "month": "2019-11",
+    "n": 95666,
+    "purchased": 1828
+  },
+  {
+    "cat": "sport",
+    "month": "2019-12",
+    "n": 1331928,
+    "purchased": 64263
+  },
+  {
+    "cat": "sport",
+    "month": "2020-01",
+    "n": 1246257,
+    "purchased": 44820
+  },
+  {
+    "cat": "sport",
+    "month": "2020-02",
+    "n": 1144920,
+    "purchased": 54776
+  },
+  {
+    "cat": "sport",
+    "month": "2020-03",
+    "n": 957979,
+    "purchased": 55369
+  },
+  {
+    "cat": "sport",
+    "month": "2020-04",
+    "n": 908200,
+    "purchased": 43457
+  },
+  {
+    "cat": "stationery",
+    "month": "2019-10",
+    "n": 2889,
+    "purchased": 107
+  },
+  {
+    "cat": "stationery",
+    "month": "2019-11",
+    "n": 5290,
+    "purchased": 162
+  },
+  {
+    "cat": "stationery",
+    "month": "2019-12",
+    "n": 23194,
+    "purchased": 414
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-01",
+    "n": 15833,
+    "purchased": 209
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-02",
+    "n": 13413,
+    "purchased": 173
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-03",
+    "n": 11653,
+    "purchased": 189
+  },
+  {
+    "cat": "stationery",
+    "month": "2020-04",
+    "n": 11948,
+    "purchased": 248
+  }
+]

@@ -189,7 +189,7 @@ window.enhanceVizControls = function enhanceVizControls() {
   story.querySelectorAll('select:not([data-native-control])').forEach(native => {
     if (!mounted.has(native)) mounted.set(native,searchable(native));
   });
-  for (const ids of [['view-sales','view-visits'],['monthly-sales','compare-sales'],['tree-parent','tree-all'],['price-same','price-any']]) {
+  for (const ids of [['view-sales','view-visits'],['monthly-sales','compare-sales'],['monthly-visits','compare-visits'],['tree-parent','tree-all'],['price-same','price-any']]) {
     const buttons = ids.map(id => document.getElementById(id));
     if (buttons.every(button => button && story.contains(button)) && !mounted.has(buttons[0]))
       mounted.set(buttons[0],segmented(buttons));

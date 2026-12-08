@@ -178,6 +178,26 @@ def sales(page):
     check($('#visits-note').textContent.includes('15,576,893 visits · 970,560 included a purchase (6.2%)'),'December visit peak');
     all('#visits-chart button')[0].click();
     check($('#visits-note').textContent.includes('9,244,770 visits · 629,824 included a purchase (6.8%)'),'October visit rate');
+    const deptVisits=JSON.parse($('#article-data').textContent).departmentVisits;
+    const visitSelect=$('#visits-cat');
+    sameOptions(visitSelect,['All',...new Set(deptVisits.map(r=>r.cat))]);
+    for(const cat of new Set(deptVisits.map(r=>r.cat))){
+        change(visitSelect,cat);
+        const dept=deptVisits.filter(r=>r.cat===cat);
+        check($('#visits-total').textContent===num(dept.reduce((n,r)=>n+r.n,0)),cat+' visits');
+        for(const r of dept){
+            const tr=all('#visits-table tr').find(tr=>tr.cells[0].textContent===
+                new Date(r.month+'-02T12:00:00Z').toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}));
+            check(tr.cells[1].textContent===num(r.n) && tr.cells[2].textContent===num(r.purchased),cat+' monthly visits');
+        }
+    }
+    $('#compare-visits').click();
+    const visitBars=all('#visits-chart .storebar');
+    check(visitBars.length===visitSelect.options.length-1,'All department visit totals ranked');
+    visitBars[0].click();
+    const topVisit=visitSelect.value;
+    $('#monthly-visits').click();
+    check(visitSelect.value===topVisit && all('#visits-chart .trend-point').length===7,'Ranked department opens monthly trend');
     $('#view-sales').click();
     for(const r of totals){
         change(cat,r.cat);

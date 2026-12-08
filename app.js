@@ -50,29 +50,70 @@
     host.append(el("div","sales-value-axis",yTitle),
       plot,el("div","sales-month-axis",xTitle));
   }
-  const visitMonths=data.visits.map(r=>({...r,label:monthLabel(r.month)}));
+  const visitsByCategory = new Map([["All",data.visits]]);
+  for(const row of data.departmentVisits){
+    if(!visitsByCategory.has(row.cat)) visitsByCategory.set(row.cat,[]);
+    visitsByCategory.get(row.cat).push(row);
+  }
+  const visitTotals = new Map(Array.from(visitsByCategory,([cat,rows])=>[cat,{
+    cat,label:display(cat),n:rows.reduce((n,r)=>n+r.n,0),purchased:rows.reduce((n,r)=>n+r.purchased,0)
+  }]));
+  const visitRanking = Array.from(visitTotals.values()).filter(r=>r.cat!=="All").sort((a,b)=>b.n-a.n);
+  let visitsMode="monthly";
   function describeVisit(r){
     return r.label+" · "+count(r.n)+" visits · "+count(r.purchased)+" included a purchase ("+percent(r.purchased,r.n)+").";
   }
   function renderVisits(selected=null){
-    const host=byId("visits-chart"), peak=visitMonths.reduce((a,b)=>a.n>=b.n?a:b);
+    const cat=byId("visits-cat").value, total=visitTotals.get(cat), monthly=visitsMode==="monthly";
+    const host=byId("visits-chart");
     host.replaceChildren();
-    drawMonthly(host,visitMonths,peak.n,selected,r=>r.n,describeVisit,
-      "Month visit began","Recorded visits (sessions)",renderVisits);
-    byId("visits-note").textContent=(selected===null?"Most visits · ":"")+describeVisit(selected===null?peak:visitMonths[selected]);
-  }
-  function initVisits(){
-    const total=visitMonths.reduce((n,r)=>n+r.n,0), buyers=visitMonths.reduce((n,r)=>n+r.purchased,0);
-    byId("visits-total").textContent=count(total);
-    byId("visits-buyers").textContent=count(buyers);
-    byId("visits-conversion").textContent=percent(buyers,total)+" of all visits";
+    byId("visits-total").textContent=count(total.n);
+    byId("visits-total-scope").textContent=total.label+" · Seven months";
+    byId("visits-buyers").textContent=count(total.purchased);
+    byId("visits-conversion").textContent=percent(total.purchased,total.n)+(cat==="All"?" of all visits":" of visits to this department");
+    byId("monthly-visits").setAttribute("aria-pressed",String(monthly));
+    byId("compare-visits").setAttribute("aria-pressed",String(!monthly));
+    byId("visits-store-finding").hidden=cat!=="All"||!monthly;
+    let rows;
+    if(monthly){
+      const records=new Map(visitsByCategory.get(cat).map(r=>[r.month,r]));
+      rows=months.map(({month})=>({n:0,purchased:0,...records.get(month),label:monthLabel(month)}));
+      const peak=rows.reduce((a,b)=>a.n>=b.n?a:b);
+      drawMonthly(host,rows,Math.max(1,peak.n),selected,r=>r.n,describeVisit,
+        "Month visit began","Recorded visits (sessions)",renderVisits);
+      byId("visits-scope").textContent=total.label+" · Select a month to see its visits and purchase rate.";
+      byId("visits-note").textContent=(selected===null?"Most visits · ":"")+describeVisit(selected===null?peak:rows[selected]);
+    }else{
+      rows=visitRanking;
+      byId("visits-scope").textContent="Departments ranked by visits across all seven months. A visit can include multiple departments.";
+      const headings=el("div","sales-ranking-headings");
+      headings.append(el("span","","Visited department"),el("span","","Recorded visits (sessions)"));
+      host.append(headings);
+      for(const row of rows){
+        const button=bar(row.label,short(row.n),row.n/rows[0].n,describeVisit(row));
+        button.setAttribute("aria-pressed",String(row.cat===cat));
+        button.onclick=()=>{
+          byId("visits-cat").value=row.cat;
+          renderVisits();
+          host.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+        };
+        host.append(button);
+      }
+      byId("visits-note").textContent=describeVisit(cat==="All"?rows[0]:total);
+    }
     const table=el("table"),head=table.insertRow();
-    for(const label of ["Month","Visits","Visits with a purchase","Purchase rate"]) head.append(el("th","",label));
-    for(const r of visitMonths){
+    for(const label of [monthly?"Month":"Visited department","Visits","Visits with a purchase","Purchase rate"]) head.append(el("th","",label));
+    for(const r of rows){
       const row=table.insertRow();
       for(const value of [r.label,count(r.n),count(r.purchased),percent(r.purchased,r.n)]) row.insertCell().textContent=value;
     }
     byId("visits-table").replaceChildren(table);
+  }
+  function initVisits(){
+    options("visits-cat",["All",...visitRanking.map(r=>r.cat).sort()],display,"All");
+    byId("visits-cat").onchange=()=>renderVisits();
+    byId("monthly-visits").onclick=()=>{visitsMode="monthly";renderVisits()};
+    byId("compare-visits").onclick=()=>{visitsMode="compare";renderVisits()};
     renderVisits();
     for(const view of ["sales","visits"]){
       byId("view-"+view).onclick=()=>{
