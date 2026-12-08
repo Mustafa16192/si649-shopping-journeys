@@ -7,14 +7,22 @@
 #department-heatmap button {
   display: grid; place-content: center; gap: 0; border: 0; border-radius: 4px;
   width: 100%; min-height: 44px; padding: 2px; line-height: 1.05;
-  background: color-mix(in srgb, #7f9ecf var(--intensity), #f5f5f5);
-  color: #171717; font-variant-numeric: tabular-nums;
+  background: var(--heat-fill); color: var(--heat-ink, #172641); font-variant-numeric: tabular-nums;
 }
-#department-heatmap button:hover { box-shadow: inset 0 0 0 2px #2453a6; }
-#department-heatmap button:focus-visible { outline: 2px solid #2453a6; outline-offset: -2px; }
+#department-heatmap button:hover { box-shadow: inset 0 0 0 2px currentColor; }
+#department-heatmap button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 #department-heatmap small { margin-top: 3px; }
-.price-key { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
-.price-key span { flex: 0 0 56px; height: 10px; border-radius: 3px; background: linear-gradient(90deg,#f5f5f5,#a2b8dc); border: 1px solid #aaaaaa; }
+#department-heatmap caption { text-align: left; font-weight: 650; margin: 0 0 6px 7px; }
+[data-heat="0"] { --heat-fill: #f0f5ff; }
+[data-heat="1"] { --heat-fill: #ccddfa; }
+[data-heat="2"] { --heat-fill: #98b8ea; }
+[data-heat="3"] { --heat-fill: #3f6fb6; --heat-ink: white; }
+[data-heat="4"] { --heat-fill: #173f7d; --heat-ink: white; }
+[data-heat="missing"] { --heat-fill: repeating-linear-gradient(135deg, #fff 0 5px, #ebedf0 5px 7px); }
+.price-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .875rem; margin: 12px 0; }
+.price-key ul { display: flex; flex-wrap: wrap; gap: 4px 11px; margin: 0; padding: 0; list-style: none; }
+.price-key li { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.heat-swatch { width: 13px; height: 13px; border: 1px solid #a7b2c3; border-radius: 2px; background: var(--heat-fill); }
 .department-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; margin-top: .75rem; }
 .department-legend span::before { content: ""; display: inline-block; width: 1.3rem; margin: 0 .4rem .22rem 0; border-bottom: 3px solid var(--series); }
 .department-legend span:nth-child(2)::before { border-bottom-style: dashed; }
@@ -28,5 +36,5 @@
 .dp-band:focus-visible .dp-target { stroke: #2453a6; stroke-width: 2; }
 @media print { .price-scroll { overflow: visible; } }
 .dp-value { font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 3px; }
-#department-heatmap button small { color: #171717; }
+#department-heatmap button small { color: inherit; }
 #department-heatmap thead th:not(:first-child) { text-align: center; }

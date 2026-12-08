@@ -49,7 +49,7 @@ def show_appendix(page, show=True):
 
 
 def main_figures(page):
-    hosts = ['#session-rows', '#journey-flow', '#department-heatmap', '#department-comparison']
+    hosts = ['#sales-chart', '#session-rows', '#journey-flow', '#department-heatmap', '#department-comparison']
     actual = page.locator('figure').evaluate_all("""
         figures=>figures.filter(f=>!f.closest('#more-analyses')).map(f=>[
           f.querySelector('.figure-num')?.textContent.trim(),
@@ -61,7 +61,7 @@ def main_figures(page):
         assert number == f'Figure {i}' and host in ids, (number, ids, host)
     appendix = page.locator('details#more-analyses')
     assert not appendix.evaluate('el=>el.open'), 'Additional analyses must start collapsed'
-    for selector in ('#sales-chart', '#audience-chart', '#price-chart', '#brand-pairs', '#timing-chart'):
+    for selector in ('#audience-chart', '#price-chart', '#brand-pairs', '#timing-chart'):
         assert appendix.locator(selector).count() == 1, selector
 
 
@@ -344,7 +344,8 @@ def journey_interactions(page):
     card(outcome).focus()
     page.keyboard.press('Space')
     details=chart.locator('.jt-exact')
-    assert trace.input_value()==outcome and details.evaluate('el=>el.open')
+    assert trace.input_value()=='otherCart__again' and details.evaluate('el=>el.open')
+    assert trace.locator('option').count()==8 and trace.locator('option[value$="__outcome"]').count()==0
     assert chart.locator('.jt-exact tbody tr.jt-active').count()==3
     assert chart.locator('.jt-exact tbody tr.jt-active').first.get_attribute('data-path')=='otherCart__again'
     page.keyboard.press('Escape')

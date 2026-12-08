@@ -147,8 +147,27 @@ window.renderDepartmentPrices = function (rows) {
       " · " + counts(row,carted);
   }
 
+  const heatLevels = [
+    {max:.25,label:"Under 25%"},
+    {max:.35,label:"25–<35%"},
+    {max:.45,label:"35–<45%"},
+    {max:.55,label:"45–<55%"},
+    {max:Infinity,label:"55% and up"}
+  ];
+  const key = byId("heatmap-key");
+  key.replaceChildren(...[...heatLevels.map(level => level.label), "No eligible shoppers"].map((label,i) => {
+    const item = document.createElement("li");
+    const swatch = document.createElement("span");
+    swatch.className = "heat-swatch";
+    swatch.dataset.heat = label === "No eligible shoppers" ? "missing" : i;
+    swatch.setAttribute("aria-hidden","true");
+    item.append(swatch,label);
+    return item;
+  }));
+
   const heatmap = byId("department-heatmap");
   heatmap.replaceChildren();
+  heatmap.createCaption().textContent = "Cart price (recorded units)";
   header(heatmap,["Department", ...bands]);
   const body = heatmap.createTBody();
   for (const category of categories) {
@@ -164,7 +183,7 @@ window.renderDepartmentPrices = function (rows) {
       button.type = "button";
       button.setAttribute("aria-label",name(category) + ", " + bands[row.band] +
         ": " + counts(row,carted) + ". Show comparison.");
-      button.style.setProperty("--intensity", conversion === null ? "0%" : (conversion*66+8) + "%");
+      button.dataset.heat = conversion === null ? "missing" : heatLevels.findIndex(level => conversion < level.max);
       const value = document.createElement("strong");
       value.textContent = percent(conversion);
       const volume = document.createElement("small");

@@ -135,7 +135,7 @@ window.renderJourneyFlow = function renderJourneyFlow(data) {
       model.fill = el(model.mini,'span','jt-mini-fill');
       model.fill.style.backgroundColor = color;
     }
-    trace.add(new Option(name,id));
+    if (parent && !isOutcome) trace.add(new Option(name,id));
     if (ancestor) {
       const group = svg(links,'g','jt-edge',{'data-to':id});
       const stroke = svg(group,'path','jt-link',{fill:'none',stroke:color});
@@ -220,7 +220,8 @@ window.renderJourneyFlow = function renderJourneyFlow(data) {
   }
   function lock(id) {
     locked = locked === id ? '' : id;
-    trace.value = locked;
+    const node = nodes.get(locked);
+    trace.value = node?.isOutcome ? node.parent : node?.parent ? node.id : '';
     hover('');
   }
   function highlight() {
