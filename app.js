@@ -19,17 +19,18 @@
   const salesIndex = new Map(data.sales.map(r=>[[r.cat,r.month].join("|"),r]));
   const salesRow = (c,m) => salesIndex.get(c+"|"+m) || {sales:0,orders:0};
   const money = v => v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-  const short = v => Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:1}).format(v);
+  const short = v => Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2}).format(v);
   let salesMode="monthly", activeMonth=null;
   function renderSales(){
     const cat=byId("sales-cat").value, total=salesRow(cat,"All"), host=byId("sales-chart");
     const monthly=salesMode==="monthly";
-    byId("sales-value").textContent=money(total.sales);
+    byId("sales-value").textContent=short(total.sales);
+    byId("sales-exact-total").textContent=display(cat)+" · "+money(total.sales)+" recorded price units across "+count(total.orders)+" purchasing sessions.";
     byId("sales-orders").textContent=count(total.orders);
     byId("monthly-sales").setAttribute("aria-pressed",String(monthly));
     byId("compare-sales").setAttribute("aria-pressed",String(!monthly));
-    byId("sales-scope").textContent=monthly ? display(cat)+" · Monthly sales in recorded price units" :
-      "Sales across all seven months · Select a category to update the totals above.";
+    byId("sales-scope").textContent=monthly ? display(cat)+" · Monthly purchase value · Vertical scale fits the selected scope." :
+      "Storewide ranking across seven months. The totals above apply to "+display(cat).toLowerCase()+".";
     host.replaceChildren();
     const rows=monthly ? months.map(({month})=>({label:monthLabel(month),...salesRow(cat,month)})) :
       categories.map(c=>({label:display(c),...salesRow(c,"All")})).sort((a,b)=>b.sales-a.sales);
@@ -48,7 +49,7 @@
       rows.forEach((r,i)=>{
         const [x,y]=points[i],button=el("button","trend-point");
         button.style.left=x+"%";button.style.bottom=y+"%";
-        button.title=r.label+" · "+money(r.sales)+" sales · "+count(r.orders)+" orders";
+        button.title=r.label+" · "+money(r.sales)+" recorded price units · "+count(r.orders)+" purchasing sessions";
         button.setAttribute("aria-label",button.title);
         button.setAttribute("aria-pressed",String(i===shownMonth));
         if(i===shownMonth){
@@ -58,22 +59,32 @@
           plot.append(value);
         }
         button.onclick=()=>{activeMonth=i;renderSales();host.querySelectorAll("button")[i].focus({preventScroll:true})};
-        const tick=el("span","trend-month",r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
+        const tick=el("span","trend-month",(i===0 || r.label.startsWith("Jan")) ? r.label : r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
       });
       host.append(plot);
       const r=activeMonth===null ? rows.find(r=>r.sales===max) : rows[activeMonth];
-      byId("sales-note").textContent=(activeMonth===null?"Highest monthly sales · ":"")+r.label+" · "+money(r.sales)+" in sales across "+count(r.orders)+" orders.";
+      const mostSessions=rows.reduce((a,b)=>a.orders>=b.orders ? a : b);
+      const note=(activeMonth===null?"Highest recorded purchase value · ":"")+r.label+" · "+money(r.sales)+" price units · "+count(r.orders)+" purchasing sessions.";
+      byId("sales-note").textContent=activeMonth===null && r!==mostSessions
+        ? note+" Purchasing sessions peaked in "+mostSessions.label+" ("+count(mostSessions.orders)+")."
+        : note;
     } else {
       for(const r of rows){
-        const b=bar(r.label,short(r.sales),r.sales/max,r.label+" · "+money(r.sales)+" in sales");
+        const b=bar(r.label,short(r.sales),r.sales/max,r.label+" · "+money(r.sales)+" recorded price units");
         b.setAttribute("aria-pressed",String(r.cat===cat));
         b.onclick=()=>{byId("sales-cat").value=r.cat;renderSales();host.querySelector('[aria-pressed=true]').focus({preventScroll:true})};
         host.append(b);
       }
-      const lead=rows[0];byId("sales-note").textContent=lead.label+" accounted for "+percent(lead.sales,salesRow("All","All").sales)+" of recorded storewide sales.";
+      const rank=rows.findIndex(row=>row.cat===cat);
+      const shown=rows[Math.max(rank,0)];
+      const missing=salesRow("Unknown","All");
+      const share=percent(shown.sales,salesRow("All","All").sales);
+      byId("sales-note").textContent=shown.label+" · Rank "+(Math.max(rank,0)+1)+" of "+rows.length+
+        " groups · "+share+" of storewide purchase value."+
+        (rank===-1 ? " Another "+short(missing.sales)+" price units have no department label." : "");
     }
     const table=el("table"),heading=table.insertRow();
-    [monthly?"Month":"Category","Sales","Orders"].forEach(s=>heading.append(el("th","",s)));
+    [monthly?"Month":"Category","Recorded purchase value","Purchasing sessions"].forEach(s=>heading.append(el("th","",s)));
     for(const r of rows){const tr=table.insertRow();[r.label,money(r.sales),count(r.orders)].forEach(t=>tr.insertCell().textContent=t)}
     byId("funnel-table").replaceChildren(table);
   }
@@ -93,8 +104,8 @@
     const shownBefore = showViewOnly ? before : 0;
     const shownViews = views - (before - shownBefore);
     byId("sf-sankey-scope").textContent = showViewOnly
-      ? "Band thickness shows how many shoppers followed each path."
-      : count(shownViews)+" shoppers shown who carted or purchased. Table shares still use all "+count(views)+" first viewers.";
+      ? count(before)+" shoppers ("+percent(before,views)+") neither carted nor bought. Hide this path to see the smaller flows more clearly."
+      : count(shownViews)+" shoppers shown. Band widths rescale to the visible flows. Table shares still use all "+count(views)+" first viewers.";
     const scale = n => shownViews ? 174*n/shownViews : 0;
     const viewY = showViewOnly ? 112 : 94;
     const dropY = 57;
@@ -116,9 +127,9 @@
     const flows = [
       {label:"Viewed, never carted, no purchase", count:before, viewOnly:true, color:"#c8774d", x1:viewX,x2:resultX,y1:viewY,y2:dropY, via:dropY},
       {label:"Viewed, then carted", count:carts, color:"#709be2", x1:viewX,x2:cartX,y1:viewY+scale(shownBefore),y2:cartY},
-      {label:"Carted, no purchase", count:after, color:"#ac4826", x1:cartX,x2:resultX,y1:cartY,y2:dropY+scale(shownBefore)},
-      {label:"Purchased after carting", count:purchased, color:"#2453a6", x1:cartX,x2:resultX,y1:cartY+scale(after),y2:purchaseY},
-      {label:"Purchased without a preceding cart", count:direct, color:"#7352a2", x1:viewX,x2:resultX,y1:viewY+scale(shownBefore+carts),y2:purchaseY+scale(purchased), via:directY}
+      {label:"Carted, no purchase", stageShare:percent(after,carts)+" of shoppers who carted", count:after, color:"#ac4826", x1:cartX,x2:resultX,y1:cartY,y2:dropY+scale(shownBefore)},
+      {label:"Purchased after carting", stageShare:percent(purchased,carts)+" of shoppers who carted", count:purchased, color:"#2453a6", x1:cartX,x2:resultX,y1:cartY+scale(after),y2:purchaseY},
+      {label:"Purchased without a preceding cart", stageShare:percent(direct,buyers)+" of purchasers", count:direct, color:"#7352a2", x1:viewX,x2:resultX,y1:viewY+scale(shownBefore+carts),y2:purchaseY+scale(purchased), via:directY}
     ];
     for (const f of flows) {
       if (f.viewOnly && !showViewOnly) continue;
@@ -139,7 +150,7 @@
         const ribbon = svgNode("path",{fill:f.color,class:"sf-ribbon",d:
           "M"+from+" "+f.y1+edge(0,false)+"v"+width+edge(width,true)+"Z"});
         const tip = svgNode("title",{});
-        tip.textContent = f.label+" · "+count(f.count)+" shoppers";
+        tip.textContent = f.label+" · "+count(f.count)+" shoppers"+(f.stageShare ? " · "+f.stageShare : "");
         ribbon.append(tip);
         chart.append(ribbon);
       }
@@ -150,12 +161,13 @@
       swatch.style.background = f.color;
       swatch.setAttribute("aria-hidden","true");
       label.append(swatch,f.label);
+      if (f.stageShare) label.append(el("small","sf-stage-share",f.stageShare));
       row.append(label);
       row.insertCell().textContent = count(f.count);
       row.insertCell().textContent = percent(f.count,views);
     }
     const nodes = [
-      [showViewOnly ? "Views" : "Viewers shown",shownViews,viewX,viewY,"#234274"],
+      [showViewOnly ? "First viewers" : "Viewers shown",shownViews,viewX,viewY,"#234274"],
       ["Cart",carts,cartX,cartY,"#365f9f"],
       ["Purchase",buyers,resultX,purchaseY,"#214686"]
     ];

@@ -18,7 +18,7 @@
 [data-heat="2"] { --heat-fill: #98b8ea; }
 [data-heat="3"] { --heat-fill: #3f6fb6; --heat-ink: white; }
 [data-heat="4"] { --heat-fill: #173f7d; --heat-ink: white; }
-[data-heat="missing"] { --heat-fill: repeating-linear-gradient(135deg, #fff 0 5px, #ebedf0 5px 7px); }
+[data-heat="missing"] { --heat-fill: #eee; }
 .price-key { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: .875rem; margin: 12px 0; }
 .price-key ul { display: flex; flex-wrap: wrap; gap: 4px 11px; margin: 0; padding: 0; list-style: none; }
 .price-key li { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
@@ -62,3 +62,24 @@
 .dp-tooltip li + li { border-top: 1px solid #e3e3e3; }
 .dp-tooltip li span:first-child { border-left: 3px solid var(--dp-series); padding-left: 5px; font-weight: 650; }
 @media print { .dp-tooltip { display: none; } }
+
+[data-heat="low-volume"] { --heat-fill: repeating-linear-gradient(135deg, #fff 0 6px, #e3ebf7 6px 9px); }
+.heat-missing-department > * { border-top: 2px solid #d4d4d4 !important; }
+#department-heatmap button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px currentColor; }
+.department-legend button {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 30px;
+  padding: 1px 8px; background: #fff; border: 1px solid #ccc; border-radius: 5px;
+}
+.department-legend button[aria-pressed="true"] { background: #edf2fa; border-color: #2453a6; }
+.dp-muted { opacity: .14; }
+#comparison-detail ul { margin: .35rem 0 0; padding: 0; list-style: none; }
+#comparison-detail li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem; }
+#comparison-detail li + li { margin-top: 4px; padding-top: 4px; border-top: 1px solid #ddd; }
+#comparison-handoff:focus { outline: 2px solid #2453a6; outline-offset: 3px; }
+.mobile-band { display: none; }
+@media screen and (max-width: 650px) {
+  html[data-ready] .mobile-band { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; margin: .8rem 0; }
+  html[data-ready] #department-heatmap { min-width: 0; }
+  html[data-ready] #department-heatmap [data-band]:not([data-mobile-active]) { display: none; }
+  html[data-ready] #department-heatmap td { width: 45%; }
+}

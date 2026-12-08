@@ -186,7 +186,7 @@ window.enhanceVizControls = function enhanceVizControls() {
       binding.dispose(); mounted.delete(control);
     }
   }
-  story.querySelectorAll('select').forEach(native => {
+  story.querySelectorAll('select:not([data-native-control])').forEach(native => {
     if (!mounted.has(native)) mounted.set(native,searchable(native));
   });
   for (const ids of [['monthly-sales','compare-sales'],['tree-parent','tree-all'],['price-same','price-any']]) {

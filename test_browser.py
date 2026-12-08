@@ -83,6 +83,8 @@ def shopping_funnel(page):
     check(!showViewOnly.checked,'All paths shown by default');
     check(!showViewOnly.disabled,'Sankey toggle is enabled after hydration');
     check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths visible');
+    check($('#sf-sankey-paths').textContent.includes('51.8% of shoppers who carted'), 'Cart drop-off uses the prior stage');
+    check($('#sf-sankey-paths').textContent.includes('17.3% of purchasers'), 'Purchase without a cart uses all purchases');
     showViewOnly.click();
     check(all('#sf-sankey-chart .sf-ribbon').length===4,'Only one path hidden');
     check($('#sf-sankey-chart').textContent.includes('No purchase after cart880,998'),'Post-cart drop-offs still shown');
@@ -103,13 +105,15 @@ def department_prices(page):
     return exercise(page, source, """
     const select = $('#price-departments');
     const heatmap = all('#department-heatmap td button');
+    check(all('#department-heatmap [data-heat="low-volume"]').length===
+      data.filter(r=>r.shoppers>0 && r.shoppers<100).length,'Small groups have a separate pattern');
     check(heatmap.length === data.length, 'Every department and band has a cell');
     sameOptions(select, [...new Set(data.map(r=>r.category))]);
     const choose = values => {
         for (const option of select.options) option.selected = values.includes(option.value);
         select.dispatchEvent(new Event('change',{bubbles:true}));
     };
-    check($('#department-legend').textContent==='All departments','Starts overall');
+    check($('#department-legend').textContent==='Storewide pooled rate','Starts overall');
     check($('#comparison-detail').textContent.includes('426,369 of 1,269,293'), 'Weighted overall rate');
     for (const metric of ['buyers','any_buyers']) {
         $(metric === 'buyers' ? '#price-same' : '#price-any').click();
@@ -126,12 +130,18 @@ def department_prices(page):
     }
     choose(['electronics','furniture','apparel']);
     check(all('#department-comparison path[data-series]').length===3,'Three distinct lines');
+    choose([...select.options].map(option=>option.value));
+    check(all('#department-comparison path[data-series]').length===select.options.length,'All selected categories are plotted');
+    $('#department-legend button').click();
+    check(all('#department-comparison .dp-muted').length===select.options.length-1,'Legend brings one series forward');
     choose([]);
     check($('#comparison-detail').textContent.includes('559,240 of 1,269,293'), 'Clearing restores pooled any-item rate');
     heatmap[2].click();
     check($('#comparison-detail').textContent.startsWith('100–<200') &&
         heatmap[2].getAttribute('aria-label').startsWith(select.selectedOptions[0].text+', '), 'Heatmap drilldown');
     check($('#price-same').getAttribute('aria-pressed')==='true', 'Heatmap uses same-item rate');
+    check(document.activeElement.id==='comparison-handoff' && !$('#comparison-handoff').hidden &&
+      heatmap[2].getAttribute('aria-pressed')==='true', 'Heatmap handoff names the opened cell and receives focus');
     return heatmap.length+' cells and both outcomes';
     """)
 
@@ -142,13 +152,13 @@ def sales(page):
     sameOptions(cat,totals.map(r=>r.cat));
     for(const r of totals){
         change(cat,r.cat);
-        check($('#sales-value').textContent===money(r.sales) && $('#sales-orders').textContent===num(r.orders),r.cat+' totals');
+        check($('#sales-exact-total').textContent.includes(money(r.sales)) && $('#sales-orders').textContent===num(r.orders),r.cat+' totals');
         const months=data.filter(m=>m.cat===r.cat && m.month!=='All').sort((a,b)=>a.month.localeCompare(b.month));
         check(months.length===7 && all('#sales-chart button').length===7,'month count');
         months.forEach((m,i)=>{
             all('#sales-chart button')[i].click();
             const note=$('#sales-note').textContent;
-            check(note.includes(money(m.sales)) && note.includes(num(m.orders)+' orders'),r.cat+' '+m.month);
+            check(note.includes(money(m.sales)) && note.includes(num(m.orders)+' purchasing sessions'),r.cat+' '+m.month);
         });
     }
     $('#compare-sales').click();
@@ -156,7 +166,7 @@ def sales(page):
     check(all('#sales-chart button').length===ranked.length,'category count');
     ranked.forEach((r,i)=>{
         all('#sales-chart button')[i].click();
-        check(cat.value===r.cat && $('#sales-value').textContent===money(r.sales),'category ranking '+r.cat);
+        check(cat.value===r.cat && $('#sales-exact-total').textContent.includes(money(r.sales)),'category ranking '+r.cat);
     });
     $('#monthly-sales').click();
     all('#sales-chart button')[0].click();
@@ -231,7 +241,7 @@ def enhanced_controls(page):
         choose('price-departments','electronics',keyboard=True)
         expect(page.locator('#department-legend')).to_have_text('Electronics')
         host('price-departments').locator('.ant-select-selection-item-remove').click(timeout=5000)
-        expect(page.locator('#department-legend')).to_have_text('All departments')
+        expect(page.locator('#department-legend')).to_have_text('Storewide pooled rate')
         expect(host('price-departments').get_by_role('combobox')).to_have_attribute('aria-expanded','false')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
         page.reload()
@@ -302,6 +312,13 @@ def check(url=None):
             def layout(width):
                 page.set_viewport_size(dict(width=width,height=800))
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), 'horizontal page overflow'
+                if width == 320:
+                    page.locator('#heatmap-band').select_option('5', timeout=3500)
+                    assert page.locator('#department-heatmap thead th:visible').all_text_contents() == ['Department', '800+']
+                    page.locator('#comparison-band').select_option('5', timeout=3500)
+                    assert page.locator('#comparison-detail strong').text_content().startswith('800+')
+                    page.locator('#heatmap-band').select_option('0')
+                    page.locator('#comparison-band').select_option('0')
             def audit():
                 violations=page.evaluate("""async()=> (await axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa']})).violations.map(v=>[v.id,v.nodes.slice(0,4).map(n=>n.target)])""")
                 assert not violations,violations
@@ -339,11 +356,11 @@ def check(url=None):
             page=static.new_page()
             page.goto(target)
             def fallback():
-                assert page.locator('#sales-value').text_content()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
+                assert f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}" in page.locator('#sales-exact-total').text_content()
                 main_figures(page)
                 assert page.locator('.viz-select-host').count()==0
                 assert page.locator('#sales-cat').is_visible()
-                assert page.locator('#department-legend').text_content()=='All departments'
+                assert page.locator('#department-legend').text_content()=='Storewide pooled rate'
                 assert page.locator('#department-price-table tbody tr').count()==6
                 assert page.locator('#sf-sankey-chart .sf-ribbon').count()==5
                 assert page.locator('#sf-hide-view-only').is_disabled()

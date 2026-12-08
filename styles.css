@@ -312,3 +312,21 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .sf-sankey-options .scope { margin: 0; }
 .sf-drop-option { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; font-weight: 650; cursor: pointer; }
 .sf-drop-option input { width: 16px; height: 16px; margin: 0; accent-color: #2453a6; }
+
+.lead { padding-top: clamp(28px, 4vw, 48px); }
+#story > section { margin-block: clamp(28px, 3.8vw, 40px); }
+.chart-context { margin: .6rem 0; color: var(--muted); font-size: .92rem; }
+.mobile-chart-hint { display: none; }
+.sf-stage-share { display: block; margin-left: 15px; color: var(--muted); }
+#sales-chart .trend-point {
+  display: grid; place-items: center; border: 0; background: transparent; width: 30px; height: 30px;
+}
+#sales-chart .trend-point::before {
+  content: ""; width: 11px; height: 11px; border: 1px solid white; border-radius: 50%; background: #2453a6;
+}
+#sales-chart .trend-point[aria-pressed="true"]:not(:focus-visible) { outline: none; }
+#sales-chart .trend-point[aria-pressed="true"]::before { outline: 2px solid #2453a6; outline-offset: 1px; }
+@media screen and (max-width: 650px) {
+  .mobile-chart-hint { display: block; color: var(--muted); font-size: .875rem; margin: .4rem 0; }
+  .trend-month { text-align: center; font-size: 11px; max-width: 32px; }
+}
