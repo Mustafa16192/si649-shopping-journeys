@@ -183,7 +183,7 @@
       "sf-cart-rate":percent(carts, root.count)+" of first viewers",
       "sf-purchase":count(purchases),
       "sf-purchase-view-rate":percent(purchases,root.count)+" of first viewers",
-      "sf-purchase-rate":percent(purchases, carts)+" of shoppers who carted",
+      "sf-purchase-rate":percent(purchases, carts)+" of shoppers who carted went on to buy.",
       "sf-lost":count(lost),
       "sf-lost-rate":percent(lost,root.count)+" of first viewers",
       "sf-view-drop":count(noCart.outcomes.noPurchase),
@@ -192,8 +192,17 @@
     };
     for (const [id,value] of Object.entries(metrics)) byId(id).textContent = value;
     renderShoppingSankey(root.count,carts,noCart.outcomes.noPurchase,cartLost,purchases,direct);
-    for (const [id,value] of [["sf-view-fill", root.count],["sf-cart-fill", carts],["sf-purchase-fill", purchases]]) {
-      byId(id).style.width = (root.count ? 100*value/root.count : 0)+"%";
+    const stages = [["sf-view-fill",root.count],["sf-cart-fill",carts],["sf-purchase-fill",purchases]];
+    const widths = stages.map(([id,value]) => {
+      const width = root.count ? 100*value/root.count : 0;
+      byId(id).setAttribute("x",50-width/2);
+      byId(id).setAttribute("width",width);
+      return width;
+    });
+    for (const [i,id] of ["sf-taper-to-cart","sf-taper-to-purchase"].entries()) {
+      const top = 46+i*72, bottom = top+52;
+      const start = widths[i]/2, end = widths[i+1]/2;
+      byId(id).setAttribute("d",`M${50-start},${top} H${50+start} L${50+end},${bottom} H${50-end} Z`);
     }
   }
 

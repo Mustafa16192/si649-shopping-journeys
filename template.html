@@ -34,17 +34,23 @@
 <div class="sf-diagram" aria-live="polite">
   <div class="sf-progress">
     <h4>Share of first viewers</h4>
-    <ol class="sf-stages">
-      <li><div class="sf-stage-heading"><span>First view</span><strong id="sf-views"></strong></div>
-        <div class="sf-stage-track" aria-hidden="true"><span id="sf-view-fill"></span></div>
-        <small id="sf-view-rate"></small></li>
-      <li><div class="sf-stage-heading"><span>Cart before purchase</span><strong id="sf-cart"></strong></div>
-        <div class="sf-stage-track" aria-hidden="true"><span id="sf-cart-fill"></span></div>
-        <small id="sf-cart-rate"></small></li>
-      <li><div class="sf-stage-heading"><span>Purchase after cart</span><strong id="sf-purchase"></strong></div>
-        <div class="sf-stage-track" aria-hidden="true"><span id="sf-purchase-fill"></span></div>
-        <small><span id="sf-purchase-view-rate"></span><span aria-hidden="true"> · </span><span id="sf-purchase-rate"></span></small></li>
-    </ol>
+    <div class="sf-stage-layout">
+      <div class="sf-profile-frame"><svg class="sf-profile" viewBox="0 0 100 216" preserveAspectRatio="none" aria-hidden="true">
+        <path id="sf-taper-to-cart"></path><path id="sf-taper-to-purchase"></path>
+        <rect id="sf-view-fill" y="26" height="20"></rect>
+        <rect id="sf-cart-fill" y="98" height="20"></rect>
+        <rect id="sf-purchase-fill" y="170" height="20"></rect>
+      </svg></div>
+      <ol class="sf-stages">
+        <li><div class="sf-stage-heading"><span>First view</span><strong id="sf-views"></strong></div>
+          <small id="sf-view-rate"></small></li>
+        <li><div class="sf-stage-heading"><span>Cart before purchase</span><strong id="sf-cart"></strong></div>
+          <small id="sf-cart-rate"></small></li>
+        <li><div class="sf-stage-heading"><span>Purchase after cart</span><strong id="sf-purchase"></strong></div>
+          <small id="sf-purchase-view-rate"></small></li>
+      </ol>
+    </div>
+    <p class="sf-cart-conversion" id="sf-purchase-rate"></p>
   </div>
   <aside class="sf-drop">
     <h4>No purchase in seven days</h4>
