@@ -1,9 +1,11 @@
-"""Check four interactive figures against their exports, plus offline and static reading."""
+"""Check interactive figures against their exports, plus offline and static reading."""
 import argparse
+import csv
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 from threading import Thread
 
@@ -40,6 +42,33 @@ def exercise(page, source, script):
     return page.evaluate("data => {" + HELPERS + script + "}", source)
 
 
+def session_outcomes(page):
+    source=load('data/session_outcomes.json')
+    atlas={r['outcome']:r['n'] for r in load('eda/data/eda.json')['sessionOutcomes'] if r['period']=='All'}
+    assert {k:n for k,n in source['All'].items() if n}==atlas
+    return exercise(page,source,"""
+    const c=$('#session-category');
+    sameOptions(c,Object.keys(data));
+    check(c.value==='All','initial scope');
+    for(const [scope,counts] of Object.entries(data)){
+        change(c,scope);
+        const total=Object.values(counts).reduce((a,b)=>a+b,0);
+        check($('#session-base').textContent.includes(num(total)),scope+' total');
+        const rows=all('#session-rows tr');
+        check(rows.length===Object.keys(counts).length,scope+' row count');
+        for(const row of rows){
+            const [name,count,share]=row.cells;
+            const n=counts[name.textContent];
+            check(count.textContent===num(n),scope+' count');
+            const label=n>0 && n/total<0.001?'<0.1%':(100*n/total).toFixed(1)+'%';
+            check(share.textContent===label,scope+' share');
+        }
+    }
+    change(c,'All');
+    return Object.keys(data).length;
+    """)
+
+
 def sales(page):
     exercise(page, load('data/sales.json'), """
     const cat=$('#sales-cat'), totals=data.filter(r=>r.month==='All');
@@ -69,53 +98,318 @@ def sales(page):
 
 
 def journey(page):
-    return exercise(page, load('data/full_flow.json')['rows'], """
-    const [cat,month,branch]=all('#journey-flow select');
-    const cats=['',...new Set(data.map(r=>r.category))], months=['',...new Set(data.map(r=>r.month))];
-    const branches=['',...new Set(data.flatMap(r=>[r.cart,r.again,r.outcome]))];
-    sameOptions(cat,cats); sameOptions(month,months); sameOptions(branch,branches);
-    const names=Object.fromEntries(Array.from(branch.options,o=>[o.value,o.textContent]));
-    let states=0;
-    for(const c of cats){
+    return exercise(page, load('data/full_flow.json'), """
+    const cat=$('#tree-category'), month=$('#tree-month');
+    const cats=['',...new Set(data.rows.map(r=>r.category))];
+    const months=['',...new Set(data.rows.map(r=>r.month))];
+    sameOptions(cat,cats); sameOptions(month,months);
+    const outcomes=['original','other','none'];
+    const ids=['view','sameCart','otherCart','noCart','sameCart__again','sameCart__noMore','otherCart__again','otherCart__noMore'];
+    let scopes=0;
+    for(const c of cats) {
       change(cat,c);
-      for(const m of months){
-        change(month,m);
-        const rows=data.filter(r=>(!c||r.category===c)&&(!m||r.month===m));
-        for(const b of branches){
-          change(branch,b); states++;
-          const sums=new Map(), links=new Map(); let total=0;
-          for(const r of rows){
-            const path=[r.cart,r.again,r.outcome];
-            if(b && !path.includes(b)) continue;
-            const key=path.map(k=>names[k]).join('|');
-            sums.set(key,(sums.get(key)||0)+r.n); total+=r.n;
-            const labels=['First product view',...path.map(k=>names[k])];
-            for(let i=1;i<labels.length;i++){
-              const edge=labels[i-1]+' → '+labels[i];
-              links.set(edge,(links.get(edge)||0)+r.n);
-            }
+      for(const m of months) {
+        change(month,m); scopes++;
+        const {root:tree,filters}=window.journeyTree(data,c,m);
+        check(filters.category===(c||'All categories') && filters.month===(m||'All months'),'scope metadata');
+        const totals=new Map(ids.map(id=>[id,{original:0,other:0,none:0}]));
+        for(const r of data.rows){
+          if((c && c!==r.category)||(m && m!==r.month)) continue;
+          const path=['view',r.cart];
+          if(r.cart!=='noCart') path.push(r.cart+'__'+r.again);
+          path.forEach(id=>totals.get(id)[r.outcome]+=r.n);
+        }
+        const visited=[];
+        function verify(node,parent){
+          visited.push(node.id);
+          const counts=totals.get(node.id);
+          const context=[c,m,node.id].join('/');
+          check(node.count===Object.values(counts).reduce((a,b)=>a+b,0),context+' count');
+          for(const [raw,key] of [['original','boughtViewed'],['other','boughtOther'],['none','noPurchase']]){
+            check(node.outcomes[key]===counts[raw],context+' '+key);
           }
-          const desc=[c,m,b].join('/');
-          const note=$('#journey-flow [aria-live]').textContent;
-          check(total ? note.startsWith(num(total)+' shoppers') : note.includes('No shoppers'),desc+' total');
-          const trs=all('#journey-flow tbody tr');
-          check(trs.length===sums.size,desc+' path count');
-          for(const tr of trs){
-            const cells=Array.from(tr.cells,td=>td.textContent);
-            const count=cells.pop(), key=cells.join('|');
-            check(sums.has(key) && num(sums.get(key))===count,desc+' '+key); sums.delete(key);
+          check(Boolean(node.isPassthrough)===(node.id==='noCart'),context+' passthrough');
+          check(node.stage===(node.id==='view'?1:node.id.includes('__')?3:2) && node.label,context+' metadata');
+          check(node.pctOfParent===(parent ? node.count/parent : 0),context+' parent fraction');
+          check(node.pctOfRoot===(tree.count ? node.count/tree.count : 0),context+' root fraction');
+          if(node.children.length){
+            check(node.count===node.children.reduce((n,d)=>n+d.count,0),context+' child conservation');
+            node.children.forEach(child=>verify(child,node.count));
           }
-          const ribbons=all('#journey-flow path title').map(t=>t.textContent).sort();
-          const expected=Array.from(links,([k,n])=>k+': '+num(n)+' shoppers').sort();
-          check(JSON.stringify(ribbons)===JSON.stringify(expected),desc+' ribbon counts');
+        }
+        verify(tree,tree.count);
+        check(visited.sort().join() === [...ids].sort().join(),'tree structure');
+        const terminals=['sameCart__again','sameCart__noMore','otherCart__again','otherCart__noMore','noCart'];
+        const pct=(n,d)=>((d ? n/d : 0)*100).toFixed(1)+'%';
+        const sum=id=>Object.values(totals.get(id)).reduce((a,b)=>a+b,0);
+        for(const basis of ['all','parent']){
+          $('#tree-'+basis).click();
+          check($('#tree-'+basis).getAttribute('aria-pressed')==='true',basis+' basis');
+          for(const id of terminals){
+            const card=$('#journey-flow .jt-card[data-node="'+id+'__outcome"]');
+            const dest=totals.get(id);
+            check(card && card.querySelector('.jt-rate').textContent.startsWith(pct(dest.original+dest.other,sum(id))),
+                  [c,m,id,'purchase rate'].join('/'));
+            const metrics=Array.from(card.querySelectorAll('.jt-value'),e=>e.textContent);
+            const expected=outcomes.map(k=>num(dest[k])+' · '+pct(dest[k],basis==='all'?tree.count:sum(id)));
+            check(JSON.stringify(metrics)===JSON.stringify(expected),[c,m,id,basis,'outcome shares'].join('/'));
+          }
+          for(const id of ids){
+            const card=$('#journey-flow .jt-card[data-node="'+id+'"]');
+            const parent=id.includes('__') ? id.split('__')[0] : 'view';
+            check(card && card.querySelector('.jt-count').textContent===num(sum(id)),[c,m,id,'count'].join('/'));
+            const share=card.querySelector('.jt-share').textContent.split(' ')[0];
+            check(share===pct(sum(id),basis==='all'?tree.count:sum(parent)),[c,m,id,basis,share].join('/'));
+          }
         }
       }
     }
-    return states;
+    change(cat,''); change(month,'');
+    return scopes;
     """)
 
 
+def journey_interactions(page):
+    chart = page.locator('#journey-flow')
+    trace = chart.locator('#tree-trace')
+    page.set_viewport_size(dict(width=1280, height=900))
+    def card(node):
+        return chart.locator(f'.jt-card[data-node="{node}"]')
+
+    def dimmed(node):
+        return card(node).evaluate("el=>el.classList.contains('jt-dim')")
+
+    card('view').focus()
+    for key, expected in [('ArrowRight','sameCart'),('ArrowDown','otherCart'),
+                          ('ArrowRight','otherCart__again'),('ArrowDown','otherCart__noMore'),
+                          ('ArrowUp','otherCart__again'),('ArrowLeft','otherCart')]:
+        page.keyboard.press(key)
+        assert card(expected).evaluate('el=>el===document.activeElement'), (key,expected)
+    page.keyboard.press('Enter')
+    assert trace.input_value()=='otherCart' and dimmed('sameCart') and not dimmed('otherCart__again')
+    page.keyboard.press('Escape')
+    assert trace.input_value()=='' and not dimmed('sameCart')
+    card('sameCart__again').hover()
+    assert chart.locator('.jt-tooltip').is_visible() and dimmed('noCart')
+    card('sameCart__again').click()
+    assert trace.input_value()=='sameCart__again'
+    card('sameCart__again').click()
+    assert trace.input_value()==''
+    # Click the middle of the SVG hit stroke in screen coordinates (a real pointer event).
+    hit=chart.locator('.jt-edge[data-to="otherCart__noMore"] .jt-hit')
+    hit.scroll_into_view_if_needed()
+    xy=hit.evaluate("""el=>{const p=el.getPointAtLength(el.getTotalLength()/2).matrixTransform(el.getScreenCTM());
+                           return [p.x,p.y]}""")
+    page.mouse.click(*xy)
+    assert trace.input_value()=='otherCart__noMore' and dimmed('sameCart')
+    page.keyboard.press('Escape')
+    outcome='otherCart__again__outcome'
+    card(outcome).focus()
+    page.keyboard.press('Space')
+    details=chart.locator('.jt-exact')
+    assert trace.input_value()==outcome and details.evaluate('el=>el.open')
+    assert chart.locator('.jt-exact tbody tr.jt-active').count()==3
+    assert chart.locator('.jt-exact tbody tr.jt-active').first.get_attribute('data-path')=='otherCart__again'
+    page.keyboard.press('Escape')
+    assert trace.input_value()=='' and not dimmed('noCart')
+    details.locator('summary').click()
+
+
+def journey_downloads(page):
+    chart = page.locator('#journey-flow')
+    data = load('data/full_flow.json')
+    category = 'electronics'
+    month = '2019-10'
+    chart.locator('#tree-category').select_option(category)
+    chart.locator('#tree-month').select_option(month)
+    details = chart.locator('.jt-exact')
+    if not details.evaluate('el=>el.open'):
+        details.locator('summary').click()
+    try:
+        with page.expect_download(timeout=8000) as pending:
+            chart.get_by_role('button', name=re.compile('CSV', re.I)).click(timeout=5000)
+        download = pending.value
+        assert download.suggested_filename.lower().endswith('.csv')
+        with download.path().open(encoding='utf-8-sig', newline='') as file:
+            exported = list(csv.DictReader(file))
+        assert download.suggested_filename == f'journey-{category}-{month}.csv'
+        scoped = [r for r in data['rows'] if r['category'] == category and r['month'] == month]
+        expected = sum(r['n'] for r in scoped)
+        first={'sameCart':'Carted viewed item','otherCart':'Carted another item','noCart':'No preceding cart'}
+        further={'again':'Carted again','noMore':'No further cart','bypass':'No cart step'}
+        outcomes={'original':'Bought viewed item','other':'Bought only other items','none':'No purchase in 7 days'}
+        counts={(r['cart'],r['again'],r['outcome']):r['n'] for r in scoped}
+        expected_rows=[]
+        for cart, cart_label in first.items():
+            for step in (['bypass'] if cart=='noCart' else ['again','noMore']):
+                path_total=sum(counts.get((cart,step,k),0) for k in outcomes)
+                for k,label in outcomes.items():
+                    n=counts.get((cart,step,k),0)
+                    expected_rows.append((cart_label,further[step],label,str(n),
+                                          f'{100*(n/path_total if path_total else 0):.1f}%',
+                                          f'{100*(n/expected if expected else 0):.1f}%'))
+        assert list(exported[0]) == ['First cart before purchase','Further cart activity','Seven-day outcome',
+                                     'Shoppers','% of path','% of all views']
+        assert sorted(tuple(r.values()) for r in exported)==sorted(expected_rows)
+        displayed=details.locator('tbody tr').evaluate_all(
+            'rows=>rows.map(r=>Array.from(r.cells,(cell,i)=>i===3?cell.textContent.replaceAll(",",""):cell.textContent))')
+        assert sorted(map(tuple,displayed)) == sorted(expected_rows)
+        page.emulate_media(media='print')
+        card = chart.locator('[data-node="view"]')
+        assert card.is_visible() and f'{expected:,}' in card.inner_text()
+        assert chart.locator('#tree-category').is_hidden(), 'Print view includes interactive controls'
+        return f'{len(exported)} CSV rows and filtered print view'
+    finally:
+        page.emulate_media(media='screen')
+        if details.evaluate('el=>el.open'):
+            details.locator('summary').click()
+        chart.locator('#tree-category').select_option(index=0)
+        chart.locator('#tree-month').select_option(index=0)
+
+
+def journey_layout(page):
+    """Cards must occupy distinct screen areas, even where adjacent branches have few shoppers."""
+    for width in (960, 1280, 1440):
+        page.set_viewport_size(dict(width=width, height=900))
+        intersections = page.locator('#journey-flow [data-node]').evaluate_all("""
+          cards => {
+            const rects=cards.map(el=>[el.dataset.node,el.getBoundingClientRect()])
+                             .filter(([,r])=>r.width && r.height);
+            if(rects.length<4) throw Error('Missing visible journey cards');
+            const hits=[];
+            for(const [i,[a,x]] of rects.entries()) for(const [b,y] of rects.slice(i+1)){
+              const w=Math.min(x.right,y.right)-Math.max(x.left,y.left);
+              const h=Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top);
+              if(w>1 && h>1) hits.push([a,b,Math.round(w),Math.round(h)]);
+            }
+            return hits;
+          }
+        """)
+        assert not intersections, (width, intersections)
+    return '960, 1280, 1440 px'
+
+
+def brand_pairs(page):
+    """Check the primary Figure 3 against the exported department and cross-category ranks."""
+    data = load('data/brand_pairs.json')
+    assert data['baskets'] == next(r['orders'] for r in load('data/sales.json')
+                                   if r['cat'] == r['month'] == 'All')
+    for mode in ('candidatePairs', 'crossPairs', 'pairs'):
+        assert set(data[mode]) == {'All', *data['categories']}
+        for category, rows in data[mode].items():
+            seen = set()
+            assert [p['baskets'] for p in rows] == sorted((p['baskets'] for p in rows), reverse=True)
+            for pair in rows:
+                a, b = (data['products'][pair[k]] for k in ('a','b'))
+                key = frozenset((pair['a'], pair['b']))
+                assert len(key) == 2 and key not in seen
+                seen.add(key)
+                assert (a['category'], a['brand']) != (b['category'], b['brand'])
+                assert category == 'All' or category in (a['department'], b['department'])
+                assert mode == 'pairs' or a['category'] != b['category']
+                assert 2 <= pair['shoppers'] <= pair['baskets'] <= min(a['baskets'], b['baskets'])
+    # Every storewide top-20 candidate must also rank in a member department's top 20.
+    # Merging those shortlists checks the default ranking independently of its UI.
+    def rank(pair):
+        return -pair['baskets'], -pair['shoppers'], int(pair['a']), int(pair['b'])
+
+    def above_baseline(pair):
+        margins = data['products']
+        return pair['baskets'] * data['baskets'] > margins[pair['a']]['baskets'] * margins[pair['b']]['baskets']
+
+    shortlist = data['candidatePairs']
+    departmental = {}
+    backfilled = False
+    for scope, candidates in shortlist.items():
+        cross = data['crossPairs'][scope]
+        eligible_prefix = [pair for pair in cross if above_baseline(pair)]
+        assert len(candidates) <= 20 and all(above_baseline(p) for p in candidates), scope
+        assert candidates == sorted(candidates, key=rank), scope
+        assert candidates[:len(eligible_prefix)] == eligible_prefix, scope
+        if len(cross) < 20:
+            assert candidates == eligible_prefix, scope
+        if len(candidates) > len(eligible_prefix):
+            backfilled = True
+        if scope != 'All':
+            departmental.update({(p['a'], p['b']): p for p in candidates})
+    assert backfilled, 'Seven-month fixture must include candidates beyond the cross-category top 20'
+    assert shortlist['All'] == sorted(departmental.values(), key=rank)[:20]
+    return check_brand_controls(page, data)
+
+
+def check_brand_controls(page, data):
+    host = page.locator('#brand-pairs')
+    assert host.is_visible() and not page.locator('#product-pairs select').is_visible()
+    assert host.get_by_label('Department').input_value() == 'All'
+    assert host.get_by_label('Show').input_value() == 'candidatePairs'
+    return exercise(page, data, """
+    const root = $('#brand-pairs');
+    const [cat,mode] = root.querySelectorAll('select');
+    const rows = () => Array.from(root.querySelectorAll('.bp-row'));
+    const more = root.querySelector('.bp-more');
+    const names = v => v[0].toUpperCase()+v.slice(1).replaceAll('_',' ');
+    const label = p => names(p.category.split('.').pop())+' · '+names(p.brand);
+    const pct = n => new Intl.NumberFormat('en-US',{style:'percent',maximumSignificantDigits:3}).format(n);
+    const lift = n => new Intl.NumberFormat('en-US',{maximumSignificantDigits:3}).format(n);
+    sameOptions(cat,['All',...data.categories]); sameOptions(mode,['candidatePairs','crossPairs','pairs']);
+    check(mode.options[0].value==='candidatePairs','candidate shortlist must be first');
+    check(rows()[0].querySelector('.bp-count').textContent===num(data.candidatePairs.All[0].baskets),
+          'initial storewide candidate count');
+    let verified=0;
+    for(const key of ['candidatePairs','crossPairs','pairs']){
+      change(mode,key);
+      for(const c of ['All',...data.categories]){
+        change(cat,c);
+        const expected=data[key][c];
+        const where=c+'/'+key;
+        check(rows().length===Math.min(5,expected.length),where+' initial count');
+        check(more.hidden===(expected.length<=5),where+' expand availability');
+        if(!expected.length){
+          check(root.textContent.includes('No qualifying pairs'),where+' empty');
+          continue;
+        }
+        check(rows()[0].getAttribute('aria-expanded')==='true',where+' initial selection');
+        if(!more.hidden) more.click();
+        check(rows().length===expected.length,where+' expanded count');
+        expected.forEach((p,i)=>{
+          let a=data.products[p.a], b=data.products[p.b];
+          if(c!=='All' && a.department!==c) [a,b]=[b,a];
+          let button=rows()[i];
+          check(button.querySelector('.bp-count').textContent===num(p.baskets),where+' row count');
+          check(button.querySelector('.bp-products').textContent===label(a)+' + '+label(b),where+' row label');
+          if(button.getAttribute('aria-expanded')!=='true') button.click();
+          button=rows()[i];
+          const panel=root.querySelector('.bp-detail');
+          check(panel && panel.id===button.getAttribute('aria-controls'),where+' selected detail');
+          const conditional=p.baskets/a.baskets, baseline=b.baskets/data.baskets;
+          for(const value of [num(p.baskets)+' shared sessions across '+num(p.shoppers)+' distinct shoppers',
+              pct(conditional)+' of '+num(a.baskets)+' sessions',pct(baseline)+' of all '+num(data.baskets),
+              '('+num(b.baskets)+' sessions)',lift(conditional/baseline)+'×',a.category+' · '+a.brand+' + '+b.category+' · '+b.brand]){
+            check(panel.textContent.includes(value),where+' missing '+value);
+          }
+          button.click();
+          check(!root.querySelector('.bp-detail'),where+' collapse');
+          verified++;
+        });
+        if(!more.hidden){
+          more.click();
+          check(rows().length===5 && more.getAttribute('aria-expanded')==='false',where+' restore top five');
+        }
+      }
+    }
+    return verified;
+    """)
+
+
+def open_sku_details(page):
+    disclosure = page.locator('#product-pairs').locator('xpath=ancestor::details[1]')
+    if disclosure.get_attribute('open') is None:
+        disclosure.locator('summary').first.click()
+    assert page.locator('#product-pairs select').is_visible()
+
+
 def pairs(page):
+    open_sku_details(page)
     return exercise(page, load('data/product_pairs.json'), """
     const cat=$('#product-pairs select'), categories=['All',...data.categories];
     const pct=n=>new Intl.NumberFormat('en-US',{style:'percent',maximumSignificantDigits:3}).format(n);
@@ -204,9 +498,9 @@ def check(url=None):
             page.goto(target)
             def ready():
                 page.wait_for_selector('html[data-ready=true]',timeout=8000)
-                assert page.locator('figure').count()==4
+                assert page.locator('figure').count()==5
             run(label+' hydration',ready)
-            for test in (sales,journey,pairs,timing):
+            for test in (sales,session_outcomes,journey,journey_layout,journey_interactions,journey_downloads,brand_pairs,pairs,timing):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
             page.add_script_tag(path=str(ROOT/'qa/axe.min.js'))
@@ -220,6 +514,12 @@ def check(url=None):
                 run(f'{label} layout {width}',lambda width=width:layout(width))
                 if width in (320,1280):
                     run(f'{label} axe {width}',audit)
+                    def expanded():
+                        open_sku_details(page)
+                        layout(width)
+                        audit()
+                        page.locator('#product-pairs').locator('xpath=ancestor::details[1]/summary').click()
+                    run(f'{label} expanded SKU layout and axe {width}',expanded)
             if errors:
                 failures.append(f'{label} browser errors: {errors}')
             context.close()
@@ -228,7 +528,11 @@ def check(url=None):
             page.goto(target)
             def fallback():
                 assert page.locator('#sales-value').inner_text()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
-                for selector in ('#journey-flow path','#product-pairs button','#timing-chart button'):
+                assert page.locator('#brand-pairs .bp-row').first.is_visible()
+                assert page.locator('#brand-pairs .bp-detail').is_visible()
+                assert not page.locator('#product-pairs select').is_visible()
+                open_sku_details(page)
+                for selector in ('#session-rows tr','#journey-flow .jt-card[data-node="view"]','#product-pairs button','#timing-chart button'):
                     assert page.locator(selector).count(),selector
                 assert '789,078' in page.locator('#timing-note').inner_text()
                 assert page.locator('figure select:enabled, figure button:enabled').count()==0
