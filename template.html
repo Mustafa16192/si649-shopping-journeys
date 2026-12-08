@@ -100,7 +100,9 @@
       <div class="filters"><label>Department<select data-pair="0"></select></label><label>Follow shoppers whose next action was<select id="outcome-action"></select></label><label>Month of first cart<select id="outcome-month">__MONTH_OPTIONS__</select></label></div>
       <p class="scope" id="outcome-scope" aria-live="polite"></p>
       <div id="trace-source" class="trace-source"></div>
-      <div id="counts" class="purchase-tree"></div>
+      <p class="figure-note">Read from left to right. Wider ribbons carry more shoppers.</p>
+      <div id="purchase-flow" class="sankey-wrap"></div>
+      <div id="counts" class="purchase-tree flow-transcript"></div>
       <p class="readout" id="buyer-insight" aria-live="polite"></p>
       <p class="figure-note">Anyone who bought the original item counts in that branch, including shoppers who also bought other items.</p>
     </figure>

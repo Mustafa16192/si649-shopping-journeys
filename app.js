@@ -178,6 +178,54 @@
     }
   }
 
+  function drawPurchaseFlow(r) {
+    const host = byId("purchase-flow");
+    host.replaceChildren();
+    if (!r.n) return;
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 760 355");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Seven-day purchase outcomes. Ribbon thickness represents shopper count.");
+    function add(tag, attrs, value) {
+      const el = document.createElementNS(svg.namespaceURI, tag);
+      for (const [name, v] of Object.entries(attrs)) el.setAttribute(name, v);
+      if (value !== undefined) el.textContent = value;
+      svg.append(el);
+      return el;
+    }
+    const scale = 142 / r.n;
+    const no = r.n - r.buyers;
+    const other = r.buyers - r.same_buyers;
+    const purchaseTop = 120 + no * scale;
+    const sameTop = purchaseTop - 8;
+    const otherTop = sameTop + r.same_buyers * scale + 66;
+    function ribbon(x1, y1, x2, y2, n, fill) {
+      if (!n) return;
+      const mid = (x1 + x2) / 2;
+      const h = n * scale;
+      add("path", {d: `M${x1},${y1} C${mid},${y1} ${mid},${y2} ${x2},${y2}
+        v${h} C${mid},${y2+h} ${mid},${y1+h} ${x1},${y1+h} Z`, fill, "data-count": n});
+    }
+    ribbon(13, 102, 340, 46, no, "#ced5cd");
+    ribbon(13, 102 + no * scale, 340, purchaseTop, r.buyers, "#92c9bc");
+    ribbon(349, purchaseTop, 746, sameTop, r.same_buyers, "#82bfb1");
+    ribbon(349, purchaseTop + r.same_buyers * scale, 746, otherTop, other, "#e3b58e");
+    function station(x, y, n, label, detail, color, anchor) {
+      add("rect", {x, y, width: 9, height: n * scale, fill: color});
+      const tx = anchor === "end" ? x + 9 : x;
+      add("text", {x: tx, y: y - 26, "text-anchor": anchor, class: "flow-label"}, label);
+      add("text", {x: tx, y: y - 8, "text-anchor": anchor, class: "flow-value"}, detail);
+    }
+    station(4, 102, r.n, "Selected shoppers", count(r.n), "#375c52", "start");
+    station(340, 46, no, "No recorded purchase", count(no) + " · " + percent(no, r.n), "#78877d", "middle");
+    station(340, purchaseTop, r.buyers, "Made a purchase", count(r.buyers) + " · " + percent(r.buyers, r.n), "#206f61", "middle");
+    if (r.buyers) {
+      station(746, sameTop, r.same_buyers, "Bought the carted item", count(r.same_buyers) + " · " + percent(r.same_buyers, r.buyers) + " of buyers", "#206f61", "end");
+      station(746, otherTop, other, "Bought only other items", count(other) + " · " + percent(other, r.buyers) + " of buyers", "#995c30", "end");
+    }
+    host.append(svg);
+  }
+
   function drawOutcomes(period) {
     const cat = departments[0];
     const r = row(cat, period, currentPath);
@@ -186,6 +234,7 @@
     byId("outcome-scope").textContent = capital(cat) + " · " + monthName(period) + ". " +
       (r.n ? "Each shopper follows one branch according to purchases within seven days of the first cart." :
         "No qualifying shoppers took this path during this period.");
+    drawPurchaseFlow(r);
     const source = byId("trace-source");
     source.replaceChildren(node("strong", "", count(r.n) + " shoppers"),
       node("span", "", currentPath === "All" ? "All qualifying first carts" : "Next action: " + pathNames.get(currentPath)));

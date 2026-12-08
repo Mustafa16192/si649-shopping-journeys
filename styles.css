@@ -205,3 +205,14 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .ranking-track i {height:100%; display:block; background:var(--fern)}
 .month-head,.month-row {grid-template-columns:70px minmax(40px,1fr) 100px 100px}
 @media(max-width:600px) {.month-head,.month-row {grid-template-columns:51px minmax(28px,1fr) 62px 65px}}
+
+.sankey-wrap svg {display:block;width:100%;height:auto}
+.sankey-wrap text {fill:var(--ink);paint-order:stroke;stroke:var(--paper,#fff);stroke-width:3px;stroke-linejoin:round}
+.flow-label {font-size:15px;font-weight:700}
+.flow-value {font-size:13px;font-variant-numeric:tabular-nums}
+.flow-transcript {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:650px) {
+  .sankey-wrap {overflow-x:auto}
+  .sankey-wrap svg {min-width:605px}
+  .flow-transcript {position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
