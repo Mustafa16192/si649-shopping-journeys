@@ -274,7 +274,7 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
   color: #16284d;
   font-variant-numeric: tabular-nums;
 }
-.sf-stages { display: grid; grid-auto-rows: 108px; padding: 0; margin: 0; list-style: none; }
+.sf-stages { display: grid; grid-auto-rows: 128px; padding: 0; margin: 0; list-style: none; }
 .sf-stages li {
   --inset: 0%;
   position: relative;
@@ -314,6 +314,12 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
   font-weight: 730;
 }
 .sf-diagram small { display: block; margin-top: 4px; font-size: .85rem; }
+.sf-stage-drop {
+  display: block; margin-top: 6px; padding: 4px 7px;
+  background: #fff5e9; color: #562a16; border-radius: 4px;
+  font-size: .8rem; line-height: 1.15;
+}
+.sf-stage-drop b { white-space: nowrap; }
 .sf-branches { width: 100%; height: 100%; overflow: visible; }
 .sf-branches path { fill: none; stroke: var(--sf-connector); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .sf-drop { padding: clamp(12px, 2vw, 20px); border: 1px solid #e9cbb8; border-radius: 10px; background: #fffaf6; color: #592b14; }

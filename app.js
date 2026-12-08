@@ -100,6 +100,8 @@
       "sf-lost":count(lost),
       "sf-lost-rate":percent(lost,root.count)+" of first viewers",
       "sf-no-cart":count(noCart.outcomes.noPurchase),
+      "sf-view-drop":count(noCart.outcomes.noPurchase),
+      "sf-after-cart-drop":count(cartLost),
       "sf-cart-lost":count(cartLost),
       "sf-bypass":count(direct)+" shoppers · "+percent(direct,root.count)+" of first viewers"
     };

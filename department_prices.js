@@ -36,6 +36,23 @@ window.renderDepartmentPrices = function (rows) {
   const patterns = ["none","6 4","2 3","9 3 2 3"];
   let buyers = carted;
   let activeBand = 0;
+  const tooltip = byId("comparison-tooltip");
+  const plot = tooltip.parentElement;
+  const scroller = plot.querySelector(".price-scroll");
+  const hideTooltip = () => { tooltip.hidden = true; };
+  plot.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch") hideTooltip();
+  });
+  plot.addEventListener("focusout", event => {
+    if (!plot.contains(event.relatedTarget)) hideTooltip();
+  });
+  scroller.addEventListener("scroll", hideTooltip, {passive:true});
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") hideTooltip();
+  });
+  document.addEventListener("pointerdown", event => {
+    if (!plot.contains(event.target)) hideTooltip();
+  });
 
   function header(table, labels) {
     const row = table.createTHead().insertRow();
@@ -62,6 +79,7 @@ window.renderDepartmentPrices = function (rows) {
   }
 
   function drawComparison() {
+    hideTooltip();
     sameButton.setAttribute("aria-pressed", String(buyers === carted));
     anyButton.setAttribute("aria-pressed", String(buyers === any));
     const selected = Array.from(departments.selectedOptions, option => option.value);
@@ -121,6 +139,35 @@ window.renderDepartmentPrices = function (rows) {
     });
 
     const buttons = [];
+    let tooltipBand;
+    function showTooltip(band, target) {
+      if (tooltip.hidden || tooltipBand !== band) {
+        tooltipBand = band;
+        const heading = document.createElement("strong");
+        heading.textContent = bands[band] + " · " + (buyers === carted ? "Carted item" : "Any item");
+        const list = document.createElement("ul");
+        labels.forEach((label,i) => {
+          const row = series[i][band];
+          const item = document.createElement("li");
+          const title = document.createElement("span");
+          const figure = document.createElement("span");
+          title.textContent = label;
+          title.style.setProperty("--dp-series",style[i].color);
+          figure.textContent = counts(row,buyers,unit);
+          item.append(title,figure);
+          list.append(item);
+        });
+        tooltip.replaceChildren(heading,list);
+        tooltip.hidden = false;
+      }
+      const bounds = plot.getBoundingClientRect();
+      const anchor = target.getBoundingClientRect();
+      const width = tooltip.offsetWidth;
+      const center = (anchor.left + anchor.right)/2 - bounds.left;
+      const side = center + width + 18 <= bounds.width ? center + 16 : center - width - 16;
+      tooltip.style.left = Math.max(4, Math.min(side,bounds.width-width-4)) + "px";
+    }
+
     function selectBand(band) {
       activeBand = band;
       highlight.setAttribute("x", x(band)-22);
@@ -132,14 +179,23 @@ window.renderDepartmentPrices = function (rows) {
       const button = svg(chart,"g",{role:"button",tabindex:0,class:"dp-band",
         "aria-label":label + ". " + labels.map((dept,i) => dept + ": " + counts(series[i][band],buyers,unit)).join(". ")});
       buttons.push(button);
-      svg(button,"rect",{x:x(band)-27,y:top-4,width:54,height:253,rx:5,class:"dp-target"});
+      const hitLeft = Math.max(4,x(band)-step/2);
+      const hitRight = Math.min(676,x(band)+step/2);
+      const target = svg(button,"rect",{x:hitLeft,y:top-4,width:hitRight-hitLeft,height:253,rx:5,class:"dp-target"});
       svg(button,"text",{x:x(band),y:262,"text-anchor":"middle"},label);
-      button.addEventListener("focus",() => selectBand(band));
-      button.addEventListener("click",() => selectBand(band));
+      function activate() {
+        selectBand(band);
+        showTooltip(band,target);
+      }
+      button.addEventListener("pointermove",event => {
+        if (event.pointerType !== "touch") showTooltip(band,target);
+      });
+      button.addEventListener("focus",activate);
+      button.addEventListener("click",activate);
       button.addEventListener("keydown",event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          selectBand(band);
+          activate();
         }
       });
     });

@@ -35,8 +35,8 @@
 <p class="scope">Seven days after the first recorded view · Counts and rates show how many shoppers reached each stage.</p>
 <div class="sf-diagram" aria-live="polite">
   <ol class="sf-stages">
-    <li><span class="sf-stage">Views</span><strong id="sf-views"></strong><small>Shoppers with a qualifying first view</small></li>
-    <li><span class="sf-stage">Cart</span><strong id="sf-cart"></strong><small id="sf-cart-rate"></small></li>
+    <li><span class="sf-stage">Views</span><strong id="sf-views"></strong><small>Shoppers with a qualifying first view</small><span class="sf-stage-drop"><b id="sf-view-drop"></b> dropped off before cart</span></li>
+    <li><span class="sf-stage">Cart</span><strong id="sf-cart"></strong><small id="sf-cart-rate"></small><span class="sf-stage-drop"><b id="sf-after-cart-drop"></b> dropped off after cart</span></li>
     <li><span class="sf-stage">Purchase after cart</span><strong id="sf-purchase"></strong><small id="sf-purchase-rate"></small></li>
   </ol>
   <svg class="sf-branches" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
@@ -46,7 +46,7 @@
     <span class="sf-stage">No purchase in 7 days</span><strong id="sf-lost"></strong>
     <small id="sf-lost-rate"></small>
     <div class="sf-drop-bar" id="sf-drop-bar" aria-hidden="true"><span></span></div>
-    <dl><div><dt>Never carted</dt><dd id="sf-no-cart"></dd></div><div><dt>Carted</dt><dd id="sf-cart-lost"></dd></div></dl>
+    <dl><div><dt>Before cart</dt><dd id="sf-no-cart"></dd></div><div><dt>After cart</dt><dd id="sf-cart-lost"></dd></div></dl>
   </aside>
 </div>
 <p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>
@@ -64,7 +64,10 @@
 <figure class="figure" id="price-comparison"><figcaption><span class="figure-num">Figure 5</span><h3>How does conversion vary across price ranges?</h3></figcaption>
 <div class="filters"><label>Departments<select id="price-departments" multiple></select></label><button id="price-clear" class="price-clear" type="button" hidden>Clear departments</button><div class="switch" role="group" aria-label="Purchase outcome"><button id="price-same">Carted item</button><button id="price-any">Any item</button></div></div>
 <div class="department-legend" id="department-legend"></div>
-<div class="price-scroll" role="region" aria-label="Price comparison plot" tabindex="0"><div id="department-comparison"></div></div>
+<div class="dp-plot">
+  <div class="price-scroll" role="region" aria-label="Price comparison plot" tabindex="0"><div id="department-comparison"></div></div>
+  <div class="dp-tooltip" id="comparison-tooltip" aria-hidden="true" hidden></div>
+</div>
 <p class="readout" id="comparison-detail" aria-live="polite"></p>
 <details><summary>Exact counts and how we measure conversion</summary><div class="price-scroll" role="region" aria-label="Exact counts by department and price" tabindex="0"><table id="department-price-table"></table></div><p>For each shopper and department, use the price of the first recorded cart addition and follow later purchases across the store for seven days. “Carted item” requires a matching product ID. “Any item” counts a purchase of any product, including products from other departments. Both use the same count of eligible shoppers. We require one identifiable product and one valid cart price at the first timestamp, plus a full week of observation. The overall line pools buyer and cart counts within each band across all departments, including carts with missing department labels. A shopper who qualifies in more than one department contributes once per department. Prices use the dataset’s recorded units. Differences may reflect the mix of products or shoppers in each band.</p></details>
 </figure><div class="prose"><p>Among electronics shoppers, 45.4% bought the item they carted in the 100 to under 200 band, versus 34.0% below 50. Counting purchases of any product raises those rates to 54.7% and 44.7%. For the lowest band, some shoppers went on to buy a different item. An item-level review could check whether those shoppers found an alternative in the same department.</p></div></section>
