@@ -43,7 +43,7 @@ def exercise(page, source, script):
 
 
 def main_figures(page):
-    hosts = ['#sales-chart', '#journey-flow', '#department-heatmap', '#department-comparison']
+    hosts = ['#sales-chart', '#sf-views', '#journey-flow', '#department-heatmap', '#department-comparison']
     actual = page.locator('figure').evaluate_all("""
         figures=>figures.map(f=>[
           f.querySelector('.figure-num')?.textContent.trim(),
@@ -54,6 +54,32 @@ def main_figures(page):
     for i, ((number, ids), host) in enumerate(zip(actual, hosts), 1):
         assert number == f'Figure {i}' and host in ids, (number, ids, host)
     assert page.locator('#more-analyses').count() == 0
+
+
+def shopping_funnel(page):
+    return exercise(page, load('data/full_flow.json'), """
+    const selector = $('#overview-category');
+    for (const category of selector.options) {
+        change(selector,category.value);
+        const scoped = data.rows.filter(r => !category.value || r.category===category.value);
+        const sum = predicate => scoped.filter(predicate).reduce((total,row)=>total+row.n,0);
+        const counts = {
+            views:sum(()=>true), cart:sum(row=>row.cart!=='noCart'),
+            purchase:sum(row=>row.cart!=='noCart' && row.outcome!=='none'),
+            lost:sum(row=>row.outcome==='none'),
+            'no-cart':sum(row=>row.cart==='noCart' && row.outcome==='none'),
+            'cart-lost':sum(row=>row.cart!=='noCart' && row.outcome==='none')
+        };
+        for (const [id,n] of Object.entries(counts)) {
+            check($('#sf-'+id).textContent===num(n),category.text+' '+id);
+        }
+        const bypass = sum(row=>row.cart==='noCart' && row.outcome!=='none');
+        check($('#sf-bypass').textContent.startsWith(num(bypass)+' shoppers'), 'Direct purchases');
+        check(counts.purchase+counts.lost+bypass===counts.views,'All shoppers accounted for');
+    }
+    change(selector,'');
+    return selector.options.length+' category selections';
+    """)
 
 
 def department_prices(page):
@@ -461,7 +487,7 @@ def check(url=None):
                 page.wait_for_selector('html[data-ready=true]',timeout=8000)
                 main_figures(page)
             run(label+' hydration',ready)
-            for test in (sales, journey, journey_layout, journey_interactions,
+            for test in (sales, shopping_funnel, journey, journey_layout, journey_interactions,
                          journey_downloads, department_prices):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()

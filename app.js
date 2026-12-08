@@ -83,12 +83,38 @@
     b.append(el("span","",label),rail,el("strong","",value));return b;
   }
 
+  function renderShoppingFunnel() {
+    const {root} = window.journeyTree(data.journey, byId("overview-category").value);
+    const [sameCart, otherCart, noCart] = root.children;
+    const carts = sameCart.count + otherCart.count;
+    const cartLost = sameCart.outcomes.noPurchase + otherCart.outcomes.noPurchase;
+    const purchases = carts - cartLost;
+    const direct = noCart.count - noCart.outcomes.noPurchase;
+    const lost = root.outcomes.noPurchase;
+    const metrics = {
+      "sf-views":count(root.count),
+      "sf-cart":count(carts),
+      "sf-cart-rate":percent(carts, root.count)+" of first viewers",
+      "sf-purchase":count(purchases),
+      "sf-purchase-rate":percent(purchases, carts)+" of shoppers who carted",
+      "sf-lost":count(lost),
+      "sf-no-cart":count(noCart.outcomes.noPurchase),
+      "sf-cart-lost":count(cartLost),
+      "sf-bypass":count(direct)+" shoppers purchased without a preceding cart ("+percent(direct,root.count)+" of first viewers)."
+    };
+    for (const [id,value] of Object.entries(metrics)) byId(id).textContent = value;
+  }
+
+  const firstViewCategories = [...new Set(data.journey.rows.map(row=>row.category))].sort();
+  options("overview-category",["", ...firstViewCategories],category=>category ? display(category) : "All categories","");
+  byId("overview-category").onchange=renderShoppingFunnel;
   byId("sales-cat").onchange=()=>{activeMonth=null;renderSales()};
   byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   options("sales-cat",["All",...categories],display,"All");
   document.querySelectorAll("button:disabled, select:disabled").forEach(e=>e.disabled=false);
   renderSales();
+  renderShoppingFunnel();
   window.renderJourneyFlow(data.journey);
   window.renderDepartmentPrices(data.departmentPrices);
   document.documentElement.dataset.ready="true";
