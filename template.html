@@ -33,11 +33,11 @@
 <figure class="figure" id="shopping-funnel"><figcaption><span class="figure-num">Figure 2</span><h3>From first view to purchase</h3></figcaption>
 <div class="filters"><label>First-view category<select id="overview-category"></select></label><div class="switch" role="group" aria-label="Funnel display"><button id="sf-view-funnel" type="button" aria-pressed="true">Funnel</button><button id="sf-view-sankey" type="button" aria-pressed="false">Sankey</button></div></div>
 <div id="sf-funnel-panel">
-<p class="scope">Seven days after the first recorded view · Counts and rates show how many shoppers reached each stage.</p>
+<p class="scope">Seven days after the first recorded product view.</p>
 <div class="sf-diagram" aria-live="polite">
   <ol class="sf-stages">
-    <li><span class="sf-stage">Views</span><strong id="sf-views"></strong><small>Shoppers with a qualifying first view</small><span class="sf-stage-drop"><b id="sf-view-drop"></b> dropped off before cart</span></li>
-    <li><span class="sf-stage">Cart</span><strong id="sf-cart"></strong><small id="sf-cart-rate"></small><span class="sf-stage-drop"><b id="sf-after-cart-drop"></b> dropped off after cart</span></li>
+    <li><span class="sf-stage">Views</span><strong id="sf-views"></strong><small>Qualifying first viewers</small><span class="sf-stage-drop"><b id="sf-view-drop"></b> without a cart or purchase</span></li>
+    <li><span class="sf-stage">Cart before purchase</span><strong id="sf-cart"></strong><small id="sf-cart-rate"></small><span class="sf-stage-drop"><b id="sf-after-cart-drop"></b> carted without buying</span></li>
     <li><span class="sf-stage">Purchase after cart</span><strong id="sf-purchase"></strong><small id="sf-purchase-rate"></small></li>
   </ol>
   <svg class="sf-branches" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
@@ -47,7 +47,7 @@
     <span class="sf-stage">No purchase in 7 days</span><strong id="sf-lost"></strong>
     <small id="sf-lost-rate"></small>
     <div class="sf-drop-bar" id="sf-drop-bar" aria-hidden="true"><span></span></div>
-    <dl><div><dt>Before cart</dt><dd id="sf-no-cart"></dd></div><div><dt>After cart</dt><dd id="sf-cart-lost"></dd></div></dl>
+    <div class="sf-drop-key"><span>No cart</span><span>After cart</span></div>
   </aside>
 </div>
 <p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>

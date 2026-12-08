@@ -67,8 +67,8 @@ def shopping_funnel(page):
             views:sum(()=>true), cart:sum(row=>row.cart!=='noCart'),
             purchase:sum(row=>row.cart!=='noCart' && row.outcome!=='none'),
             lost:sum(row=>row.outcome==='none'),
-            'no-cart':sum(row=>row.cart==='noCart' && row.outcome==='none'),
-            'cart-lost':sum(row=>row.cart!=='noCart' && row.outcome==='none')
+            'view-drop':sum(row=>row.cart==='noCart' && row.outcome==='none'),
+            'after-cart-drop':sum(row=>row.cart!=='noCart' && row.outcome==='none')
         };
         for (const [id,n] of Object.entries(counts)) {
             check($('#sf-'+id).textContent===num(n),category.text+' '+id);
