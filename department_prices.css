@@ -47,11 +47,15 @@
 .dp-tooltip {
   position: absolute; top: 8px; z-index: 4;
   width: max-content; max-width: min(22rem, calc(100% - 8px));
-  max-height: min(22rem, 65vh); overflow-y: auto; overscroll-behavior: contain;
+  pointer-events: none;
   padding: 10px 13px; background: #fff; color: #171717;
   border: 1px solid #cbd5e1; border-radius: 7px;
   box-shadow: 0 4px 15px rgb(20 38 70 / 15%);
   font-size: .875rem; font-variant-numeric: tabular-nums;
+}
+.dp-tooltip-docked {
+  position: static; width: auto; max-width: none; margin: 4px 0 8px;
+  pointer-events: auto; box-shadow: none;
 }
 .dp-tooltip ul { padding: 0; margin: 4px 0 0; list-style: none; }
 .dp-tooltip li { display: grid; gap: 0; padding: 4px 0; }

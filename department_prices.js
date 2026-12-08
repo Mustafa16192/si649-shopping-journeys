@@ -46,7 +46,9 @@ window.renderDepartmentPrices = function (rows) {
   plot.addEventListener("focusout", event => {
     if (!plot.contains(event.relatedTarget)) hideTooltip();
   });
-  scroller.addEventListener("scroll", hideTooltip, {passive:true});
+  scroller.addEventListener("scroll", () => {
+    if (!tooltip.classList.contains("dp-tooltip-docked")) hideTooltip();
+  }, {passive:true});
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") hideTooltip();
   });
@@ -140,7 +142,7 @@ window.renderDepartmentPrices = function (rows) {
 
     const buttons = [];
     let tooltipBand;
-    function showTooltip(band, target) {
+    function showTooltip(band, target, pointer) {
       if (tooltip.hidden || tooltipBand !== band) {
         tooltipBand = band;
         const heading = document.createElement("strong");
@@ -161,11 +163,21 @@ window.renderDepartmentPrices = function (rows) {
         tooltip.hidden = false;
       }
       const bounds = plot.getBoundingClientRect();
+      const docked = bounds.width < 530 || labels.length > 4 ||
+        pointer?.pointerType === "touch" || window.matchMedia("(hover: none)").matches;
+      tooltip.classList.toggle("dp-tooltip-docked",docked);
+      if (docked) return;
+
       const anchor = target.getBoundingClientRect();
       const width = tooltip.offsetWidth;
-      const center = (anchor.left + anchor.right)/2 - bounds.left;
-      const side = center + width + 18 <= bounds.width ? center + 16 : center - width - 16;
-      tooltip.style.left = Math.max(4, Math.min(side,bounds.width-width-4)) + "px";
+      const height = tooltip.offsetHeight;
+      const cursorX = pointer?.clientX ?? (anchor.left + anchor.right)/2;
+      const cursorY = pointer?.clientY ?? anchor.top + anchor.height/2;
+      const side = cursorX + width + 14 < bounds.right ? cursorX + 12 : cursorX - width - 12;
+      const minY = Math.max(bounds.top + 4,4);
+      const maxY = Math.max(minY,Math.min(bounds.bottom,window.innerHeight)-height-4);
+      tooltip.style.left = Math.max(4,Math.min(side-bounds.left,bounds.width-width-4))+"px";
+      tooltip.style.top = Math.max(minY,Math.min(cursorY-height-12,maxY))-bounds.top+"px";
     }
 
     function selectBand(band) {
@@ -183,19 +195,20 @@ window.renderDepartmentPrices = function (rows) {
       const hitRight = Math.min(676,x(band)+step/2);
       const target = svg(button,"rect",{x:hitLeft,y:top-4,width:hitRight-hitLeft,height:253,rx:5,class:"dp-target"});
       svg(button,"text",{x:x(band),y:262,"text-anchor":"middle"},label);
-      function activate() {
+      function activate(event) {
         selectBand(band);
-        showTooltip(band,target);
+        const pointer = event.type === "click" && event.detail ? event : undefined;
+        showTooltip(band,target,pointer);
       }
       button.addEventListener("pointermove",event => {
-        if (event.pointerType !== "touch") showTooltip(band,target);
+        if (event.pointerType !== "touch") showTooltip(band,target,event);
       });
       button.addEventListener("focus",activate);
       button.addEventListener("click",activate);
       button.addEventListener("keydown",event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          activate();
+          activate(event);
         }
       });
     });
