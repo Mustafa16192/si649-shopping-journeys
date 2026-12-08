@@ -29,7 +29,7 @@
     byId("sales-orders").textContent=count(total.orders);
     byId("monthly-sales").setAttribute("aria-pressed",String(monthly));
     byId("compare-sales").setAttribute("aria-pressed",String(!monthly));
-    byId("sales-scope").textContent=monthly ? display(cat)+" · Monthly purchase value · Vertical scale fits the selected scope." :
+    byId("sales-scope").textContent=monthly ? display(cat)+" · October 2019 to April 2020" :
       "Storewide ranking across seven months. The totals above apply to "+display(cat).toLowerCase()+".";
     host.replaceChildren();
     const rows=monthly ? months.map(({month})=>({label:monthLabel(month),...salesRow(cat,month)})) :
@@ -61,7 +61,8 @@
         button.onclick=()=>{activeMonth=i;renderSales();host.querySelectorAll("button")[i].focus({preventScroll:true})};
         const tick=el("span","trend-month",(i===0 || r.label.startsWith("Jan")) ? r.label : r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
       });
-      host.append(plot);
+      host.append(el("div","sales-value-axis","Total purchase value (recorded price units)"),
+        plot,el("div","sales-month-axis","Month of purchase"));
       const r=activeMonth===null ? rows.find(r=>r.sales===max) : rows[activeMonth];
       const mostSessions=rows.reduce((a,b)=>a.orders>=b.orders ? a : b);
       const note=(activeMonth===null?"Highest recorded purchase value · ":"")+r.label+" · "+money(r.sales)+" price units · "+count(r.orders)+" purchasing sessions.";
@@ -69,6 +70,9 @@
         ? note+" Purchasing sessions peaked in "+mostSessions.label+" ("+count(mostSessions.orders)+")."
         : note;
     } else {
+      const headings=el("div","sales-ranking-headings");
+      headings.append(el("span","","Department"),el("span","","Total purchase value (recorded price units)"));
+      host.append(headings);
       for(const r of rows){
         const b=bar(r.label,short(r.sales),r.sales/max,r.label+" · "+money(r.sales)+" recorded price units");
         b.setAttribute("aria-pressed",String(r.cat===cat));

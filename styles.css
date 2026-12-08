@@ -257,6 +257,11 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .sales-totals{display:flex;justify-content:space-between;gap:.5rem;border-block:1px solid var(--rule);padding:16px 0;margin:0 0 18px;color:var(--muted)}
 .sales-totals div:last-child{text-align:right}
 .sales-totals strong{display:block;color:var(--ink);font:550 clamp(17px,3.4vw,39px)/1.25 var(--serif);font-variant-numeric:tabular-nums}
+.sales-value-axis,.sales-month-axis,.sales-ranking-headings {font-size:.9rem;font-weight:600;color:var(--ink)}
+.sales-value-axis {margin:14px 0 0}
+.sales-month-axis {margin:0 17px 14px 52px;text-align:center}
+.sales-ranking-headings {display:flex;align-items:end;justify-content:space-between;gap:12px;padding:6px 5px;border-bottom:1px solid var(--rule)}
+.sales-ranking-headings span:last-child {text-align:right}
 .sales-plot {height:clamp(150px,22vw,235px);margin-left:52px}
 .wide-fig{max-width:1040px}
 #timing-table{overflow:auto}
