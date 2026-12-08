@@ -88,27 +88,25 @@
     const body = byId("sf-sankey-paths");
     host.replaceChildren();
     body.replaceChildren();
-    const showDropoffs = byId("sf-show-dropoffs").checked;
+    const showViewOnly = byId("sf-show-view-only").checked;
     const buyers = purchased + direct;
-    const shownViews = showDropoffs ? views : buyers;
-    const shownCarts = showDropoffs ? carts : purchased;
-    const shownBefore = showDropoffs ? before : 0;
-    const shownAfter = showDropoffs ? after : 0;
-    byId("sf-sankey-scope").textContent = showDropoffs
+    const shownBefore = showViewOnly ? before : 0;
+    const shownViews = views - (before - shownBefore);
+    byId("sf-sankey-scope").textContent = showViewOnly
       ? "Band thickness shows how many shoppers followed each path."
-      : count(buyers)+" purchasers shown. The table reports shares of all "+count(views)+" first viewers.";
+      : count(shownViews)+" shoppers shown who carted or purchased. Table shares still use all "+count(views)+" first viewers.";
     const scale = n => shownViews ? 174*n/shownViews : 0;
-    const viewY = showDropoffs ? 112 : 52;
+    const viewY = showViewOnly ? 112 : 94;
     const dropY = 57;
-    const cartY = showDropoffs ? Math.max(232,dropY+scale(before)+38) : 52;
-    const purchaseY = showDropoffs ? Math.max(278,dropY+scale(before+after)+34) : 52;
-    const directY = cartY+scale(shownCarts)+14;
+    const cartY = showViewOnly ? Math.max(232,dropY+scale(before)+38) : viewY;
+    const purchaseY = Math.max(showViewOnly ? 278 : 122,dropY+scale(shownBefore+after)+34);
+    const directY = cartY+scale(carts)+14;
     const viewX = 25, cartX = 350, resultX = 674, nodeWidth = 12;
-    const height = Math.max(showDropoffs ? 339 : 235,directY+scale(direct)+20,purchaseY+scale(buyers)+20);
+    const height = Math.max(showViewOnly ? 339 : 235,directY+scale(direct)+20,purchaseY+scale(buyers)+20);
     const chart = svgNode("svg",{viewBox:"0 0 850 "+height,role:"img",
-      "aria-label":showDropoffs
+      "aria-label":showViewOnly
         ? "Flows from first views to carts, purchases and no purchase within seven days. Exact counts follow in the table."
-        : "Paths taken by shoppers who purchased within seven days. Exact counts follow in the table."});
+        : "Paths taken by shoppers who carted or purchased within seven days. Exact counts follow in the table."});
     host.append(chart);
     function svgText(x,y,label,cls) {
       const text = svgNode("text",{x,y,class:cls});
@@ -116,14 +114,14 @@
       chart.append(text);
     }
     const flows = [
-      {label:"Viewed, never carted, no purchase", count:before, dropoff:true, color:"#c8774d", x1:viewX,x2:resultX,y1:viewY,y2:dropY, via:dropY},
-      {label:"Viewed, then carted", count:shownCarts, color:"#709be2", x1:viewX,x2:cartX,y1:viewY+scale(shownBefore),y2:cartY},
-      {label:"Carted, no purchase", count:after, dropoff:true, color:"#ac4826", x1:cartX,x2:resultX,y1:cartY,y2:dropY+scale(before)},
-      {label:"Purchased after carting", count:purchased, color:"#2453a6", x1:cartX,x2:resultX,y1:cartY+scale(shownAfter),y2:purchaseY},
-      {label:"Purchased without a preceding cart", count:direct, color:"#7352a2", x1:viewX,x2:resultX,y1:viewY+scale(shownBefore+shownCarts),y2:purchaseY+scale(purchased), via:directY}
+      {label:"Viewed, never carted, no purchase", count:before, viewOnly:true, color:"#c8774d", x1:viewX,x2:resultX,y1:viewY,y2:dropY, via:dropY},
+      {label:"Viewed, then carted", count:carts, color:"#709be2", x1:viewX,x2:cartX,y1:viewY+scale(shownBefore),y2:cartY},
+      {label:"Carted, no purchase", count:after, color:"#ac4826", x1:cartX,x2:resultX,y1:cartY,y2:dropY+scale(shownBefore)},
+      {label:"Purchased after carting", count:purchased, color:"#2453a6", x1:cartX,x2:resultX,y1:cartY+scale(after),y2:purchaseY},
+      {label:"Purchased without a preceding cart", count:direct, color:"#7352a2", x1:viewX,x2:resultX,y1:viewY+scale(shownBefore+carts),y2:purchaseY+scale(purchased), via:directY}
     ];
     for (const f of flows) {
-      if (f.dropoff && !showDropoffs) continue;
+      if (f.viewOnly && !showViewOnly) continue;
       if (f.count) {
         const from = f.x1+nodeWidth;
         const width = scale(f.count);
@@ -157,11 +155,11 @@
       row.insertCell().textContent = percent(f.count,views);
     }
     const nodes = [
-      [showDropoffs ? "Views" : "First viewers who bought",shownViews,viewX,viewY,"#234274"],
-      ["Cart",shownCarts,cartX,cartY,"#365f9f"],
+      [showViewOnly ? "Views" : "Viewers shown",shownViews,viewX,viewY,"#234274"],
+      ["Cart",carts,cartX,cartY,"#365f9f"],
       ["Purchase",buyers,resultX,purchaseY,"#214686"]
     ];
-    if (showDropoffs) nodes.push(["No purchase in 7 days",before+after,resultX,dropY,"#a7502d"]);
+    nodes.push([showViewOnly ? "No purchase in 7 days" : "No purchase after cart",shownBefore+after,resultX,dropY,"#a7502d"]);
     for (const [label,n,x,y,color] of nodes) {
       chart.append(svgNode("rect",{x,y,width:nodeWidth,height:scale(n),fill:color,rx:1}));
       const onRight = x === resultX;
@@ -208,12 +206,12 @@
     };
   }
   byId("overview-category").onchange=renderShoppingFunnel;
-  byId("sf-show-dropoffs").onchange=renderShoppingFunnel;
+  byId("sf-show-view-only").onchange=renderShoppingFunnel;
   byId("sales-cat").onchange=()=>{activeMonth=null;renderSales()};
   byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   options("sales-cat",["All",...categories],display,"All");
-  document.querySelectorAll("button:disabled, select:disabled, #sf-show-dropoffs:disabled").forEach(e=>e.disabled=false);
+  document.querySelectorAll("button:disabled, select:disabled, #sf-show-view-only:disabled").forEach(e=>e.disabled=false);
   renderSales();
   renderShoppingFunnel();
   window.renderJourneyFlow(data.journey);

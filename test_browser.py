@@ -79,16 +79,16 @@ def shopping_funnel(page):
     }
     change(selector,'');
     $('#sf-view-sankey').click();
-    const showDropoffs = $('#sf-show-dropoffs');
-    check(!showDropoffs.disabled,'Sankey toggle is enabled after hydration');
+    const showViewOnly = $('#sf-show-view-only');
+    check(!showViewOnly.disabled,'Sankey toggle is enabled after hydration');
     check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths visible');
-    showDropoffs.click();
-    check(all('#sf-sankey-chart .sf-ribbon').length===3,'Purchase paths only');
-    check(!$('#sf-sankey-chart').textContent.includes('No purchase in 7 days'),'No-purchase node hidden');
-    check($('#sf-sankey-scope').textContent.includes('993,068 purchasers shown'),'Purchase-only cohort announced');
-    check(all('#sf-sankey-paths tr').map(row=>row.cells[1].textContent).join('/')==='821,169/821,169/171,899',
-        'Buyer-only link counts');
-    showDropoffs.click();
+    showViewOnly.click();
+    check(all('#sf-sankey-chart .sf-ribbon').length===4,'Only one path hidden');
+    check($('#sf-sankey-chart').textContent.includes('No purchase after cart880,998'),'Post-cart drop-offs still shown');
+    check($('#sf-sankey-scope').textContent.includes('1,874,066 shoppers shown'),'Filtered cohort announced');
+    check(all('#sf-sankey-paths tr').map(row=>row.cells[1].textContent).join('/')==='1,702,167/880,998/821,169/171,899',
+        'Filtered link counts');
+    showViewOnly.click();
     check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths restored');
     $('#sf-view-funnel').click();
     return selector.options.length+' category selections';
