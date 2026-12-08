@@ -31,21 +31,26 @@
 <figure class="figure" id="shopping-funnel"><figcaption><span class="figure-num">Figure 2</span><h3>From first view to purchase</h3></figcaption>
 <div class="filters"><label>First-view category<select id="overview-category"></select></label><div class="switch" role="group" aria-label="Funnel display"><button id="sf-view-funnel" type="button" aria-pressed="false">Funnel</button><button id="sf-view-sankey" type="button" aria-pressed="true">Sankey</button></div></div>
 <div id="sf-funnel-panel" hidden>
-<p class="scope">Seven days after the first recorded product view.</p>
 <div class="sf-diagram" aria-live="polite">
-  <ol class="sf-stages">
-    <li><span class="sf-stage">Views</span><strong id="sf-views"></strong><small>Qualifying first viewers</small><span class="sf-stage-drop"><b id="sf-view-drop"></b> without a cart or purchase</span></li>
-    <li><span class="sf-stage">Cart before purchase</span><strong id="sf-cart"></strong><small id="sf-cart-rate"></small><span class="sf-stage-drop"><b id="sf-after-cart-drop"></b> carted without buying</span></li>
-    <li><span class="sf-stage">Purchase after cart</span><strong id="sf-purchase"></strong><small id="sf-purchase-rate"></small></li>
-  </ol>
-  <svg class="sf-branches" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-1 50 H20 C62 50 30 150 78 150 M-1 150 H100"/>
-  </svg>
+  <div class="sf-progress">
+    <h4>Share of first viewers</h4>
+    <ol class="sf-stages">
+      <li><div class="sf-stage-heading"><span>First view</span><strong id="sf-views"></strong></div>
+        <div class="sf-stage-track" aria-hidden="true"><span id="sf-view-fill"></span></div>
+        <small id="sf-view-rate"></small></li>
+      <li><div class="sf-stage-heading"><span>Cart before purchase</span><strong id="sf-cart"></strong></div>
+        <div class="sf-stage-track" aria-hidden="true"><span id="sf-cart-fill"></span></div>
+        <small id="sf-cart-rate"></small></li>
+      <li><div class="sf-stage-heading"><span>Purchase after cart</span><strong id="sf-purchase"></strong></div>
+        <div class="sf-stage-track" aria-hidden="true"><span id="sf-purchase-fill"></span></div>
+        <small><span id="sf-purchase-view-rate"></span><span aria-hidden="true"> · </span><span id="sf-purchase-rate"></span></small></li>
+    </ol>
+  </div>
   <aside class="sf-drop">
-    <span class="sf-stage">No purchase in 7 days</span><strong id="sf-lost"></strong>
-    <small id="sf-lost-rate"></small>
-    <div class="sf-drop-bar" id="sf-drop-bar" aria-hidden="true"><span></span></div>
-    <div class="sf-drop-key"><span>No cart</span><span>After cart</span></div>
+    <h4>No purchase in seven days</h4>
+    <strong id="sf-lost"></strong><small id="sf-lost-rate"></small>
+    <dl><div><dt>Before cart</dt><dd id="sf-view-drop"></dd></div>
+        <div><dt>After cart</dt><dd id="sf-after-cart-drop"></dd></div></dl>
   </aside>
 </div>
 <p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>

@@ -178,9 +178,11 @@
     const lost = root.outcomes.noPurchase;
     const metrics = {
       "sf-views":count(root.count),
+      "sf-view-rate":percent(root.count,root.count)+" of first viewers",
       "sf-cart":count(carts),
       "sf-cart-rate":percent(carts, root.count)+" of first viewers",
       "sf-purchase":count(purchases),
+      "sf-purchase-view-rate":percent(purchases,root.count)+" of first viewers",
       "sf-purchase-rate":percent(purchases, carts)+" of shoppers who carted",
       "sf-lost":count(lost),
       "sf-lost-rate":percent(lost,root.count)+" of first viewers",
@@ -190,7 +192,9 @@
     };
     for (const [id,value] of Object.entries(metrics)) byId(id).textContent = value;
     renderShoppingSankey(root.count,carts,noCart.outcomes.noPurchase,cartLost,purchases,direct);
-    byId("sf-drop-bar").style.setProperty("--cart-drop-share", lost ? (100*cartLost/lost)+"%" : "0%");
+    for (const [id,value] of [["sf-view-fill", root.count],["sf-cart-fill", carts],["sf-purchase-fill", purchases]]) {
+      byId(id).style.width = (root.count ? 100*value/root.count : 0)+"%";
+    }
   }
 
   const firstViewCategories = [...new Set(data.journey.rows.map(row=>row.category))].sort();
