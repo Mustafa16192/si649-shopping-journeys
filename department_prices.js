@@ -117,7 +117,6 @@ window.renderDepartmentPrices = function (rows) {
       buttons.push(button);
       svg(button,"rect",{x:x(band)-27,y:top-4,width:54,height:253,rx:5,class:"dp-target"});
       svg(button,"text",{x:x(band),y:262,"text-anchor":"middle"},label);
-      button.addEventListener("pointerenter",() => selectBand(band));
       button.addEventListener("focus",() => selectBand(band));
       button.addEventListener("click",() => selectBand(band));
       button.addEventListener("keydown",event => {
