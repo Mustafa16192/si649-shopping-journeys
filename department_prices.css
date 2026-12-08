@@ -29,3 +29,4 @@
 @media print { .price-scroll { overflow: visible; } }
 .dp-value { font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 3px; }
 #department-heatmap button small { color: #17332d; }
+#department-heatmap thead th:not(:first-child) { text-align: center; }

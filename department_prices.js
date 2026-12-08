@@ -74,12 +74,12 @@ window.renderDepartmentPrices = function (rows) {
     const step = (right-left)/(bands.length-1);
     const x = band => left + step * band;
     const y = value => bottom - value * (bottom-top);
+    const highlight = svg(chart,"rect",{y:top,width:44,height:bottom-top,rx:5,class:"dp-highlight"});
     for (const tick of [0,.25,.5,.75,1]) {
       svg(chart,"line",{x1:left,x2:right,y1:y(tick),y2:y(tick),class:"dp-grid"});
       svg(chart,"text",{x:left-11,y:y(tick)+4,"text-anchor":"end"},Math.round(tick*100)+"%");
     }
     svg(chart,"text",{x:(right+left)/2,y:291,"text-anchor":"middle"},"Recorded price of carted item");
-    const highlight = svg(chart,"rect",{y:top,width:44,height:bottom-top,rx:5,class:"dp-highlight"});
 
     series.forEach((entries,i) => {
       let path = "", hasPrevious = false;
