@@ -11,18 +11,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 def render(root=ROOT):
-    files = {"departmentPrices":"department_prices.json","prices":"price_followthrough.json","sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json","brandPairs":"brand_pairs.json"}
+    files = {"departmentPrices":"department_prices.json","sales":"sales.json","journey":"full_flow.json"}
     bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
-    summary = json.loads((root/"eda/data/eda.json").read_text())["summary"]
-    bundle["audience"] = [{key:r[key] for key in ("category","users","buyers")} for r in summary if r["period"] == "All" and r["category"] != "All"]
-    curves = json.loads((root/"eda/data/journeys.json").read_text())["curves"]
-    bundle["timing"] = [r for r in curves if r["period"] == "All"]
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
-    for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js","BRAND_VERSION":"brand_pairs.js"}.items():
+    for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js"}.items():
         values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]
-    for name in ("price_chart", "audience_chart", "department_prices"):
-        for ext,key in (("js","JS"),("css","STYLE")):
-            values[name.upper()+"_"+key] = hashlib.sha256((root/(name+"."+ext)).read_bytes()).hexdigest()[:12]
+    for ext,key in (("js","JS"),("css","STYLE")):
+        values["DEPARTMENT_PRICES_"+key] = hashlib.sha256((root/("department_prices."+ext)).read_bytes()).hexdigest()[:12]
     html = re.sub(r"__([A-Z_]+)__", lambda match: str(values[match.group(1)]), (root / "template.html").read_text())
     with NamedTemporaryFile("w", suffix=".html", dir=root, encoding="utf-8") as temp:
         temp.write(html)

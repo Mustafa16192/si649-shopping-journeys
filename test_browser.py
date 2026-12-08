@@ -42,16 +42,10 @@ def exercise(page, source, script):
     return page.evaluate("data => {" + HELPERS + script + "}", source)
 
 
-def show_appendix(page, show=True):
-    appendix = page.locator('details#more-analyses')
-    if appendix.evaluate('el=>el.open') != show:
-        appendix.locator(':scope > summary').click()
-
-
 def main_figures(page):
     hosts = ['#sales-chart', '#journey-flow', '#department-heatmap', '#department-comparison']
     actual = page.locator('figure').evaluate_all("""
-        figures=>figures.filter(f=>!f.closest('#more-analyses')).map(f=>[
+        figures=>figures.map(f=>[
           f.querySelector('.figure-num')?.textContent.trim(),
           [...f.querySelectorAll('[id]')].map(el=>'#'+el.id)
         ])
@@ -59,10 +53,7 @@ def main_figures(page):
     assert len(actual) == len(hosts), actual
     for i, ((number, ids), host) in enumerate(zip(actual, hosts), 1):
         assert number == f'Figure {i}' and host in ids, (number, ids, host)
-    appendix = page.locator('details#more-analyses')
-    assert not appendix.evaluate('el=>el.open'), 'Additional analyses must start collapsed'
-    for selector in ('#audience-chart', '#price-chart', '#brand-pairs', '#timing-chart'):
-        assert appendix.locator(selector).count() == 1, selector
+    assert page.locator('#more-analyses').count() == 0
 
 
 def department_prices(page):
@@ -128,92 +119,6 @@ def sales(page):
     $('#monthly-sales').click();
     all('#sales-chart button')[0].click();
     check($('#sales-note').textContent.includes('Oct 2019'),'month label');
-    """)
-
-
-def audience(page):
-    atlas = load('eda/data/eda.json')['summary']
-    rows = [r for r in atlas if r['period']=='All' and r['category']!='All']
-    return exercise(page, {'rows':rows, 'paths':load('data/full_flow.json')['rows']}, """
-    const select=$('#audience-category'), tree=$('#tree-category'), month=$('#tree-month');
-    const pct=n=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(n);
-    sameOptions(select,['',...data.rows.map(r=>r.category)]);
-    check(select.value==='' && tree.value==='','default audience');
-    const marks=all('#audience-chart .aud-mark'), table=all('#audience-chart tbody tr');
-    check(marks.length===data.rows.length && table.length===marks.length,'mark/table coverage');
-    for(const r of data.rows){
-      const mark=marks.find(el=>el.dataset.category===r.category);
-      const name=Array.from(select.options).find(o=>o.value===r.category).text;
-      const tr=table.find(tr=>tr.cells[0].textContent===name);
-      check(tr && Array.from(tr.cells,td=>td.textContent).join('|')===
-            [name,num(r.users),num(r.buyers),pct(r.buyers/r.users)].join('|'),r.category+' audience counts');
-      change(month,'2019-10');
-      mark.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-      const n=data.paths.filter(p=>p.category===r.category).reduce((a,p)=>a+p.n,0);
-      check(select.value===r.category && tree.value===r.category && month.value==='' &&
-            $('#journey-flow [data-node="view"] .jt-count').textContent===num(n),r.category+' linked tree');
-      check(mark.getAttribute('aria-pressed')==='true' &&
-            $('#audience-chart [role=status]').textContent.includes(pct(r.buyers/r.users)),r.category+' selection');
-    }
-    change(select,'');
-    check(tree.value==='' && marks.every(m=>m.getAttribute('aria-pressed')==='false'),'reset linked audience');
-    return marks.length;
-    """)
-
-
-def price_rows():
-    rows = load('data/price_followthrough.json')
-    by_category = {}
-    for row in rows:
-        bins = by_category.setdefault(row['category'], {})
-        assert row['band'] not in bins, (row['category'], row['band'])
-        assert isinstance(row['shoppers'], int) and isinstance(row['buyers'], int)
-        assert 0 <= row['buyers'] <= row['shoppers']
-        bins[row['band']] = row
-    for category, bins in by_category.items():
-        assert set(bins) == set(range(6)), category
-    assert 'electronics.smartphone' in by_category
-    return by_category
-
-
-def price(page):
-    groups = price_rows()
-    selector = page.locator('#price-category')
-    assert selector.input_value()=='electronics.smartphone'
-    return exercise(page,groups,"""
-    const select=$('#price-category'), categories=Object.keys(data);
-    sameOptions(select,categories);
-    const pct=n=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(n);
-    let tested=0;
-    for(const c of categories){
-      change(select,c);
-      const bands=Object.values(data[c]), marks=all('#price-chart .pc-band');
-      const rows=all('#price-table tbody tr');
-      check(marks.length===6 && rows.length===6,c+' six intervals');
-      const shoppers=bands.reduce((n,r)=>n+r.shoppers,0), buyers=bands.reduce((n,r)=>n+r.buyers,0);
-      const avg=$('#price-chart .pc-average'), legend=$('#price-chart .pc-legend').textContent;
-      check(shoppers ? avg && legend.endsWith(': '+pct(buyers/shoppers)) :
-                       !avg && legend.toLowerCase().includes('unavailable'),c+' weighted baseline');
-      let weightedY=0;
-      bands.forEach((r,i)=>{
-        const mark=marks[i], cells=Array.from(rows[i].cells,td=>td.textContent);
-        const rate=r.shoppers?pct(r.buyers/r.shoppers):'Unavailable';
-        check(cells.slice(1).join('|')===[num(r.shoppers),num(r.buyers),rate].join('|'),c+' table '+i);
-        check(Number(mark.dataset.band)===r.band && mark.querySelector('.pc-band-label').textContent===cells[0],c+' interval');
-        const dot=mark.querySelector('circle');
-        check(!!dot===!!r.shoppers,c+' zero-denominator mark');
-        if(dot) weightedY+=Number(dot.getAttribute('cy'))*r.shoppers;
-        mark.dispatchEvent(new MouseEvent('click',{bubbles:true}));
-        const note=$('#price-detail').textContent;
-        check(mark.getAttribute('aria-pressed')==='true' && note.includes(cells[0]) &&
-              note.includes(r.shoppers ? num(r.buyers)+' of '+num(r.shoppers)+' shoppers bought ('+rate+')' :
-                            '0 shoppers and 0 buyers'),c+' detail '+i);
-        tested++;
-      });
-      if(shoppers) check(Math.abs(Number(avg.getAttribute('y1'))-weightedY/shoppers)<1e-7,c+' weighted line position');
-    }
-    change(select,'electronics.smartphone');
-    return categories.length+' subcategories, '+tested+' bands';
     """)
 
 
@@ -419,180 +324,6 @@ def journey_layout(page):
     return '960, 1280, 1440 px'
 
 
-def brand_pairs(page):
-    """Check the category-and-brand supplement against its exported ranks."""
-    data = load('data/brand_pairs.json')
-    assert data['baskets'] == next(r['orders'] for r in load('data/sales.json')
-                                   if r['cat'] == r['month'] == 'All')
-    for mode in ('candidatePairs', 'crossPairs', 'pairs'):
-        assert set(data[mode]) == {'All', *data['categories']}
-        for category, rows in data[mode].items():
-            seen = set()
-            assert [p['baskets'] for p in rows] == sorted((p['baskets'] for p in rows), reverse=True)
-            for pair in rows:
-                a, b = (data['products'][pair[k]] for k in ('a','b'))
-                key = frozenset((pair['a'], pair['b']))
-                assert len(key) == 2 and key not in seen
-                seen.add(key)
-                assert (a['category'], a['brand']) != (b['category'], b['brand'])
-                assert category == 'All' or category in (a['department'], b['department'])
-                assert mode == 'pairs' or a['category'] != b['category']
-                assert 2 <= pair['shoppers'] <= pair['baskets'] <= min(a['baskets'], b['baskets'])
-    # Every storewide top-20 candidate must also rank in a member department's top 20.
-    # Merging those shortlists checks the default ranking independently of its UI.
-    def rank(pair):
-        return -pair['baskets'], -pair['shoppers'], int(pair['a']), int(pair['b'])
-
-    def above_baseline(pair):
-        margins = data['products']
-        return pair['baskets'] * data['baskets'] > margins[pair['a']]['baskets'] * margins[pair['b']]['baskets']
-
-    shortlist = data['candidatePairs']
-    departmental = {}
-    backfilled = False
-    for scope, candidates in shortlist.items():
-        cross = data['crossPairs'][scope]
-        eligible_prefix = [pair for pair in cross if above_baseline(pair)]
-        assert len(candidates) <= 20 and all(above_baseline(p) for p in candidates), scope
-        assert candidates == sorted(candidates, key=rank), scope
-        assert candidates[:len(eligible_prefix)] == eligible_prefix, scope
-        if len(cross) < 20:
-            assert candidates == eligible_prefix, scope
-        if len(candidates) > len(eligible_prefix):
-            backfilled = True
-        if scope != 'All':
-            departmental.update({(p['a'], p['b']): p for p in candidates})
-    assert backfilled, 'Seven-month fixture must include candidates beyond the cross-category top 20'
-    assert shortlist['All'] == sorted(departmental.values(), key=rank)[:20]
-    return check_brand_controls(page, data)
-
-
-def check_brand_controls(page, data):
-    show_appendix(page)
-    host = page.locator('#brand-pairs')
-    assert host.is_visible() and not page.locator('#product-pairs select').is_visible()
-    assert host.locator('select').nth(0).input_value() == 'All'
-    assert host.locator('select').nth(1).input_value() == 'candidatePairs'
-    return exercise(page, data, """
-    const root = $('#brand-pairs');
-    const [cat,mode] = root.querySelectorAll('select');
-    const rows = () => Array.from(root.querySelectorAll('.bp-row'));
-    const more = root.querySelector('.bp-more');
-    const names = v => v[0].toUpperCase()+v.slice(1).replaceAll('_',' ');
-    const label = p => names(p.category.split('.').pop())+' · '+names(p.brand);
-    const pct = n => new Intl.NumberFormat('en-US',{style:'percent',maximumSignificantDigits:3}).format(n);
-    const lift = n => new Intl.NumberFormat('en-US',{maximumSignificantDigits:3}).format(n);
-    sameOptions(cat,['All',...data.categories]); sameOptions(mode,['candidatePairs','crossPairs','pairs']);
-    check(mode.options[0].value==='candidatePairs','candidate shortlist must be first');
-    check(rows()[0].querySelector('.bp-count').textContent===num(data.candidatePairs.All[0].baskets),
-          'initial storewide candidate count');
-    let verified=0;
-    for(const key of ['candidatePairs','crossPairs','pairs']){
-      change(mode,key);
-      for(const c of ['All',...data.categories]){
-        change(cat,c);
-        const expected=data[key][c];
-        const where=c+'/'+key;
-        check(rows().length===Math.min(5,expected.length),where+' initial count');
-        check(more.hidden===(expected.length<=5),where+' expand availability');
-        if(!expected.length){
-          check(root.textContent.includes('No qualifying pairs'),where+' empty');
-          continue;
-        }
-        check(rows()[0].getAttribute('aria-expanded')==='true',where+' initial selection');
-        if(!more.hidden) more.click();
-        check(rows().length===expected.length,where+' expanded count');
-        expected.forEach((p,i)=>{
-          let a=data.products[p.a], b=data.products[p.b];
-          if(c!=='All' && a.department!==c) [a,b]=[b,a];
-          let button=rows()[i];
-          check(button.querySelector('.bp-count').textContent===num(p.baskets),where+' row count');
-          check(button.querySelector('.bp-products').textContent===label(a)+' + '+label(b),where+' row label');
-          if(button.getAttribute('aria-expanded')!=='true') button.click();
-          button=rows()[i];
-          const panel=root.querySelector('.bp-detail');
-          check(panel && panel.id===button.getAttribute('aria-controls'),where+' selected detail');
-          const conditional=p.baskets/a.baskets, baseline=b.baskets/data.baskets;
-          for(const value of [num(p.baskets)+' shared sessions across '+num(p.shoppers)+' distinct shoppers',
-              pct(conditional)+' of '+num(a.baskets)+' sessions',pct(baseline)+' of all '+num(data.baskets),
-              '('+num(b.baskets)+' sessions)',lift(conditional/baseline)+'×',a.category+' · '+a.brand+' + '+b.category+' · '+b.brand]){
-            check(panel.textContent.includes(value),where+' missing '+value);
-          }
-          button.click();
-          check(!root.querySelector('.bp-detail'),where+' collapse');
-          verified++;
-        });
-        if(!more.hidden){
-          more.click();
-          check(rows().length===5 && more.getAttribute('aria-expanded')==='false',where+' restore top five');
-        }
-      }
-    }
-    return verified;
-    """)
-
-
-def open_sku_details(page):
-    show_appendix(page)
-    disclosure = page.locator('#product-pairs').locator('xpath=ancestor::details[1]')
-    if disclosure.get_attribute('open') is None:
-        disclosure.locator('summary').first.click()
-    assert page.locator('#product-pairs').is_visible()
-
-
-def pairs(page):
-    open_sku_details(page)
-    return exercise(page, load('data/product_pairs.json'), """
-    const cat=$('#product-pairs select'), categories=['All',...data.categories];
-    const pct=n=>new Intl.NumberFormat('en-US',{style:'percent',maximumSignificantDigits:3}).format(n);
-    sameOptions(cat,categories);
-    let count=0;
-    for(const c of categories){
-      change(cat,c);
-      const buttons=all('#product-pairs button'), rows=data.pairs[c]||[];
-      check(buttons.length===rows.length,'pair count '+c);
-      if(!rows.length) check($('#product-pairs [aria-live]').textContent.includes('No product pair'),c+' empty');
-      rows.forEach((p,i)=>{
-        let a=p.a,b=p.b;
-        if(c!=='All' && data.products[a].department!==c) [a,b]=[b,a];
-        check(a!==b && (c==='All'||data.products[a].department===c) && p.shoppers>=2 && p.baskets>=p.shoppers,'pair eligibility '+c);
-        check(i===0 || rows[i-1].baskets>=p.baskets,'frequency order '+c);
-        buttons[i].click(); count++;
-        const detail=$('#product-pairs [aria-live]').textContent;
-        for(const value of ['#'+a,'#'+b,num(p.baskets)+' shared baskets',num(p.shoppers)+' distinct shoppers',
-             pct(p.baskets/data.products[a].baskets)+' also contained',pct(data.products[b].baskets/data.baskets)+' contained']){
-          check(detail.includes(value),c+' missing '+value);
-        }
-        check(buttons[i].getAttribute('aria-pressed')==='true','selected pair');
-      });
-    }
-    return count;
-    """)
-
-
-def timing(page):
-    show_appendix(page)
-    source = [r for r in load('eda/data/journeys.json')['curves'] if r['period']=='All']
-    return exercise(page, source, """
-    const cat=$('#timing-cat'), cutoff=$('#cutoff'), times=[3600,86400,172800,259200,345600,432000,518400,604800];
-    const cats=[...new Set(data.map(r=>r.category))]; sameOptions(cat,cats); sameOptions(cutoff,times);
-    let count=0;
-    for(const c of cats){
-      change(cat,c);
-      times.forEach((s,i)=>{
-        change(cutoff,s);
-        const r=data.find(r=>r.category===c && r.seconds===s), note=$('#timing-note').textContent;
-        check(note.includes(num(r.buyersBy)+' of '+num(r.buyers)) && note.includes(num(r.buyers-r.buyersBy)+' ('),c+' '+s);
-        const buttons=all('#timing-chart button');
-        check(buttons.length===8 && buttons[i].getAttribute('aria-pressed')==='true','active cutoff');
-        buttons[(i+1)%8].click(); check(cutoff.value===String(times[(i+1)%8]),'linked cutoff');
-        count++;
-      });
-    }
-    return count;
-    """)
-
-
 class QuietHandler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
@@ -611,8 +342,7 @@ def local_server():
 
 
 def enhanced_controls(page):
-    show_appendix(page)
-    native_ids = ('sales-cat','audience-category','tree-category','tree-month','tree-trace','price-category')
+    native_ids = ('sales-cat','tree-category','tree-month','tree-trace','price-departments')
 
     def host(key):
         return page.locator(f'.viz-select-host[data-native-id="{key}"]')
@@ -636,6 +366,8 @@ def enhanced_controls(page):
         else:
             option.click()
         expect(native).to_have_value(value)
+        if key == 'price-departments':
+            combo.press('Escape')
         expect(combo).to_have_attribute('aria-expanded','false')
         expect(host(key)).to_contain_text(label)
 
@@ -658,11 +390,6 @@ def enhanced_controls(page):
         choose('tree-month','2019-11',keyboard=True)
         choose('tree-trace','otherCart__again',keyboard=True)
         expect(page.locator('.jt-card[data-node=otherCart__again]')).to_have_attribute('aria-pressed','true')
-        choose('audience-category','furniture',keyboard=True)
-        expect(page.locator('#tree-category')).to_have_value('furniture')
-        expect(page.locator('#tree-month')).to_have_value('')
-        expect(host('tree-category')).to_contain_text('Furniture')
-        expect(host('tree-month')).to_contain_text('All months')
         # A tree card writes directly to the native trace selector.
         page.locator('.jt-card[data-node=sameCart]').click()
         expect(page.locator('#tree-trace')).to_have_value('sameCart')
@@ -673,11 +400,10 @@ def enhanced_controls(page):
         basis.get_by_text('All views',exact=True).click()
         expect(page.locator('#tree-all')).to_have_attribute('aria-pressed','true')
         basis.get_by_text('Parent step',exact=True).click()
-        choose('price-category','accessories.bag',keyboard=True)
-        expect(page.locator('#price-detail')).to_contain_text('Bag')
+        choose('price-departments','electronics',keyboard=True)
+        expect(page.locator('#department-legend')).to_have_text('Electronics')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
         page.reload()
-        show_appendix(page)
         expect(host('sales-cat').get_by_role('combobox')).to_be_visible()
     return 'desktop and mobile, searchable pointer and keyboard controls'
 
@@ -700,12 +426,12 @@ def native_fallback(browser, target, offline):
         page.wait_for_selector('html[data-ready=true]')
         assert offline or blocked, 'Expected the local enhancement asset to be requested'
         assert page.locator('.viz-select-host,.viz-segment-host').count()==0
-        show_appendix(page)
-        selector=page.locator('#audience-category')
+        selector=page.locator('#tree-category')
         expect(selector).to_be_visible()
         selector.select_option('electronics')
         expect(page.locator('#tree-category')).to_have_value('electronics')
-        expect(page.locator('#price-category')).to_have_value('electronics.smartphone')
+        page.locator('#price-departments').select_option(['electronics','furniture'])
+        expect(page.locator('#department-comparison path[data-series]')).to_have_count(2)
         page.locator('#sales-cat').select_option('electronics')
         return 'native multichart selection works'
     finally:
@@ -735,8 +461,8 @@ def check(url=None):
                 page.wait_for_selector('html[data-ready=true]',timeout=8000)
                 main_figures(page)
             run(label+' hydration',ready)
-            for test in (sales, audience, journey, journey_layout, journey_interactions,
-                         journey_downloads, price, department_prices, brand_pairs, pairs, timing):
+            for test in (sales, journey, journey_layout, journey_interactions,
+                         journey_downloads, department_prices):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
             run(label+' Ant Design controls',lambda: enhanced_controls(page))
@@ -776,15 +502,6 @@ def check(url=None):
                                 if combo.get_attribute('aria-expanded')=='true':
                                     page.locator('#price-comparison h3').click()
                     run(f'{label} searchable menu layout and axe {width}', search_menu_audit)
-                    def expanded():
-                        open_sku_details(page)
-                        try:
-                            run(f'{label} expanded SKU layout {width}', lambda: layout(width))
-                            run(f'{label} expanded SKU axe {width}', audit)
-                        finally:
-                            page.locator('#product-pairs').locator('xpath=ancestor::details[1]/summary').click()
-                            show_appendix(page, False)
-                    run(f'{label} SKU disclosure {width}',expanded)
             if errors:
                 failures.append(f'{label} browser errors: {errors}')
             context.close()
@@ -795,18 +512,10 @@ def check(url=None):
                 assert page.locator('#sales-value').text_content()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
                 main_figures(page)
                 assert page.locator('.viz-select-host').count()==0
-                show_appendix(page)
                 assert page.locator('#sales-cat').is_visible()
-                assert page.locator('#audience-chart .aud-mark').count()==14
-                assert page.locator('#price-category').input_value()=='electronics.smartphone'
-                assert page.locator('#price-table tbody tr').count()==6
-                assert page.locator('#brand-pairs .bp-row').first.is_visible()
-                assert page.locator('#brand-pairs .bp-detail').is_visible()
-                assert not page.locator('#product-pairs select').is_visible()
-                open_sku_details(page)
-                for selector in ('#journey-flow .jt-card[data-node="view"]','#product-pairs button','#timing-chart button'):
-                    assert page.locator(selector).count(),selector
-                assert '789,078' in page.locator('#timing-note').inner_text()
+                assert page.locator('#department-legend').text_content()=='All departments'
+                assert page.locator('#department-price-table tbody tr').count()==6
+                assert page.locator('#journey-flow .jt-card[data-node="view"]').count()==1
                 assert page.locator('figure select:enabled, figure button:enabled').count()==0
             run(label+' no-JS fallback',fallback)
             static.close()

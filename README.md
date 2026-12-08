@@ -18,17 +18,7 @@ Team 13’s SI 649 article follows shopping activity at one online store from Oc
 
 Follow the first cart before purchase, any further cart addition before purchase, and the observed purchase outcome. A purchase without an earlier cart remains visible. The seven-month extract contains three observed first-cart branches. The no-preceding-cart branch connects directly to its outcomes. Each outcome card checks every purchase in the window: a shopper who bought the viewed SKU and another SKU counts under the viewed SKU. “No purchase” refers to the seven-day window. [Journey renderer](journey_flow.js)
 
-**Supplement: cross-selling.** The primary ranking counts pairs of distinct product-category and brand combinations within the same purchasing session. The department selector includes a pair when either member matches. The default cross-sell shortlist requires different product categories, above-baseline co-purchase rates, and at least two distinct shoppers. The other modes show frequent cross-category pairs or all frequent pairs. Compare how often B appears alongside A with how often B appears across all purchasing sessions. Frequency and lift describe observed associations. A recommendation experiment can test whether showing B increases joint sales. [Brand and category export](export_brand_pairs.py)
-
-**Individual SKU pairs.** A basket is one identified shopper/session pair with a purchase, across the entire extract. Each SKU counts once per basket, even if its purchase event repeats. The filter includes pairs with either member in the chosen category, so cross-category pairs remain visible. The chart ranks up to 20 distinct pairs by joint basket count, requires at least two distinct shoppers, and breaks count ties by shopper count and then SKU IDs. Product labels use the source category, brand when available, and product ID. [Pair export](export_product_pairs.py) · [Pair renderer](product_pairs.js)
-
-Select a pair to compare two rates. For products A and B, the conditional rate is **baskets with both / baskets with A**. The baseline is **baskets with B / all 5,449,934 purchase sessions**, including single-product sessions. Selecting a category changes eligible pairs and can orient A to that category. The baseline stays storewide. The atlas also contains a separate [category-pair study](eda/baskets.html).
-
-**Supplement: time to purchase.** The storewide curve starts each shopper’s clock at their first observed view anywhere. A department selection starts a new clock at that shopper’s first observed view in the department and looks for a purchase in the same department. A shopper may qualify in multiple departments. The denominator contains only shoppers with full follow-up who purchased within seven days in the selected scope. The curve divides buyers who had purchased by each cutoff by those seven-day buyers. For example, the storewide 24-hour cutoff captures 789,078 buyers and misses 206,629 who bought later that week. Elapsed time includes time away from the site. [Timing analysis](eda/scripts/journeys.py)
-
 **3. Heatmap and 4. Price comparison.** Both charts count the first recorded cart addition per shopper and department, requiring one identifiable item and a valid price at that time. Follow purchases strictly after the cart and within seven days. Figure 3 shows the same-item rate and number of shoppers, with a shared legend for five numeric ranges. Selecting a cell adds its department and opens the selected price band in Figure 4. Clear the department selector to pool eligible cart and buyer counts within each price band. Each selected department adds its own line. The comparison toggles between purchasing that exact SKU and purchasing any product in the store. Both outcomes use the same denominator. [Department price export](export_department_prices.py)
-
-The supplementary audience view uses the seven-month category counts from EDA 11. The supplementary subcategory price view follows first carts separately within each recorded subcategory. [Subcategory export](export_price_followthrough.py)
 
 ## Reproduce the article from the supplied aggregates
 
@@ -43,7 +33,7 @@ python build.py
 python -m http.server 8000
 ```
 
-Open [the local article](http://localhost:8000/) or open the generated `index.html` directly. The build reads `data/department_prices.json`, `data/price_followthrough.json`, the category totals from `eda/data/eda.json`, `data/sales.json`, `data/full_flow.json`, `data/product_pairs.json`, `data/brand_pairs.json`, and the all-period curves in `eda/data/journeys.json`. It embeds the aggregates into the page. Keep the local scripts, stylesheet, and assets alongside the HTML when serving it.
+Open [the local article](http://localhost:8000/) or open the generated `index.html` directly. The build reads `data/department_prices.json`, `data/sales.json`, and `data/full_flow.json`. It embeds the aggregates into the page. Keep the local scripts, stylesheet, and assets alongside the HTML when serving it.
 
 ## Recalculate the aggregates from source
 
@@ -56,15 +46,12 @@ python eda/scripts/ingest.py --jobs 2
 python eda/scripts/analyze.py
 python eda/scripts/journeys.py
 python export_sales.py
-python export_price_followthrough.py
 python export_department_prices.py
 python export_journey_flow.py
-python export_product_pairs.py
-python export_brand_pairs.py
 python build.py
 ```
 
-The article exporters use the seven-month event data. The purchase-timing supplement uses the EDA journey output directly. The category-pair supplement can be regenerated separately with `python revamp_data.py` followed by `python eda/render_baskets.py`.
+The article exporters use the seven-month event data. The exploratory category-pair view can be regenerated separately with `python revamp_data.py` followed by `python eda/render_baskets.py`.
 
 Run `python test_browser.py` to check the rendered article and category interactions.
 

@@ -83,40 +83,13 @@
     b.append(el("span","",label),rail,el("strong","",value));return b;
   }
 
-  const cutoffs=[3600,86400,172800,259200,345600,432000,518400,604800];
-  const cutoffLabel=s=>s===3600?"1 hour":s===86400?"24 hours":(s/86400)+" days";
-  function timing(){
-    const records=data.timing.filter(r=>r.category===byId("timing-cat").value).sort((a,b)=>a.seconds-b.seconds);
-    const selected=records.find(r=>r.seconds===Number(byId("cutoff").value));
-    const host=byId("timing-chart"),plot=el("div","trend-plot sales-plot");host.replaceChildren(plot);
-    for(const rate of [0,25,50,75,100]){
-      const grid=el("div","trend-grid");grid.style.bottom=rate+"%";grid.append(el("span","",rate+"%"));plot.append(grid);
-    }
-    const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
-    const xy=r=>[100*r.seconds/604800,100*r.buyersBy/r.buyers];
-    svg.append(svgNode("polyline",{points:records.map(r=>{const [x,y]=xy(r);return x+","+(100-y)}).join(" "),fill:"none",stroke:"#2453a6","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
-    for(const r of records.filter(r=>cutoffs.includes(r.seconds))){
-      const [x,y]=xy(r),b=el("button","trend-point");b.style.left=x+"%";b.style.bottom=y+"%";
-      b.title=cutoffLabel(r.seconds)+" · "+percent(r.buyersBy,r.buyers);b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(r.seconds===selected.seconds));
-      b.onclick=()=>{byId("cutoff").value=r.seconds;timing();byId("cutoff").focus({preventScroll:true})};plot.append(b);
-    }
-    for(let day=0;day<=7;day++){
-      const label=el("span","trend-month",day===7?"7 days":String(day));label.style.left=100*day/7+"%";plot.append(label);
-    }
-    const later=selected.buyers-selected.buyersBy;
-    byId("timing-note").textContent="By "+cutoffLabel(selected.seconds)+", "+count(selected.buyersBy)+" of "+count(selected.buyers)+" seven-day buyers had purchased. "+count(later)+" ("+percent(later,selected.buyers)+") fell outside that cutoff.";
-    const table=el("table"),header=table.insertRow();["Elapsed time","Buyers so far","Share of seven-day buyers"].forEach(t=>header.append(el("th","",t)));
-    records.filter(r=>cutoffs.includes(r.seconds)).forEach(r=>{const tr=table.insertRow();[cutoffLabel(r.seconds),count(r.buyersBy),percent(r.buyersBy,r.buyers)].forEach(t=>tr.insertCell().textContent=t)});
-    byId("timing-table").replaceChildren(table);
-  }
-  for(const id of ["sales-cat","timing-cat"])options(id,["All",...categories],display,"All");
-  options("cutoff",cutoffs,cutoffLabel,86400);
   byId("sales-cat").onchange=()=>{activeMonth=null;renderSales()};
   byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
-  byId("timing-cat").onchange=byId("cutoff").onchange=timing;
+  options("sales-cat",["All",...categories],display,"All");
   document.querySelectorAll("button:disabled, select:disabled").forEach(e=>e.disabled=false);
-  renderSales();window.renderJourneyFlow(data.journey);window.renderAudienceChart(data.audience);window.renderPriceChart(data.prices);window.renderBrandPairs(data.brandPairs);window.renderProductPairs(data.pairs);timing();
+  renderSales();
+  window.renderJourneyFlow(data.journey);
   window.renderDepartmentPrices(data.departmentPrices);
   document.documentElement.dataset.ready="true";
   if (!window.prerenderCharts) window.enhanceVizControls?.();
