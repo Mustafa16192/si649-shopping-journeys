@@ -68,14 +68,20 @@ def main_figures(page):
 def department_prices(page):
     source = load('data/department_prices.json')
     return exercise(page, source, """
-    const select = $('#price-dept-a');
+    const select = $('#price-departments');
     const heatmap = all('#department-heatmap td button');
     check(heatmap.length === data.length, 'Every department and band has a cell');
     sameOptions(select, [...new Set(data.map(r=>r.category))]);
+    const choose = values => {
+        for (const option of select.options) option.selected = values.includes(option.value);
+        select.dispatchEvent(new Event('change',{bubbles:true}));
+    };
+    check($('#department-legend').textContent==='All departments','Starts overall');
+    check($('#comparison-detail').textContent.includes('426,369 of 1,269,293'), 'Weighted overall rate');
     for (const metric of ['buyers','any_buyers']) {
         $(metric === 'buyers' ? '#price-same' : '#price-any').click();
         for (const category of [...select.options].map(o=>o.value)) {
-            change(select,category);
+            choose([category]);
             const rows = all('#department-price-table tbody tr');
             for (const record of data.filter(r=>r.category===category)) {
                 check(record.buyers<=record.any_buyers && record.any_buyers<=record.shoppers, 'Nested counts');
@@ -85,6 +91,10 @@ def department_prices(page):
             }
         }
     }
+    choose(['electronics','furniture','apparel']);
+    check(all('#department-comparison path[data-series]').length===3,'Three distinct lines');
+    choose([]);
+    check($('#comparison-detail').textContent.includes('559,240 of 1,269,293'), 'Clearing restores pooled any-item rate');
     heatmap[2].click();
     check($('#comparison-detail').textContent.startsWith('100–<200') &&
         heatmap[2].getAttribute('aria-label').startsWith(select.selectedOptions[0].text+', '), 'Heatmap drilldown');
@@ -744,9 +754,9 @@ def check(url=None):
                 if width in (320,1280):
                     run(f'{label} axe {width}',audit)
                     def search_menu_audit():
-                        combo=page.locator('.viz-select-host[data-native-id="price-dept-a"]').get_by_role('combobox')
+                        combo=page.locator('.viz-select-host[data-native-id="price-departments"]').get_by_role('combobox')
                         try:
-                            page.locator('.viz-select-host[data-native-id="price-dept-a"] .ant-select-selector').click(timeout=5000)
+                            page.locator('.viz-select-host[data-native-id="price-departments"] .ant-select-selector').click(timeout=5000)
                             expect(combo).to_have_attribute('aria-expanded','true')
                             menu=page.locator('.ant-select-dropdown:visible')
                             expect(menu).to_contain_text('Electronics')

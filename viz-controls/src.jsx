@@ -59,11 +59,14 @@ function searchable(native) {
   const originalLabels = labels.map(label => label.getAttribute('for'));
   const root = createRoot(anchor);
   const ref = React.createRef();
+  const multiple = native.multiple;
+  const readValue = () => multiple ? Array.from(native.selectedOptions, option => option.value) : native.value;
   let options = [], selected, disabled, dead = false;
   function refresh(force = false) {
     if (dead) return;
-    if (!force && selected === native.value && disabled === native.disabled) return;
-    selected = native.value;
+    const value = readValue();
+    if (!force && JSON.stringify(selected) === JSON.stringify(value) && disabled === native.disabled) return;
+    selected = value;
     disabled = native.disabled;
     if (force) options = Array.from(native.options, opt => ({
       value:opt.value, label:opt.label, disabled:opt.disabled || opt.parentElement?.disabled === true
@@ -72,6 +75,8 @@ function searchable(native) {
       aria-labelledby={native.getAttribute('aria-labelledby') || undefined}
       aria-describedby={native.getAttribute('aria-describedby') || undefined}
       value={selected} disabled={disabled} options={options} showSearch virtual={false}
+      mode={multiple ? 'multiple' : undefined}
+      placeholder={multiple ? 'All departments' : undefined}
       popupRender={menu => <div ref={popup => {
         const holder = popup?.querySelector('.rc-virtual-list-holder');
         if (holder) {
@@ -82,8 +87,12 @@ function searchable(native) {
       }}>{menu}</div>}
       optionFilterProp="label" popupClassName="viz-select-popup" style={{width:'100%'}}
       onChange={value => {
-        if (native.value === value) return;
-        native.value = value;
+        if (multiple) {
+          for (const option of native.options) option.selected = value.includes(option.value);
+        } else {
+          if (native.value === value) return;
+          native.value = value;
+        }
         native.dispatchEvent(new Event('input',{bubbles:true}));
         native.dispatchEvent(new Event('change',{bubbles:true}));
       }} />);

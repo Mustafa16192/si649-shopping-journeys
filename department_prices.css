@@ -24,8 +24,9 @@
 .price-key li { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .heat-swatch { width: 13px; height: 13px; border: 1px solid #a7b2c3; border-radius: 2px; background: var(--heat-fill); }
 .department-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; margin-top: .75rem; }
-.department-legend span::before { content: ""; display: inline-block; width: 1.3rem; margin: 0 .4rem .22rem 0; border-bottom: 3px solid var(--series); }
-.department-legend span:nth-child(2)::before { border-bottom-style: dashed; }
+.department-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+#price-comparison .viz-select-host[data-native-id="price-departments"] { width: min(34em, calc(100vw - 4rem)); }
+#department-price-table th:not(:first-child), #department-price-table td { min-width: 10em; }
 #department-comparison { min-width: 500px; max-width: 900px; margin: auto; }
 #department-comparison svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
 #department-comparison text { fill: #171717; }
@@ -38,3 +39,6 @@
 .dp-value { font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 3px; }
 #department-heatmap button small { color: inherit; }
 #department-heatmap thead th:not(:first-child) { text-align: center; }
+#price-comparison .ant-select-selection-placeholder { color: #535353; }
+.price-clear { background: white; padding: 6px 10px; min-height: 38px; border: 1px solid #aaa; border-radius: 5px; }
+.price-clear:hover { background: #f5f5f5; }
