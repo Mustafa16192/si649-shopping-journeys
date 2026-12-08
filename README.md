@@ -1,63 +1,63 @@
-# What happens after “Add to cart”?
+# After the first view, what actually sells?
 
-Team 13’s SI 649 data journalism article follows shoppers across all 13 recorded top-level departments, with a separate group for missing category labels, from a first product view to a first cart and the item purchased within a week. [Read the article](https://mustafa16192.github.io/si649-shopping-journeys/) · [Explore the 38-view data atlas](https://mustafa16192.github.io/si649-shopping-journeys/eda/).
+Team 13’s SI 649 article follows shopping activity at one online store from October 2019 through April 2020 (UTC). Four interactive figures answer four questions for store owners. Each uses a different counting unit. [Published article](https://mustafa16192.github.io/si649-shopping-journeys/) · [Exploratory data atlas](eda/index.html) · [Source dataset](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store)
 
-Figure 1 follows the monthly storewide viewing funnel. Figure 2 identifies the most common action after the first cart in each department. Figure 3 compares seven-day purchase outcomes after a view of the carted item or another item. Figure 4 follows the selected group to purchases of the original item or other items. The [basket analysis](eda/baskets.html) reports every category pair that met the discovery threshold, including pairs that fell below the criteria in later months.
+| Figure | Owner’s question | What gets counted |
+| --- | --- | --- |
+| 1. Sales by department | Which categories drove sales, and when? | Purchase-event prices and distinct purchasing sessions |
+| 2. Shopping journey | What happened to the first product a shopper viewed? | One seven-day path per qualifying shopper |
+| 3. Frequently bought together | Which individual products appeared in the same basket? | Distinct purchase sessions containing both SKUs |
+| 4. Time to purchase | How many eventual buyers would a shorter cutoff miss? | Buyers who purchased within seven days of their first observed view |
 
-## Open the project
+## How to read the figures and cohorts
 
-Open `index.html` in a browser or serve this directory with `python3 -m http.server 8000`. All fonts, chart code and aggregated data are included. The default figures also work with JavaScript disabled.
+**1. Sales.** Select a category to update the total sales and order count above the monthly line. Switch to the category ranking to compare the full seven-month period. The purchase event determines the month and department. Sales sum recorded prices, including repeated purchase events, in the dataset’s price units. The source has no order ID, so an order is a distinct shopper/session pair with a purchase in the selected scope. A session can span months or departments. Use the precomputed total for each scope when reporting orders. Across the store, 6,848,824 purchase events total 2,057,447,227.86 price units. Four events lack a complete shopper/session key and contribute only to sales. [Sales export](export_sales.py)
 
-## Rebuild and test
+**2. Journey.** The multilevel Sankey starts with 15,054,841 shoppers. Each enters once at their earliest observed view anywhere in the store. At that timestamp, all recorded events must be views of a single identifiable SKU, and seven full days of follow-up must be available. Filter by the first view’s category or month, or trace a branch. Ribbon widths show actual shopper counts. Subsequent events can occur in another session, category, or month. [Journey export](export_journey_flow.py)
 
-Use Python 3.11 or newer. From this directory run:
+Follow the first cart before purchase, any further cart addition before purchase, and the observed purchase outcome. A purchase without an earlier cart remains visible. A cart and purchase at the same earliest cart/purchase timestamp form a tie. The final split checks every purchase in the window: a shopper who bought the viewed SKU and another SKU counts under the viewed SKU. Ambiguous product identities have separate branches. “No purchase” refers to the seven-day window. [Journey renderer](journey_flow.js)
+
+**3. Product pairs.** A basket is one identified shopper/session pair with a purchase, across the entire extract. Each SKU counts once per basket, even if its purchase event repeats. The filter includes pairs with either member in the chosen category, so cross-category pairs remain visible. The chart ranks up to 20 distinct pairs by joint basket count, requires at least two distinct shoppers, and breaks count ties by shopper count and then SKU IDs. Product labels use the source category, brand when available, and product ID. [Pair export](export_product_pairs.py) · [Pair renderer](product_pairs.js)
+
+Select a pair to compare two rates. For products A and B, the conditional rate is **baskets with both / baskets with A**. The baseline is **baskets with B / all 5,449,934 purchase sessions**, including single-product sessions. Selecting a category changes eligible pairs and can orient A to that category. The baseline stays storewide. The atlas also contains a separate [category-pair study](eda/baskets.html).
+
+**4. Time to purchase.** The storewide curve starts each shopper’s clock at their first observed view anywhere. A department selection starts a new clock at that shopper’s first observed view in the department and looks for a purchase in the same department. A shopper may qualify in multiple departments. The denominator contains only shoppers with full follow-up who purchased within seven days in the selected scope. The curve divides buyers who had purchased by each cutoff by those seven-day buyers. For example, the storewide 24-hour cutoff captures 789,078 buyers and misses 206,629 who bought later that week. Elapsed time includes time away from the site. [Timing analysis](eda/scripts/journeys.py)
+
+Figure 2 follows one specific SKU from an unambiguous entry. Figure 4 can include a buyer who viewed multiple products at entry or purchased at the view timestamp. Its percentages answer a timing question among buyers. Figures 1 and 3 count purchase sessions and do not require a prior view. The four populations therefore cannot be chained into a single conversion rate.
+
+## Reproduce the article from the supplied aggregates
+
+Run these commands from the article directory with Python 3.11 or newer. The normal build needs the public JSON files and bundled assets only. Chromium renders the default figures into the HTML so readers can see them with JavaScript disabled.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 python -m playwright install chromium
-python eda/render_baskets.py
 python build.py
-python -m unittest test_revamp_data
-python test_browser.py
+python -m http.server 8000
 ```
 
-`template.html` contains the article. `app.js` draws the four figures and links the controls. `styles.css` handles layout. The build uses Chromium to render the initial charts into ordinary HTML. To check a deployment, run `python test_browser.py --url https://mustafa16192.github.io/si649-shopping-journeys/`.
+Open [the local article](http://localhost:8000/) or open the generated `index.html` directly. The build reads `data/sales.json`, `data/full_flow.json`, `data/product_pairs.json`, and the all-period curves in `eda/data/journeys.json`. It embeds the aggregates into the page. Keep the local scripts, stylesheet, and assets alongside the HTML when serving it.
 
-## Recalculate from the event files
+## Recalculate the aggregates from source
 
-The analysis uses all seven monthly REES46 marketplace archives, October 2019 through April 2020. [Kaggle description](https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store) · [Source archives](https://data.rees46.com/datasets/marketplace/).
-
-The site reads anonymous aggregates from `data/store.json`. The checked-in export and EDA data can rebuild both HTML pages offline after dependencies are installed. Recalculating from raw events requires the disk space and cache described in [the EDA instructions](eda/README.md). Run from the article root:
+The private cache defaults to `~/Library/Caches/si649-eda`. The ingestion step downloads and verifies all seven monthly archives and converts them to typed event Parquets. The EDA guide lists disk, memory, and network requirements. Use the same cache throughout if overriding the default with `--cache PATH`. [EDA reproduction guide](eda/README.md) · [Monthly source archives](https://data.rees46.com/datasets/marketplace/)
 
 ```sh
+# In the environment created above, from the article directory
 pip install -r eda/requirements.txt
 python eda/scripts/ingest.py --jobs 2
 python eda/scripts/analyze.py
 python eda/scripts/journeys.py
-python revamp_data.py
-python eda/render_baskets.py
-python -m unittest test_revamp_data
+python export_sales.py
+python export_journey_flow.py
+python export_product_pairs.py
 python build.py
 ```
 
-`revamp_data.py --cache PATH` reads seven monthly event Parquets, their ingestion profiles, and the storewide cohort in `journeys-v1.duckdb`. The EDA scripts supply population counts, price distributions, and recording flags. The exporter checks every subtotal before replacing its output. `eda/render_baskets.py --data PATH --output PATH` also works with a custom export location.
+The three article exporters read the monthly Parquets. Figure 4 uses the output of the EDA journey stage directly. The category-pair supplement can be regenerated separately with `python revamp_data.py` followed by `python eda/render_baskets.py`.
 
-## Storewide data contract
+To check the rebuild, select a category in Figure 1 and switch sales views, trace a branch in Figure 2, select a cross-category pair in Figure 3, and switch Figure 4 from 24 hours to seven days. At seven days the curve should include every buyer in the selected cohort.
 
-- `funnel` has seven entry months plus `All`. Each row contains `month, n, cart, buy` and mean elapsed hours to cart and purchase among ordered completers. A shopper enters at their first observed view anywhere in the store. The first observed cart must follow the view and precede the first observed purchase if one exists. All milestones must fall inside the seven-day window.
-- `paths` has one row for every combination of `cat, month, path`, with integer counts `n, buy, same`. Those counts mean qualifying shoppers, any buyers, and buyers of the original item respectively. Each axis has an `All` total. Missing or inconsistent anchor category labels form `Unknown`. Shoppers enter once at their first observed cart anywhere in the store. Entry requires one identifiable product, exclusively cart events at the first timestamp, and a full seven days available before May 1, 2020 UTC.
-- A strictly later event can occur in another session, department, or calendar month. Path `same` means the next action was a view of the carted item, `other` a different item view, `cart` another cart addition of any product, and `buy` a purchase. Distinct action classes sharing the earliest later timestamp form `tie`. Path `none` means no later classified event within the window. Subtracting `same` from `buy` gives buyers of only other products.
-- `basket.profile` summarizes purchase sessions. `basket.candidates` includes every discovery pair with at least 500 joint sessions, and `basket.rules` contains the replicated subset. Each has category codes `a, b`, a `replicated` flag, and `periods` keyed by `discovery`, `2020-03`, `2020-04` and both holdout keys prefixed with `short-`. Period records contain total baskets, antecedent and consequent counts, joint count (`both`), support, confidence, baseline, and lift. Proportions are fractions. Basket direction is alphabetical. Full itemset and holdout definitions appear on the [results page](eda/baskets.html).
-- `eda` contains source profiles, event totals, missing values, price bins, unique entity counts, and dates flagged by the recording check. `qa` reports cube reconciliation and the number of department-months where the same-item view led.
-
-The article and analysis were developed with AI assistance. Team members are Christopher Lee, Mustafa Mirza and Issaram Laouan. The earlier two-month article can be found in the repository history at commit `da83eb9`.
-
-## Monthly category sales
-
-Run `python export_sales.py` after EDA ingestion to rebuild `data/sales.json` from the seven cached monthly event Parquets. Use `--cache PATH` to select another EDA cache or `--output PATH` for a separate export. Each row contains `cat`, `month`, `sales`, and `orders`. Category is the purchased product’s top-level department, with `Unknown` for missing labels. Month is the purchase event’s UTC calendar month (`YYYY-MM`). Either axis can be `All`. Use the matching rollup row for each dashboard total.
-
-Sales sum the recorded price of every purchase event, including repeated events, to the cent. Returns, quantities and realized revenue cannot be verified from these records. The dataset has no order ID, so orders count distinct (user ID, session ID) pairs with a purchase in the selected scope. A session purchasing in two categories or months counts once in each and once in their combined scope. Adding order counts across categories or months can therefore double-count sessions.
-
-The October 2019 through April 2020 extract contains 6,848,824 purchase events totaling 2,057,447,227.86 in recorded sales. Four events lack a complete user/session key and contribute only to sales. The 5,449,934 distinct identified purchasing sessions reconcile with the basket profile in `data/store.json`. The exporter checks the overall sales and order counts against the source purchases and reconciles sales across both axes.
+Christopher Lee, Mustafa Mirza, and Issaram Laouan developed the article with AI assistance.
