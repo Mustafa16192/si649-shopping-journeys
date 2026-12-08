@@ -5,7 +5,6 @@
   const departments = ["furniture", "electronics"];
   const categories = data.funnel.map(r => r.category);
   const seriesClass = cat => departments.indexOf(cat) === 0 ? "series-primary" : "series-comparison";
-  let funnelMode = "reach";
   const pathNames = new Map([
     ["Viewed carted item", "Viewed the carted item"],
     ["Purchase", "Purchased an item"],
@@ -65,57 +64,27 @@
     return tr;
   }
 
-  function drawFunnel(mode) {
-    funnelMode = mode;
+  function drawFunnel() {
     const host = byId("intro-chart");
     host.replaceChildren();
-    for (const key of ["reach", "time"]) byId(key).setAttribute("aria-pressed", String(key === mode));
     const r = data.funnel.find(record => record.category === departments[0]);
     const medianSeconds = Math.round(r.median_purchase_seconds);
     byId("timing-summary").textContent = "Among " + count(r.bought) + " shoppers who finished, median time to purchase was " +
       Math.floor(medianSeconds / 60) + "m " + medianSeconds % 60 + "s. Mean time was " + r.mean_purchase.toFixed(2) + " hours.";
-    if (mode === "reach") {
-      byId("intro-scope").textContent = capital(r.category) + " · All seven months. Follow 1,000 first-view shoppers for seven days.";
-      for (const [field, label] of [["viewers", "First view"], ["carted", "Reached cart"], ["bought", "Then purchased"]]) {
-        const stage = node("div", "stage");
-        const value = 1000 * r[field] / r.viewers;
-        const line = node("div", "reach-line");
-        const bar = node("div", "reach-bar series-primary");
-        bar.style.width = value / 10 + "%";
-        bar.append(node("span", "bar-label", count(Math.round(value))));
-        line.append(bar);
-        stage.append(node("span", "stage-name", label), line);
-        host.append(stage);
-      }
-      host.append(axis(["0", "250", "500", "750", "1,000"], "reach-axis"));
-      byId("intro-note").textContent = "Each stage includes shoppers who reached every earlier stage. The cart and purchase can involve different products in this department.";
-    } else {
-      byId("intro-scope").textContent = "Across all seven months, mean hours from the first department view among shoppers who completed the three steps in order within seven days.";
-      const maxHours = Math.max(18, ...data.funnel.map(r => 6 * Math.ceil(r.mean_purchase / 6)));
-      const band = node("div", "time-row");
-      const label = node("strong", "", capital(r.category));
-      label.append(node("small", "", count(r.bought) + " buyers"));
-      const seconds = Math.round(r.median_purchase_seconds);
-      label.append(node("small", "", "Median to purchase: " + Math.floor(seconds / 60) + "m " + seconds % 60 + "s"));
-      const rail = node("div", "time-rail");
-      const track = node("div", "time-track");
-      track.style.width = 100 * r.mean_purchase / maxHours + "%";
-      rail.append(track);
-      for (const [token, hours, text] of [
-        ["start", 0, "View 0"],
-        ["cart", r.mean_cart, "Cart " + r.mean_cart.toFixed(2) + " h"],
-        ["purchase", r.mean_purchase, "Purchase " + r.mean_purchase.toFixed(2) + " h"]
-      ]) {
-        const pin = node("span", "time-pin " + token);
-        pin.style.left = 100 * hours / maxHours + "%";
-        pin.append(node("span", "", text));
-        rail.append(pin);
-      }
-      band.append(label, rail);
-      host.append(band);
-      host.append(axis([0, 1, 2, 3].map(i => i * maxHours / 3 + " h"), "time-axis"));
-      byId("intro-note").textContent = "Both averages use these same shoppers. Elapsed time includes time between visits.";
+    byId("intro-scope").textContent = capital(r.category) + " · All seven months. Follow 1,000 first-view shoppers for seven days.";
+    for (const [field, label] of [["viewers", "First view"], ["carted", "Reached cart"], ["bought", "Then purchased"]]) {
+      const stage = node("div", "stage");
+      const value = 1000 * r[field] / r.viewers;
+      const line = node("div", "reach-line");
+      const bar = node("div", "reach-bar series-primary");
+      bar.style.width = value / 10 + "%";
+      bar.append(node("span", "bar-label", count(Math.round(value))));
+      line.append(bar);
+      stage.append(node("span", "stage-name", label), line);
+      host.append(stage);
     }
+    host.append(axis(["0", "250", "500", "750", "1,000"], "reach-axis"));
+    byId("intro-note").textContent = "Each stage includes shoppers who reached every earlier stage. The cart and purchase can involve different products in this department.";
   }
   function funnelTable() {
     const el = table(["Department", "First viewers", "Reached cart", "Then purchased", "Mean to cart", "Mean to purchase", "Median to purchase"],
@@ -337,7 +306,7 @@
     }
     drawPriority();
     drawLinked();
-    drawFunnel(funnelMode);
+    drawFunnel();
     funnelTable();
   }
 
@@ -437,8 +406,6 @@
     actions.append(button);
   });
   byId("origin").onclick = () => { currentPath = "All"; drawLinked(); };
-  byId("reach").onclick = () => drawFunnel("reach");
-  byId("time").onclick = () => drawFunnel("time");
   function choosePeriod(period) {
     byId("entry").value = byId("priority-month").value = period;
     drawPriority();
@@ -459,7 +426,7 @@
   byId("priority-month").onchange = () => choosePeriod(byId("priority-month").value);
   drawPriority();
   funnelTable();
-  drawFunnel("reach");
+  drawFunnel();
   drawLinked();
   document.documentElement.dataset.ready = "true";
 })();

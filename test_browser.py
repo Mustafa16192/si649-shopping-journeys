@@ -58,8 +58,7 @@ def check(url, screenshots):
         assert "1.8 percentage points more common in Medicine" in page.locator("#selected-gap").inner_text()
         page.select_option("#department", "construction")
         page.select_option('#flow-figure select[data-pair="1"]', "Unknown")
-        page.click("#time")
-        assert "Construction" in page.locator("#intro-chart").inner_text()
+        assert "Construction" in page.locator("#intro-scope").inner_text()
         page.select_option("#priority-dept", "Unknown")
         assert page.locator('#flow-figure select[data-pair="1"]').input_value() == "construction"
         page.reload(wait_until="networkidle")
@@ -83,11 +82,10 @@ def check(url, screenshots):
             page.screenshot(path=str(screenshots / "opening.png"))
             for id_, name in [("funnel-figure", "funnel"), ("flow-figure", "flow"), ("outcome-figure", "outcome")]:
                 page.locator("#" + id_).screenshot(path=str(screenshots / (name + ".png")))
-        page.click("#time")
-        assert all(t in page.locator("#intro-chart").inner_text() for t in ("15.95 h", "67,164", "9m 35s"))
-        if screenshots:
-            page.locator("#funnel-figure").screenshot(path=str(screenshots / "timeline.png"))
-        page.click("#reach")
+        assert page.locator("#time").count() == 0
+        for figure in ("#research-priority", "#flow-figure"):
+            assert "their order is unknown" in page.locator(figure).inner_text()
+        assert "another cart addition anywhere in the store" in page.locator("#flow-figure").inner_text()
         assert page.locator("#intro-chart .bar-label").all_inner_texts() == ["1,000", "69", "30"]
         assert page.locator("#months-detail").get_attribute("open") is not None
         assert "67.6%" in page.locator('[data-month="2019-11"] .coverage-note').inner_text()
@@ -141,9 +139,7 @@ def check(url, screenshots):
         assert page.locator("#outcome-action").input_value() == "All"
         for width in (390, 320, 768, 1280):
             page.set_viewport_size({"width": width, "height": 850})
-            for tab in ("time", "reach"):
-                page.click("#" + tab)
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
             if screenshots and width == 390:
                 page.select_option("#department", "furniture")
                 page.click("#action-0")
@@ -163,7 +159,7 @@ def check(url, screenshots):
         static.goto(url, wait_until="networkidle")
         assert "127,172" in static.locator("#branch-readout").inner_text()
         assert "25,462" in static.locator("#counts").inner_text()
-        assert static.locator("#time").is_disabled()
+        assert static.locator("#time").count() == 0
         assert static.locator("#intro-chart .bar-label").count() == 3
         assert static.locator("#department-ranking .ranking-row").count() == 14
         assert static.locator("#actions .action-point").count() == 12
