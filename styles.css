@@ -261,3 +261,7 @@ h1 em{color:var(--fern)}
 .sales-totals div:last-child{text-align:right}
 .sales-totals strong{display:block;color:var(--ink);font:550 clamp(17px,3.4vw,39px)/1.25 var(--serif);font-variant-numeric:tabular-nums}
 .sales-plot {height:clamp(150px,22vw,235px);margin-left:52px}
+.wide-fig{max-width:1040px}
+#timing-table{overflow:auto}
+#timing-table table{width:100%}
+#timing-table th,#timing-table td{text-align:right}

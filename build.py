@@ -11,11 +11,13 @@ ROOT = Path(__file__).resolve().parent
 
 
 def render(root=ROOT):
-    bundle = json.loads((root / "data/store.json").read_text())
-    bundle["sales"] = json.loads((root / "data/sales.json").read_text())
-    values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False),
-              "STYLE_VERSION": hashlib.sha256((root / "styles.css").read_bytes()).hexdigest()[:12],
-              "APP_VERSION": hashlib.sha256((root / "app.js").read_bytes()).hexdigest()[:12]}
+    files = {"sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json"}
+    bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
+    curves = json.loads((root/"eda/data/journeys.json").read_text())["curves"]
+    bundle["timing"] = [r for r in curves if r["period"] == "All"]
+    values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
+    for key,file in {"STYLE_VERSION":"styles.css","APP_VERSION":"app.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js"}.items():
+        values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]
     html = re.sub(r"__([A-Z_]+)__", lambda match: str(values[match.group(1)]), (root / "template.html").read_text())
     with NamedTemporaryFile("w", suffix=".html", dir=root, encoding="utf-8") as temp:
         temp.write(html)

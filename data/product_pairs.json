@@ -1,0 +1,3164 @@
+{
+  "months": [
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04"
+  ],
+  "baskets": 5449934,
+  "categories": [
+    "Unknown",
+    "accessories",
+    "apparel",
+    "appliances",
+    "auto",
+    "computers",
+    "construction",
+    "country_yard",
+    "electronics",
+    "furniture",
+    "kids",
+    "medicine",
+    "sport",
+    "stationery"
+  ],
+  "products": {
+    "1002524": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 31383
+    },
+    "1002544": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 93498
+    },
+    "1002633": {
+      "category": "electronics.smartphone",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 9485
+    },
+    "1003317": {
+      "category": "electronics.smartphone",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 7197
+    },
+    "1004249": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 52868
+    },
+    "1004750": {
+      "category": "electronics.smartphone",
+      "brand": "samsung",
+      "department": "electronics",
+      "baskets": 11922
+    },
+    "1004767": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 154130
+    },
+    "1004833": {
+      "category": "electronics.smartphone",
+      "brand": "samsung",
+      "department": "electronics",
+      "baskets": 29943
+    },
+    "1004834": {
+      "category": "electronics.smartphone",
+      "brand": "samsung",
+      "department": "electronics",
+      "baskets": 5046
+    },
+    "1004836": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 47863
+    },
+    "1004856": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 124641
+    },
+    "1004870": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 50279
+    },
+    "1004873": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 39800
+    },
+    "1005014": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 10815
+    },
+    "1005100": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 125313
+    },
+    "1005105": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 57357
+    },
+    "1005115": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 137520
+    },
+    "1005116": {
+      "category": "construction.tools.light",
+      "brand": "apple",
+      "department": "construction",
+      "baskets": 34067
+    },
+    "1005160": {
+      "category": "construction.tools.light",
+      "brand": "xiaomi",
+      "department": "construction",
+      "baskets": 61117
+    },
+    "1005169": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 33992
+    },
+    "1005174": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 14465
+    },
+    "1005177": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 9160
+    },
+    "1005186": {
+      "category": "appliances.kitchen.refrigerators",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 6807
+    },
+    "1005212": {
+      "category": "construction.tools.light",
+      "brand": "samsung",
+      "department": "construction",
+      "baskets": 79086
+    },
+    "1005239": {
+      "category": "construction.tools.light",
+      "brand": "xiaomi",
+      "department": "construction",
+      "baskets": 9563
+    },
+    "1200947": {
+      "category": "apparel.shoes.slipons",
+      "brand": "samsung",
+      "department": "apparel",
+      "baskets": 5645
+    },
+    "1201504": {
+      "category": "apparel.shoes.slipons",
+      "brand": "samsung",
+      "department": "apparel",
+      "baskets": 4206
+    },
+    "1306359": {
+      "category": "computers.notebook",
+      "brand": "acer",
+      "department": "computers",
+      "baskets": 519
+    },
+    "1307073": {
+      "category": "computers.notebook",
+      "brand": "acer",
+      "department": "computers",
+      "baskets": 2555
+    },
+    "1307076": {
+      "category": "computers.notebook",
+      "brand": "asus",
+      "department": "computers",
+      "baskets": 1118
+    },
+    "1307187": {
+      "category": "electronics.audio.headphone",
+      "brand": "acer",
+      "department": "electronics",
+      "baskets": 1817
+    },
+    "1307350": {
+      "category": "computers.notebook",
+      "brand": "acer",
+      "department": "computers",
+      "baskets": 494
+    },
+    "1500082": {
+      "category": "kids.toys",
+      "brand": "epson",
+      "department": "kids",
+      "baskets": 328
+    },
+    "1500258": {
+      "category": "kids.toys",
+      "brand": "epson",
+      "department": "kids",
+      "baskets": 1825
+    },
+    "1500259": {
+      "category": "kids.toys",
+      "brand": "epson",
+      "department": "kids",
+      "baskets": 503
+    },
+    "1801555": {
+      "category": "appliances.personal.massager",
+      "brand": "lg",
+      "department": "appliances",
+      "baskets": 2119
+    },
+    "1801690": {
+      "category": "appliances.personal.massager",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 18551
+    },
+    "1801739": {
+      "category": "appliances.personal.massager",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 5627
+    },
+    "1801766": {
+      "category": "appliances.personal.massager",
+      "brand": "artel",
+      "department": "appliances",
+      "baskets": 13137
+    },
+    "1801805": {
+      "category": "appliances.personal.massager",
+      "brand": "artel",
+      "department": "appliances",
+      "baskets": 5271
+    },
+    "1801881": {
+      "category": "appliances.personal.massager",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 10881
+    },
+    "2201033": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "canon",
+      "department": "furniture",
+      "baskets": 266
+    },
+    "2201036": {
+      "category": "auto.accessories.compressor",
+      "brand": "canon",
+      "department": "auto",
+      "baskets": 437
+    },
+    "2201094": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "nikon",
+      "department": "furniture",
+      "baskets": 292
+    },
+    "2240025": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "sony",
+      "department": "furniture",
+      "baskets": 134
+    },
+    "2900561": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "midea",
+      "department": "furniture",
+      "baskets": 2728
+    },
+    "2900958": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "arg",
+      "department": "furniture",
+      "baskets": 6128
+    },
+    "3300349": {
+      "category": "computers.components.cooler",
+      "brand": "redmond",
+      "department": "computers",
+      "baskets": 4054
+    },
+    "3700926": {
+      "category": "appliances.environment.vacuum",
+      "brand": "samsung",
+      "department": "appliances",
+      "baskets": 12691
+    },
+    "3801134": {
+      "category": "furniture.bathroom.bath",
+      "brand": "elenberg",
+      "department": "furniture",
+      "baskets": 3370
+    },
+    "3801135": {
+      "category": "furniture.bathroom.bath",
+      "brand": "elenberg",
+      "department": "furniture",
+      "baskets": 666
+    },
+    "4100126": {
+      "category": "apparel.shoes",
+      "brand": "sony",
+      "department": "apparel",
+      "baskets": 5227
+    },
+    "4100346": {
+      "category": "apparel.shoes",
+      "brand": "sony",
+      "department": "apparel",
+      "baskets": 12844
+    },
+    "4201541": {
+      "category": "appliances.environment.air_conditioner",
+      "brand": "artel",
+      "department": "appliances",
+      "baskets": 358
+    },
+    "4700407": {
+      "category": "accessories.wallet",
+      "brand": "neoline",
+      "department": "accessories",
+      "baskets": 406
+    },
+    "4700419": {
+      "category": "accessories.wallet",
+      "brand": "sho-me",
+      "department": "accessories",
+      "baskets": 755
+    },
+    "4700478": {
+      "category": "accessories.wallet",
+      "brand": "sho-me",
+      "department": "accessories",
+      "baskets": 2338
+    },
+    "4700630": {
+      "category": "accessories.wallet",
+      "brand": null,
+      "department": "accessories",
+      "baskets": 1433
+    },
+    "4801876": {
+      "category": "sport.bicycle",
+      "brand": "apple",
+      "department": "sport",
+      "baskets": 2450
+    },
+    "4803977": {
+      "category": "sport.bicycle",
+      "brand": "samsung",
+      "department": "sport",
+      "baskets": 14235
+    },
+    "4804055": {
+      "category": "sport.bicycle",
+      "brand": "apple",
+      "department": "sport",
+      "baskets": 28949
+    },
+    "4804056": {
+      "category": "sport.bicycle",
+      "brand": "apple",
+      "department": "sport",
+      "baskets": 103401
+    },
+    "4804295": {
+      "category": "sport.bicycle",
+      "brand": "xiaomi",
+      "department": "sport",
+      "baskets": 19053
+    },
+    "4804660": {
+      "category": "sport.bicycle",
+      "brand": "xiaomi",
+      "department": "sport",
+      "baskets": 14636
+    },
+    "4804718": {
+      "category": "sport.bicycle",
+      "brand": "apple",
+      "department": "sport",
+      "baskets": 18170
+    },
+    "5100337": {
+      "category": "electronics.clocks",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 7156
+    },
+    "5100503": {
+      "category": "apparel.shoes",
+      "brand": "xiaomi",
+      "department": "apparel",
+      "baskets": 4492
+    },
+    "5100562": {
+      "category": "electronics.clocks",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 8678
+    },
+    "5100816": {
+      "category": "apparel.shoes",
+      "brand": "xiaomi",
+      "department": "apparel",
+      "baskets": 44116
+    },
+    "5100855": {
+      "category": "electronics.clocks",
+      "brand": "apple",
+      "department": "electronics",
+      "baskets": 9067
+    },
+    "5300157": {
+      "category": null,
+      "brand": "philips",
+      "department": "Unknown",
+      "baskets": 3391
+    },
+    "5300213": {
+      "category": null,
+      "brand": "rowenta",
+      "department": "Unknown",
+      "baskets": 1664
+    },
+    "5300245": {
+      "category": null,
+      "brand": "philips",
+      "department": "Unknown",
+      "baskets": 1378
+    },
+    "5300453": {
+      "category": null,
+      "brand": "rowenta",
+      "department": "Unknown",
+      "baskets": 3592
+    },
+    "5300763": {
+      "category": null,
+      "brand": "vitek",
+      "department": "Unknown",
+      "baskets": 3058
+    },
+    "5700518": {
+      "category": "electronics.video.tv",
+      "brand": null,
+      "department": "electronics",
+      "baskets": 529
+    },
+    "5701002": {
+      "category": "auto.accessories.player",
+      "brand": "pioneer",
+      "department": "auto",
+      "baskets": 544
+    },
+    "5701128": {
+      "category": "auto.accessories.player",
+      "brand": null,
+      "department": "auto",
+      "baskets": 658
+    },
+    "5701166": {
+      "category": "auto.accessories.player",
+      "brand": null,
+      "department": "auto",
+      "baskets": 1058
+    },
+    "5701167": {
+      "category": "auto.accessories.player",
+      "brand": null,
+      "department": "auto",
+      "baskets": 296
+    },
+    "5701246": {
+      "category": "electronics.video.tv",
+      "brand": null,
+      "department": "electronics",
+      "baskets": 1159
+    },
+    "5801218": {
+      "category": "electronics.audio.subwoofer",
+      "brand": null,
+      "department": "electronics",
+      "baskets": 880
+    },
+    "5801483": {
+      "category": "electronics.audio.subwoofer",
+      "brand": "pioneer",
+      "department": "electronics",
+      "baskets": 534
+    },
+    "6000004": {
+      "category": "auto.accessories.alarm",
+      "brand": "starline",
+      "department": "auto",
+      "baskets": 786
+    },
+    "6000032": {
+      "category": "apparel.shoes",
+      "brand": "cenmax",
+      "department": "apparel",
+      "baskets": 454
+    },
+    "6000094": {
+      "category": "auto.accessories.alarm",
+      "brand": "starline",
+      "department": "auto",
+      "baskets": 3400
+    },
+    "6000157": {
+      "category": "apparel.shoes",
+      "brand": "starline",
+      "department": "apparel",
+      "baskets": 684
+    },
+    "6000227": {
+      "category": "auto.accessories.alarm",
+      "brand": "starline",
+      "department": "auto",
+      "baskets": 1472
+    },
+    "6000229": {
+      "category": "auto.accessories.alarm",
+      "brand": "starline",
+      "department": "auto",
+      "baskets": 808
+    },
+    "7002254": {
+      "category": "kids.skates",
+      "brand": "wingoffly",
+      "department": "kids",
+      "baskets": 869
+    },
+    "7004492": {
+      "category": "kids.skates",
+      "brand": "belecoo",
+      "department": "kids",
+      "baskets": 1131
+    },
+    "9002787": {
+      "category": "kids.dolls",
+      "brand": "bestoy",
+      "department": "kids",
+      "baskets": 267
+    },
+    "9002788": {
+      "category": "kids.dolls",
+      "brand": "bestoy",
+      "department": "kids",
+      "baskets": 560
+    },
+    "9002789": {
+      "category": "kids.dolls",
+      "brand": "bestoy",
+      "department": "kids",
+      "baskets": 540
+    },
+    "11200192": {
+      "category": "kids.swing",
+      "brand": "xiaomi",
+      "department": "kids",
+      "baskets": 896
+    },
+    "11200505": {
+      "category": "kids.swing",
+      "brand": "xiaomi",
+      "department": "kids",
+      "baskets": 668
+    },
+    "11400317": {
+      "category": "furniture.kitchen.chair",
+      "brand": "xiaomi",
+      "department": "furniture",
+      "baskets": 2443
+    },
+    "11500863": {
+      "category": "computers.components.power_supply",
+      "brand": "jbl",
+      "department": "computers",
+      "baskets": 596
+    },
+    "12500527": {
+      "category": null,
+      "brand": "crown",
+      "department": "Unknown",
+      "baskets": 977
+    },
+    "12900085": {
+      "category": "stationery.cartrige",
+      "brand": "hp",
+      "department": "stationery",
+      "baskets": 23
+    },
+    "12900110": {
+      "category": "stationery.cartrige",
+      "brand": "hp",
+      "department": "stationery",
+      "baskets": 31
+    },
+    "12900111": {
+      "category": "stationery.cartrige",
+      "brand": "hp",
+      "department": "stationery",
+      "baskets": 42
+    },
+    "12900125": {
+      "category": "stationery.cartrige",
+      "brand": "hp",
+      "department": "stationery",
+      "baskets": 22
+    },
+    "12900178": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 29
+    },
+    "12900179": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 21
+    },
+    "12900181": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 19
+    },
+    "12900192": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 20
+    },
+    "12900360": {
+      "category": "stationery.cartrige",
+      "brand": "canon",
+      "department": "stationery",
+      "baskets": 39
+    },
+    "12900361": {
+      "category": "stationery.cartrige",
+      "brand": "canon",
+      "department": "stationery",
+      "baskets": 40
+    },
+    "12900362": {
+      "category": "stationery.cartrige",
+      "brand": "canon",
+      "department": "stationery",
+      "baskets": 38
+    },
+    "12900363": {
+      "category": "stationery.cartrige",
+      "brand": "canon",
+      "department": "stationery",
+      "baskets": 37
+    },
+    "12901426": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 53
+    },
+    "12901427": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 11
+    },
+    "12901428": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 13
+    },
+    "12901429": {
+      "category": "stationery.cartrige",
+      "brand": "epson",
+      "department": "stationery",
+      "baskets": 14
+    },
+    "13000002": {
+      "category": "apparel.shorts",
+      "brand": "sony",
+      "department": "apparel",
+      "baskets": 1009
+    },
+    "15400060": {
+      "category": null,
+      "brand": "intex",
+      "department": "Unknown",
+      "baskets": 190
+    },
+    "15901678": {
+      "category": "construction.tools.generator",
+      "brand": null,
+      "department": "construction",
+      "baskets": 130
+    },
+    "16000919": {
+      "category": "accessories.bag",
+      "brand": null,
+      "department": "accessories",
+      "baskets": 101
+    },
+    "16000961": {
+      "category": "accessories.bag",
+      "brand": "granhel",
+      "department": "accessories",
+      "baskets": 64
+    },
+    "16000964": {
+      "category": "accessories.bag",
+      "brand": "granhel",
+      "department": "accessories",
+      "baskets": 24
+    },
+    "16000973": {
+      "category": "accessories.bag",
+      "brand": "dauscher",
+      "department": "accessories",
+      "baskets": 537
+    },
+    "16200329": {
+      "category": "accessories.bag",
+      "brand": "huggies",
+      "department": "accessories",
+      "baskets": 286
+    },
+    "19300014": {
+      "category": "apparel.shirt",
+      "brand": "perilla",
+      "department": "apparel",
+      "baskets": 311
+    },
+    "19900006": {
+      "category": "accessories.umbrella",
+      "brand": "nutricia",
+      "department": "accessories",
+      "baskets": 19
+    },
+    "19900008": {
+      "category": "accessories.umbrella",
+      "brand": "nutricia",
+      "department": "accessories",
+      "baskets": 16
+    },
+    "19900011": {
+      "category": "accessories.umbrella",
+      "brand": "nutricia",
+      "department": "accessories",
+      "baskets": 25
+    },
+    "19900015": {
+      "category": "accessories.umbrella",
+      "brand": "nutricia",
+      "department": "accessories",
+      "baskets": 15
+    },
+    "19900072": {
+      "category": "accessories.umbrella",
+      "brand": "nutricia",
+      "department": "accessories",
+      "baskets": 35
+    },
+    "21700001": {
+      "category": "country_yard.furniture.hammok",
+      "brand": "sony",
+      "department": "country_yard",
+      "baskets": 251
+    },
+    "21700002": {
+      "category": "country_yard.furniture.hammok",
+      "brand": "sony",
+      "department": "country_yard",
+      "baskets": 716
+    },
+    "21700003": {
+      "category": "country_yard.furniture.hammok",
+      "brand": "sony",
+      "department": "country_yard",
+      "baskets": 427
+    },
+    "21700004": {
+      "category": "country_yard.furniture.hammok",
+      "brand": "sony",
+      "department": "country_yard",
+      "baskets": 202
+    },
+    "22300003": {
+      "category": "kids.swing",
+      "brand": "xiaomi",
+      "department": "kids",
+      "baskets": 2897
+    },
+    "22400036": {
+      "category": "auto.accessories.radar",
+      "brand": "hoco",
+      "department": "auto",
+      "baskets": 596
+    },
+    "22400118": {
+      "category": "auto.accessories.radar",
+      "brand": "neumann",
+      "department": "auto",
+      "baskets": 31
+    },
+    "22700068": {
+      "category": null,
+      "brand": "force",
+      "department": "Unknown",
+      "baskets": 2866
+    },
+    "22700078": {
+      "category": null,
+      "brand": "stels",
+      "department": "Unknown",
+      "baskets": 1540
+    },
+    "22700084": {
+      "category": null,
+      "brand": "force",
+      "department": "Unknown",
+      "baskets": 3148
+    },
+    "22700127": {
+      "category": null,
+      "brand": "stels",
+      "department": "Unknown",
+      "baskets": 2549
+    },
+    "22700129": {
+      "category": null,
+      "brand": "stels",
+      "department": "Unknown",
+      "baskets": 5660
+    },
+    "24400437": {
+      "category": "auto.accessories.winch",
+      "brand": "kirkland",
+      "department": "auto",
+      "baskets": 222
+    },
+    "24400438": {
+      "category": "auto.accessories.winch",
+      "brand": "kirkland",
+      "department": "auto",
+      "baskets": 248
+    },
+    "25800003": {
+      "category": "medicine.tools.tonometer",
+      "brand": "omron",
+      "department": "medicine",
+      "baskets": 112
+    },
+    "25800005": {
+      "category": "construction.tools.light",
+      "brand": "omron",
+      "department": "construction",
+      "baskets": 742
+    },
+    "25800035": {
+      "category": "medicine.tools.tonometer",
+      "brand": "csmedica",
+      "department": "medicine",
+      "baskets": 4
+    },
+    "26000276": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 1061
+    },
+    "26001044": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 259
+    },
+    "26010323": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 850
+    },
+    "26010324": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 200
+    },
+    "26012317": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 292
+    },
+    "26016594": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 693
+    },
+    "26016675": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 1998
+    },
+    "26300032": {
+      "category": "appliances.kitchen.coffee_grinder",
+      "brand": "lucente",
+      "department": "appliances",
+      "baskets": 1233
+    },
+    "26300086": {
+      "category": "appliances.kitchen.coffee_grinder",
+      "brand": "lucente",
+      "department": "appliances",
+      "baskets": 3043
+    },
+    "26400193": {
+      "category": "computers.peripherals.printer",
+      "brand": null,
+      "department": "computers",
+      "baskets": 1230
+    },
+    "26400194": {
+      "category": "computers.peripherals.printer",
+      "brand": null,
+      "department": "computers",
+      "baskets": 1200
+    },
+    "26400266": {
+      "category": "computers.peripherals.printer",
+      "brand": "lucente",
+      "department": "computers",
+      "baskets": 2134
+    },
+    "26400293": {
+      "category": "computers.peripherals.printer",
+      "brand": "lucente",
+      "department": "computers",
+      "baskets": 1431
+    },
+    "26400672": {
+      "category": "computers.peripherals.printer",
+      "brand": "lucente",
+      "department": "computers",
+      "baskets": 549
+    },
+    "26401410": {
+      "category": "computers.peripherals.printer",
+      "brand": "lucente",
+      "department": "computers",
+      "baskets": 603
+    },
+    "26402365": {
+      "category": "computers.peripherals.printer",
+      "brand": "lucente",
+      "department": "computers",
+      "baskets": 728
+    },
+    "26500121": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 477
+    },
+    "26500135": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 591
+    },
+    "26500139": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 760
+    },
+    "26500142": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 542
+    },
+    "26500145": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 249
+    },
+    "26500146": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 441
+    },
+    "26500316": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 370
+    },
+    "26800030": {
+      "category": "country_yard.lawn_mower",
+      "brand": "genau",
+      "department": "country_yard",
+      "baskets": 327
+    },
+    "26800031": {
+      "category": "country_yard.lawn_mower",
+      "brand": "genau",
+      "department": "country_yard",
+      "baskets": 418
+    },
+    "27900034": {
+      "category": "auto.accessories.alarm",
+      "brand": null,
+      "department": "auto",
+      "baskets": 1173
+    },
+    "27900038": {
+      "category": "auto.accessories.alarm",
+      "brand": null,
+      "department": "auto",
+      "baskets": 650
+    },
+    "29500016": {
+      "category": "apparel.underwear",
+      "brand": null,
+      "department": "apparel",
+      "baskets": 91
+    },
+    "29501016": {
+      "category": "medicine.tools.tonometer",
+      "brand": null,
+      "department": "medicine",
+      "baskets": 69
+    },
+    "29501031": {
+      "category": "medicine.tools.tonometer",
+      "brand": null,
+      "department": "medicine",
+      "baskets": 297
+    },
+    "29501041": {
+      "category": "medicine.tools.tonometer",
+      "brand": null,
+      "department": "medicine",
+      "baskets": 89
+    },
+    "29501042": {
+      "category": "medicine.tools.tonometer",
+      "brand": null,
+      "department": "medicine",
+      "baskets": 304
+    },
+    "29501135": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 433
+    },
+    "29501137": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 82
+    },
+    "29501426": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 39
+    },
+    "29501508": {
+      "category": "computers.components.cooler",
+      "brand": null,
+      "department": "computers",
+      "baskets": 617
+    },
+    "29501509": {
+      "category": "computers.components.cooler",
+      "brand": null,
+      "department": "computers",
+      "baskets": 318
+    },
+    "29501511": {
+      "category": "computers.components.cooler",
+      "brand": null,
+      "department": "computers",
+      "baskets": 152
+    },
+    "29501823": {
+      "category": "computers.desktop",
+      "brand": null,
+      "department": "computers",
+      "baskets": 260
+    },
+    "29501859": {
+      "category": "medicine.tools.tonometer",
+      "brand": "mutant",
+      "department": "medicine",
+      "baskets": 98
+    },
+    "29501872": {
+      "category": "country_yard.lawn_mower",
+      "brand": null,
+      "department": "country_yard",
+      "baskets": 149
+    },
+    "29501917": {
+      "category": "computers.desktop",
+      "brand": "bsn",
+      "department": "computers",
+      "baskets": 147
+    },
+    "29502182": {
+      "category": "medicine.tools.tonometer",
+      "brand": "beyond",
+      "department": "medicine",
+      "baskets": 170
+    },
+    "29502226": {
+      "category": "computers.desktop",
+      "brand": "mutant",
+      "department": "computers",
+      "baskets": 230
+    },
+    "29502248": {
+      "category": "computers.desktop",
+      "brand": null,
+      "department": "computers",
+      "baskets": 392
+    },
+    "29502724": {
+      "category": null,
+      "brand": "beyond",
+      "department": "Unknown",
+      "baskets": 15
+    },
+    "30000048": {
+      "category": "construction.tools.welding",
+      "brand": null,
+      "department": "construction",
+      "baskets": 1249
+    },
+    "40500103": {
+      "category": "country_yard.cultivator",
+      "brand": "apple",
+      "department": "country_yard",
+      "baskets": 229
+    },
+    "40500104": {
+      "category": "country_yard.cultivator",
+      "brand": "apple",
+      "department": "country_yard",
+      "baskets": 1101
+    },
+    "40500173": {
+      "category": "country_yard.cultivator",
+      "brand": "apple",
+      "department": "country_yard",
+      "baskets": 206
+    },
+    "40500183": {
+      "category": "country_yard.cultivator",
+      "brand": "samsung",
+      "department": "country_yard",
+      "baskets": 429
+    },
+    "40500425": {
+      "category": "country_yard.cultivator",
+      "brand": "apple",
+      "department": "country_yard",
+      "baskets": 113
+    },
+    "40800000": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 257
+    },
+    "41600015": {
+      "category": "kids.carriage",
+      "brand": "garrett",
+      "department": "kids",
+      "baskets": 220
+    },
+    "41600018": {
+      "category": "kids.carriage",
+      "brand": "garrett",
+      "department": "kids",
+      "baskets": 304
+    },
+    "48400005": {
+      "category": "kids.skates",
+      "brand": null,
+      "department": "kids",
+      "baskets": 849
+    },
+    "48400006": {
+      "category": "kids.skates",
+      "brand": null,
+      "department": "kids",
+      "baskets": 511
+    },
+    "100002039": {
+      "category": null,
+      "brand": null,
+      "department": "Unknown",
+      "baskets": 392
+    },
+    "100008185": {
+      "category": "medicine.tools.tonometer",
+      "brand": "arcodoro",
+      "department": "medicine",
+      "baskets": 28
+    },
+    "100017531": {
+      "category": "accessories.bag",
+      "brand": "glasman",
+      "department": "accessories",
+      "baskets": 246
+    },
+    "100017543": {
+      "category": "accessories.bag",
+      "brand": "glasman",
+      "department": "accessories",
+      "baskets": 159
+    },
+    "100023264": {
+      "category": "auto.accessories.compressor",
+      "brand": "dinastia",
+      "department": "auto",
+      "baskets": 423
+    },
+    "100065988": {
+      "category": "country_yard.cultivator",
+      "brand": "continent",
+      "department": "country_yard",
+      "baskets": 35
+    },
+    "100078144": {
+      "category": "apparel.trousers",
+      "brand": "huggies",
+      "department": "apparel",
+      "baskets": 64
+    },
+    "100082062": {
+      "category": "furniture.bedroom.blanket",
+      "brand": "arg",
+      "department": "furniture",
+      "baskets": 584
+    },
+    "100102893": {
+      "category": "accessories.bag",
+      "brand": null,
+      "department": "accessories",
+      "baskets": 92
+    },
+    "100107914": {
+      "category": "accessories.bag",
+      "brand": "intex",
+      "department": "accessories",
+      "baskets": 23
+    },
+    "100124517": {
+      "category": "kids.skates",
+      "brand": null,
+      "department": "kids",
+      "baskets": 49
+    },
+    "100137299": {
+      "category": "appliances.personal.scales",
+      "brand": null,
+      "department": "appliances",
+      "baskets": 21
+    },
+    "100148861": {
+      "category": "appliances.kitchen.coffee_grinder",
+      "brand": "lucente",
+      "department": "appliances",
+      "baskets": 843
+    },
+    "100148883": {
+      "category": "kids.toys",
+      "brand": "lucente",
+      "department": "kids",
+      "baskets": 168
+    }
+  },
+  "pairs": {
+    "All": [
+      {
+        "a": "1005100",
+        "b": "1005212",
+        "baskets": 2835,
+        "shoppers": 2388
+      },
+      {
+        "a": "1004767",
+        "b": "1004856",
+        "baskets": 2724,
+        "shoppers": 2301
+      },
+      {
+        "a": "1004856",
+        "b": "1005100",
+        "baskets": 2651,
+        "shoppers": 2302
+      },
+      {
+        "a": "1004767",
+        "b": "1005100",
+        "baskets": 2617,
+        "shoppers": 2226
+      },
+      {
+        "a": "1004249",
+        "b": "1005115",
+        "baskets": 2583,
+        "shoppers": 2121
+      },
+      {
+        "a": "1005105",
+        "b": "1005115",
+        "baskets": 2251,
+        "shoppers": 1875
+      },
+      {
+        "a": "1002544",
+        "b": "1005115",
+        "baskets": 2018,
+        "shoppers": 1702
+      },
+      {
+        "a": "1004767",
+        "b": "1005212",
+        "baskets": 1949,
+        "shoppers": 1649
+      },
+      {
+        "a": "1002544",
+        "b": "1004767",
+        "baskets": 1661,
+        "shoppers": 1468
+      },
+      {
+        "a": "1004767",
+        "b": "1004873",
+        "baskets": 1414,
+        "shoppers": 1244
+      },
+      {
+        "a": "1004833",
+        "b": "1004856",
+        "baskets": 1414,
+        "shoppers": 1210
+      },
+      {
+        "a": "4804055",
+        "b": "4804056",
+        "baskets": 1378,
+        "shoppers": 1170
+      },
+      {
+        "a": "1004767",
+        "b": "1004870",
+        "baskets": 1361,
+        "shoppers": 1255
+      },
+      {
+        "a": "1004856",
+        "b": "1005212",
+        "baskets": 1346,
+        "shoppers": 1160
+      },
+      {
+        "a": "1002544",
+        "b": "1004249",
+        "baskets": 1253,
+        "shoppers": 1087
+      },
+      {
+        "a": "1004767",
+        "b": "1005115",
+        "baskets": 1242,
+        "shoppers": 1110
+      },
+      {
+        "a": "1002524",
+        "b": "1002544",
+        "baskets": 1207,
+        "shoppers": 1064
+      },
+      {
+        "a": "1005169",
+        "b": "1005212",
+        "baskets": 1125,
+        "shoppers": 960
+      },
+      {
+        "a": "1004767",
+        "b": "1004836",
+        "baskets": 1046,
+        "shoppers": 942
+      },
+      {
+        "a": "1004767",
+        "b": "1005169",
+        "baskets": 999,
+        "shoppers": 903
+      }
+    ],
+    "Unknown": [
+      {
+        "a": "26016594",
+        "b": "26016675",
+        "baskets": 30,
+        "shoppers": 30
+      },
+      {
+        "a": "26010323",
+        "b": "100002039",
+        "baskets": 28,
+        "shoppers": 25
+      },
+      {
+        "a": "26001044",
+        "b": "26012317",
+        "baskets": 24,
+        "shoppers": 22
+      },
+      {
+        "a": "1004767",
+        "b": "22700129",
+        "baskets": 23,
+        "shoppers": 23
+      },
+      {
+        "a": "5300157",
+        "b": "5300245",
+        "baskets": 23,
+        "shoppers": 23
+      },
+      {
+        "a": "26000276",
+        "b": "26010323",
+        "baskets": 23,
+        "shoppers": 23
+      },
+      {
+        "a": "5300157",
+        "b": "5300453",
+        "baskets": 21,
+        "shoppers": 20
+      },
+      {
+        "a": "22700068",
+        "b": "22700129",
+        "baskets": 21,
+        "shoppers": 20
+      },
+      {
+        "a": "26000276",
+        "b": "26016675",
+        "baskets": 21,
+        "shoppers": 19
+      },
+      {
+        "a": "1005100",
+        "b": "5300763",
+        "baskets": 19,
+        "shoppers": 19
+      },
+      {
+        "a": "26000276",
+        "b": "26010324",
+        "baskets": 19,
+        "shoppers": 19
+      },
+      {
+        "a": "1004856",
+        "b": "22700129",
+        "baskets": 18,
+        "shoppers": 18
+      },
+      {
+        "a": "1005100",
+        "b": "22700129",
+        "baskets": 18,
+        "shoppers": 18
+      },
+      {
+        "a": "5300213",
+        "b": "5300453",
+        "baskets": 18,
+        "shoppers": 18
+      },
+      {
+        "a": "1002544",
+        "b": "22700129",
+        "baskets": 18,
+        "shoppers": 17
+      },
+      {
+        "a": "4804056",
+        "b": "5300453",
+        "baskets": 18,
+        "shoppers": 17
+      },
+      {
+        "a": "22700084",
+        "b": "22700129",
+        "baskets": 18,
+        "shoppers": 17
+      },
+      {
+        "a": "12500527",
+        "b": "30000048",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "22700078",
+        "b": "22700084",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "22700127",
+        "b": "22700129",
+        "baskets": 17,
+        "shoppers": 17
+      }
+    ],
+    "accessories": [
+      {
+        "a": "15400060",
+        "b": "100107914",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "4700419",
+        "b": "4700478",
+        "baskets": 11,
+        "shoppers": 10
+      },
+      {
+        "a": "19900011",
+        "b": "19900072",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "1004856",
+        "b": "4700630",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "4700630",
+        "b": "6000094",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "16000919",
+        "b": "100102893",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "16000961",
+        "b": "16000964",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "1005115",
+        "b": "4700630",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "4700407",
+        "b": "4700478",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "15901678",
+        "b": "16000919",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "16200329",
+        "b": "100078144",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "19900006",
+        "b": "19900008",
+        "baskets": 6,
+        "shoppers": 5
+      },
+      {
+        "a": "19900008",
+        "b": "19900015",
+        "baskets": 6,
+        "shoppers": 5
+      },
+      {
+        "a": "19900006",
+        "b": "19900015",
+        "baskets": 6,
+        "shoppers": 4
+      },
+      {
+        "a": "1004856",
+        "b": "100017531",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "1005100",
+        "b": "4700630",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "1005100",
+        "b": "100017543",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "3700926",
+        "b": "16000973",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "4700478",
+        "b": "4700630",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "4700630",
+        "b": "5701246",
+        "baskets": 5,
+        "shoppers": 5
+      }
+    ],
+    "apparel": [
+      {
+        "a": "4804056",
+        "b": "5100816",
+        "baskets": 276,
+        "shoppers": 256
+      },
+      {
+        "a": "5100503",
+        "b": "5100816",
+        "baskets": 212,
+        "shoppers": 196
+      },
+      {
+        "a": "4804295",
+        "b": "5100816",
+        "baskets": 195,
+        "shoppers": 179
+      },
+      {
+        "a": "1004856",
+        "b": "5100816",
+        "baskets": 184,
+        "shoppers": 176
+      },
+      {
+        "a": "1002544",
+        "b": "5100816",
+        "baskets": 153,
+        "shoppers": 144
+      },
+      {
+        "a": "1004767",
+        "b": "5100816",
+        "baskets": 146,
+        "shoppers": 145
+      },
+      {
+        "a": "1005100",
+        "b": "5100816",
+        "baskets": 146,
+        "shoppers": 139
+      },
+      {
+        "a": "1005115",
+        "b": "5100816",
+        "baskets": 126,
+        "shoppers": 120
+      },
+      {
+        "a": "4804660",
+        "b": "5100816",
+        "baskets": 124,
+        "shoppers": 123
+      },
+      {
+        "a": "4100126",
+        "b": "4100346",
+        "baskets": 118,
+        "shoppers": 102
+      },
+      {
+        "a": "1005160",
+        "b": "5100816",
+        "baskets": 117,
+        "shoppers": 104
+      },
+      {
+        "a": "1005115",
+        "b": "4100346",
+        "baskets": 94,
+        "shoppers": 89
+      },
+      {
+        "a": "4100346",
+        "b": "13000002",
+        "baskets": 86,
+        "shoppers": 76
+      },
+      {
+        "a": "1004767",
+        "b": "4100346",
+        "baskets": 83,
+        "shoppers": 80
+      },
+      {
+        "a": "4100346",
+        "b": "4804056",
+        "baskets": 81,
+        "shoppers": 73
+      },
+      {
+        "a": "1004249",
+        "b": "5100816",
+        "baskets": 74,
+        "shoppers": 72
+      },
+      {
+        "a": "1200947",
+        "b": "1201504",
+        "baskets": 72,
+        "shoppers": 66
+      },
+      {
+        "a": "1005212",
+        "b": "5100816",
+        "baskets": 66,
+        "shoppers": 62
+      },
+      {
+        "a": "1002544",
+        "b": "4100346",
+        "baskets": 66,
+        "shoppers": 60
+      },
+      {
+        "a": "4804055",
+        "b": "5100816",
+        "baskets": 65,
+        "shoppers": 63
+      }
+    ],
+    "appliances": [
+      {
+        "a": "1004767",
+        "b": "1005174",
+        "baskets": 364,
+        "shoppers": 346
+      },
+      {
+        "a": "1004873",
+        "b": "1005174",
+        "baskets": 354,
+        "shoppers": 334
+      },
+      {
+        "a": "1005115",
+        "b": "1005174",
+        "baskets": 254,
+        "shoppers": 236
+      },
+      {
+        "a": "1005177",
+        "b": "1005186",
+        "baskets": 209,
+        "shoppers": 173
+      },
+      {
+        "a": "1005174",
+        "b": "1005177",
+        "baskets": 203,
+        "shoppers": 181
+      },
+      {
+        "a": "1004870",
+        "b": "1005174",
+        "baskets": 197,
+        "shoppers": 187
+      },
+      {
+        "a": "1801690",
+        "b": "1801881",
+        "baskets": 195,
+        "shoppers": 159
+      },
+      {
+        "a": "1004856",
+        "b": "1005174",
+        "baskets": 161,
+        "shoppers": 157
+      },
+      {
+        "a": "1005014",
+        "b": "1005174",
+        "baskets": 147,
+        "shoppers": 139
+      },
+      {
+        "a": "1005100",
+        "b": "1005174",
+        "baskets": 147,
+        "shoppers": 134
+      },
+      {
+        "a": "1004767",
+        "b": "1801690",
+        "baskets": 144,
+        "shoppers": 123
+      },
+      {
+        "a": "1005174",
+        "b": "1005186",
+        "baskets": 140,
+        "shoppers": 136
+      },
+      {
+        "a": "1005100",
+        "b": "1801690",
+        "baskets": 134,
+        "shoppers": 113
+      },
+      {
+        "a": "1002544",
+        "b": "1005174",
+        "baskets": 130,
+        "shoppers": 119
+      },
+      {
+        "a": "1004767",
+        "b": "1005186",
+        "baskets": 127,
+        "shoppers": 104
+      },
+      {
+        "a": "1801690",
+        "b": "1801739",
+        "baskets": 120,
+        "shoppers": 117
+      },
+      {
+        "a": "1004856",
+        "b": "1801690",
+        "baskets": 120,
+        "shoppers": 109
+      },
+      {
+        "a": "1004767",
+        "b": "1801881",
+        "baskets": 120,
+        "shoppers": 96
+      },
+      {
+        "a": "1801766",
+        "b": "1801805",
+        "baskets": 112,
+        "shoppers": 104
+      },
+      {
+        "a": "1801555",
+        "b": "4201541",
+        "baskets": 110,
+        "shoppers": 19
+      }
+    ],
+    "auto": [
+      {
+        "a": "6000094",
+        "b": "6000227",
+        "baskets": 22,
+        "shoppers": 21
+      },
+      {
+        "a": "6000227",
+        "b": "6000229",
+        "baskets": 20,
+        "shoppers": 10
+      },
+      {
+        "a": "6000094",
+        "b": "6000157",
+        "baskets": 13,
+        "shoppers": 12
+      },
+      {
+        "a": "5700518",
+        "b": "5701166",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "1004767",
+        "b": "6000094",
+        "baskets": 11,
+        "shoppers": 10
+      },
+      {
+        "a": "24400437",
+        "b": "24400438",
+        "baskets": 10,
+        "shoppers": 9
+      },
+      {
+        "a": "6000094",
+        "b": "6000229",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "4700630",
+        "b": "6000094",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "5701166",
+        "b": "5801218",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "26400193",
+        "b": "100023264",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "5701002",
+        "b": "5801483",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "5701128",
+        "b": "5801218",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "5701166",
+        "b": "5701167",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "6000004",
+        "b": "6000094",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "6000032",
+        "b": "6000094",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "27900034",
+        "b": "27900038",
+        "baskets": 6,
+        "shoppers": 5
+      },
+      {
+        "a": "2201036",
+        "b": "2201094",
+        "baskets": 6,
+        "shoppers": 4
+      },
+      {
+        "a": "22400118",
+        "b": "100137299",
+        "baskets": 6,
+        "shoppers": 2
+      },
+      {
+        "a": "1004767",
+        "b": "5701166",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "1005100",
+        "b": "22400036",
+        "baskets": 5,
+        "shoppers": 5
+      }
+    ],
+    "computers": [
+      {
+        "a": "1005115",
+        "b": "1307073",
+        "baskets": 24,
+        "shoppers": 24
+      },
+      {
+        "a": "1307073",
+        "b": "1307187",
+        "baskets": 20,
+        "shoppers": 19
+      },
+      {
+        "a": "29501508",
+        "b": "29501511",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "1307073",
+        "b": "1307076",
+        "baskets": 17,
+        "shoppers": 16
+      },
+      {
+        "a": "4804056",
+        "b": "11500863",
+        "baskets": 17,
+        "shoppers": 8
+      },
+      {
+        "a": "1004767",
+        "b": "26400266",
+        "baskets": 15,
+        "shoppers": 15
+      },
+      {
+        "a": "1004767",
+        "b": "1307073",
+        "baskets": 14,
+        "shoppers": 14
+      },
+      {
+        "a": "1004856",
+        "b": "26400266",
+        "baskets": 14,
+        "shoppers": 14
+      },
+      {
+        "a": "26400266",
+        "b": "26401410",
+        "baskets": 14,
+        "shoppers": 14
+      },
+      {
+        "a": "1002544",
+        "b": "1307073",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "1004767",
+        "b": "26400194",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "1005100",
+        "b": "3300349",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "1005115",
+        "b": "26400293",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "1307073",
+        "b": "1307350",
+        "baskets": 13,
+        "shoppers": 13
+      },
+      {
+        "a": "1004767",
+        "b": "26400293",
+        "baskets": 13,
+        "shoppers": 12
+      },
+      {
+        "a": "1004856",
+        "b": "26402365",
+        "baskets": 13,
+        "shoppers": 12
+      },
+      {
+        "a": "1306359",
+        "b": "1307073",
+        "baskets": 13,
+        "shoppers": 12
+      },
+      {
+        "a": "1004856",
+        "b": "3300349",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "26400193",
+        "b": "26400672",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "29501135",
+        "b": "29501508",
+        "baskets": 12,
+        "shoppers": 12
+      }
+    ],
+    "construction": [
+      {
+        "a": "1005100",
+        "b": "1005212",
+        "baskets": 2835,
+        "shoppers": 2388
+      },
+      {
+        "a": "1004767",
+        "b": "1004856",
+        "baskets": 2724,
+        "shoppers": 2301
+      },
+      {
+        "a": "1004856",
+        "b": "1005100",
+        "baskets": 2651,
+        "shoppers": 2302
+      },
+      {
+        "a": "1004767",
+        "b": "1005100",
+        "baskets": 2617,
+        "shoppers": 2226
+      },
+      {
+        "a": "1004249",
+        "b": "1005115",
+        "baskets": 2583,
+        "shoppers": 2121
+      },
+      {
+        "a": "1005105",
+        "b": "1005115",
+        "baskets": 2251,
+        "shoppers": 1875
+      },
+      {
+        "a": "1002544",
+        "b": "1005115",
+        "baskets": 2018,
+        "shoppers": 1702
+      },
+      {
+        "a": "1004767",
+        "b": "1005212",
+        "baskets": 1949,
+        "shoppers": 1649
+      },
+      {
+        "a": "1002544",
+        "b": "1004767",
+        "baskets": 1661,
+        "shoppers": 1468
+      },
+      {
+        "a": "1004767",
+        "b": "1004873",
+        "baskets": 1414,
+        "shoppers": 1244
+      },
+      {
+        "a": "1004833",
+        "b": "1004856",
+        "baskets": 1414,
+        "shoppers": 1210
+      },
+      {
+        "a": "1004767",
+        "b": "1004870",
+        "baskets": 1361,
+        "shoppers": 1255
+      },
+      {
+        "a": "1004856",
+        "b": "1005212",
+        "baskets": 1346,
+        "shoppers": 1160
+      },
+      {
+        "a": "1002544",
+        "b": "1004249",
+        "baskets": 1253,
+        "shoppers": 1087
+      },
+      {
+        "a": "1004767",
+        "b": "1005115",
+        "baskets": 1242,
+        "shoppers": 1110
+      },
+      {
+        "a": "1002524",
+        "b": "1002544",
+        "baskets": 1207,
+        "shoppers": 1064
+      },
+      {
+        "a": "1005169",
+        "b": "1005212",
+        "baskets": 1125,
+        "shoppers": 960
+      },
+      {
+        "a": "1004767",
+        "b": "1004836",
+        "baskets": 1046,
+        "shoppers": 942
+      },
+      {
+        "a": "1004767",
+        "b": "1005169",
+        "baskets": 999,
+        "shoppers": 903
+      },
+      {
+        "a": "1005115",
+        "b": "1005116",
+        "baskets": 986,
+        "shoppers": 891
+      }
+    ],
+    "country_yard": [
+      {
+        "a": "40500104",
+        "b": "40500425",
+        "baskets": 19,
+        "shoppers": 19
+      },
+      {
+        "a": "21700001",
+        "b": "21700002",
+        "baskets": 17,
+        "shoppers": 17
+      },
+      {
+        "a": "4804056",
+        "b": "40500104",
+        "baskets": 14,
+        "shoppers": 13
+      },
+      {
+        "a": "4801876",
+        "b": "40500104",
+        "baskets": 9,
+        "shoppers": 8
+      },
+      {
+        "a": "21700002",
+        "b": "21700004",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "26800030",
+        "b": "26800031",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "21700003",
+        "b": "21700004",
+        "baskets": 6,
+        "shoppers": 5
+      },
+      {
+        "a": "21700002",
+        "b": "21700003",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "1005100",
+        "b": "40500183",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "4804056",
+        "b": "21700002",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501509",
+        "b": "29501872",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501511",
+        "b": "29501872",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "40500103",
+        "b": "40500104",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "40500103",
+        "b": "40500425",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "40500104",
+        "b": "40500173",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501135",
+        "b": "29501872",
+        "baskets": 4,
+        "shoppers": 3
+      },
+      {
+        "a": "1002544",
+        "b": "100065988",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "1004249",
+        "b": "40500104",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "1005115",
+        "b": "40500104",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "5100816",
+        "b": "40500104",
+        "baskets": 3,
+        "shoppers": 3
+      }
+    ],
+    "electronics": [
+      {
+        "a": "1004833",
+        "b": "1004856",
+        "baskets": 1414,
+        "shoppers": 1210
+      },
+      {
+        "a": "1004767",
+        "b": "1004833",
+        "baskets": 906,
+        "shoppers": 761
+      },
+      {
+        "a": "1004750",
+        "b": "1004767",
+        "baskets": 447,
+        "shoppers": 411
+      },
+      {
+        "a": "1004833",
+        "b": "1004836",
+        "baskets": 404,
+        "shoppers": 366
+      },
+      {
+        "a": "1002544",
+        "b": "1002633",
+        "baskets": 402,
+        "shoppers": 376
+      },
+      {
+        "a": "1004750",
+        "b": "1004856",
+        "baskets": 351,
+        "shoppers": 307
+      },
+      {
+        "a": "1004833",
+        "b": "1005100",
+        "baskets": 332,
+        "shoppers": 314
+      },
+      {
+        "a": "1003317",
+        "b": "1005115",
+        "baskets": 312,
+        "shoppers": 288
+      },
+      {
+        "a": "1004833",
+        "b": "1004870",
+        "baskets": 285,
+        "shoppers": 264
+      },
+      {
+        "a": "1004750",
+        "b": "1004833",
+        "baskets": 284,
+        "shoppers": 252
+      },
+      {
+        "a": "4804056",
+        "b": "5100562",
+        "baskets": 245,
+        "shoppers": 227
+      },
+      {
+        "a": "1004750",
+        "b": "1004836",
+        "baskets": 231,
+        "shoppers": 209
+      },
+      {
+        "a": "1005115",
+        "b": "5100855",
+        "baskets": 190,
+        "shoppers": 158
+      },
+      {
+        "a": "1002544",
+        "b": "1004833",
+        "baskets": 177,
+        "shoppers": 171
+      },
+      {
+        "a": "4804056",
+        "b": "5100337",
+        "baskets": 161,
+        "shoppers": 155
+      },
+      {
+        "a": "1005115",
+        "b": "5100562",
+        "baskets": 155,
+        "shoppers": 145
+      },
+      {
+        "a": "1002633",
+        "b": "1004856",
+        "baskets": 149,
+        "shoppers": 145
+      },
+      {
+        "a": "1004834",
+        "b": "1004856",
+        "baskets": 147,
+        "shoppers": 129
+      },
+      {
+        "a": "1004833",
+        "b": "1005212",
+        "baskets": 146,
+        "shoppers": 139
+      },
+      {
+        "a": "1003317",
+        "b": "1004249",
+        "baskets": 144,
+        "shoppers": 127
+      }
+    ],
+    "furniture": [
+      {
+        "a": "2900958",
+        "b": "3700926",
+        "baskets": 35,
+        "shoppers": 35
+      },
+      {
+        "a": "1004856",
+        "b": "2900958",
+        "baskets": 34,
+        "shoppers": 31
+      },
+      {
+        "a": "3700926",
+        "b": "3801134",
+        "baskets": 32,
+        "shoppers": 31
+      },
+      {
+        "a": "1004767",
+        "b": "2900958",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "1004856",
+        "b": "3801134",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "1005100",
+        "b": "2900958",
+        "baskets": 25,
+        "shoppers": 25
+      },
+      {
+        "a": "1005100",
+        "b": "2900561",
+        "baskets": 23,
+        "shoppers": 22
+      },
+      {
+        "a": "2900561",
+        "b": "2900958",
+        "baskets": 19,
+        "shoppers": 18
+      },
+      {
+        "a": "1005212",
+        "b": "3801134",
+        "baskets": 18,
+        "shoppers": 18
+      },
+      {
+        "a": "1004856",
+        "b": "2900561",
+        "baskets": 18,
+        "shoppers": 14
+      },
+      {
+        "a": "2201033",
+        "b": "2240025",
+        "baskets": 18,
+        "shoppers": 2
+      },
+      {
+        "a": "4804295",
+        "b": "11400317",
+        "baskets": 17,
+        "shoppers": 16
+      },
+      {
+        "a": "3801134",
+        "b": "19300014",
+        "baskets": 17,
+        "shoppers": 15
+      },
+      {
+        "a": "1004767",
+        "b": "2900561",
+        "baskets": 17,
+        "shoppers": 13
+      },
+      {
+        "a": "1004856",
+        "b": "100082062",
+        "baskets": 17,
+        "shoppers": 3
+      },
+      {
+        "a": "1005100",
+        "b": "3801134",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "2900958",
+        "b": "3801134",
+        "baskets": 15,
+        "shoppers": 15
+      },
+      {
+        "a": "1005212",
+        "b": "2900561",
+        "baskets": 15,
+        "shoppers": 14
+      },
+      {
+        "a": "1004767",
+        "b": "3801134",
+        "baskets": 14,
+        "shoppers": 14
+      },
+      {
+        "a": "3801134",
+        "b": "3801135",
+        "baskets": 14,
+        "shoppers": 14
+      }
+    ],
+    "kids": [
+      {
+        "a": "9002787",
+        "b": "9002788",
+        "baskets": 13,
+        "shoppers": 11
+      },
+      {
+        "a": "48400005",
+        "b": "48400006",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "7002254",
+        "b": "7004492",
+        "baskets": 11,
+        "shoppers": 11
+      },
+      {
+        "a": "9002788",
+        "b": "9002789",
+        "baskets": 11,
+        "shoppers": 11
+      },
+      {
+        "a": "1500082",
+        "b": "1500258",
+        "baskets": 10,
+        "shoppers": 10
+      },
+      {
+        "a": "5100816",
+        "b": "11200192",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "26300032",
+        "b": "26500146",
+        "baskets": 9,
+        "shoppers": 5
+      },
+      {
+        "a": "1500258",
+        "b": "1500259",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "26500121",
+        "b": "26500146",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "26500142",
+        "b": "26500316",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "41600015",
+        "b": "41600018",
+        "baskets": 8,
+        "shoppers": 7
+      },
+      {
+        "a": "100148861",
+        "b": "100148883",
+        "baskets": 8,
+        "shoppers": 6
+      },
+      {
+        "a": "1005115",
+        "b": "22300003",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "5100816",
+        "b": "11200505",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "26300086",
+        "b": "26500135",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "26300086",
+        "b": "26500139",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "1004856",
+        "b": "26500139",
+        "baskets": 7,
+        "shoppers": 6
+      },
+      {
+        "a": "26300032",
+        "b": "26500145",
+        "baskets": 7,
+        "shoppers": 6
+      },
+      {
+        "a": "48400006",
+        "b": "100124517",
+        "baskets": 7,
+        "shoppers": 6
+      },
+      {
+        "a": "1004856",
+        "b": "26500146",
+        "baskets": 7,
+        "shoppers": 2
+      }
+    ],
+    "medicine": [
+      {
+        "a": "29501042",
+        "b": "29501135",
+        "baskets": 16,
+        "shoppers": 16
+      },
+      {
+        "a": "29501031",
+        "b": "29501135",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "29501031",
+        "b": "29501508",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "29501042",
+        "b": "29501508",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "29501042",
+        "b": "40800000",
+        "baskets": 5,
+        "shoppers": 5
+      },
+      {
+        "a": "29501042",
+        "b": "29501509",
+        "baskets": 5,
+        "shoppers": 3
+      },
+      {
+        "a": "29500016",
+        "b": "29501031",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501042",
+        "b": "29501137",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501042",
+        "b": "29502248",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501859",
+        "b": "29502226",
+        "baskets": 4,
+        "shoppers": 4
+      },
+      {
+        "a": "29501041",
+        "b": "29501509",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "29501041",
+        "b": "29501823",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "29502182",
+        "b": "29502724",
+        "baskets": 3,
+        "shoppers": 3
+      },
+      {
+        "a": "29501031",
+        "b": "29501426",
+        "baskets": 3,
+        "shoppers": 2
+      },
+      {
+        "a": "29501031",
+        "b": "29501917",
+        "baskets": 3,
+        "shoppers": 2
+      },
+      {
+        "a": "1004856",
+        "b": "25800035",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1004856",
+        "b": "29501016",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "1005239",
+        "b": "100008185",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "4804056",
+        "b": "29501042",
+        "baskets": 2,
+        "shoppers": 2
+      },
+      {
+        "a": "25800003",
+        "b": "25800005",
+        "baskets": 2,
+        "shoppers": 2
+      }
+    ],
+    "sport": [
+      {
+        "a": "4804055",
+        "b": "4804056",
+        "baskets": 1378,
+        "shoppers": 1170
+      },
+      {
+        "a": "1005115",
+        "b": "4804056",
+        "baskets": 887,
+        "shoppers": 806
+      },
+      {
+        "a": "4804056",
+        "b": "4804718",
+        "baskets": 693,
+        "shoppers": 552
+      },
+      {
+        "a": "1002544",
+        "b": "4804056",
+        "baskets": 557,
+        "shoppers": 509
+      },
+      {
+        "a": "4804055",
+        "b": "4804718",
+        "baskets": 450,
+        "shoppers": 402
+      },
+      {
+        "a": "1004249",
+        "b": "4804056",
+        "baskets": 430,
+        "shoppers": 350
+      },
+      {
+        "a": "4803977",
+        "b": "4804056",
+        "baskets": 367,
+        "shoppers": 313
+      },
+      {
+        "a": "1004767",
+        "b": "4804056",
+        "baskets": 326,
+        "shoppers": 307
+      },
+      {
+        "a": "1005115",
+        "b": "4804055",
+        "baskets": 324,
+        "shoppers": 303
+      },
+      {
+        "a": "1004856",
+        "b": "4804056",
+        "baskets": 304,
+        "shoppers": 279
+      },
+      {
+        "a": "1005100",
+        "b": "4804056",
+        "baskets": 302,
+        "shoppers": 269
+      },
+      {
+        "a": "1005115",
+        "b": "4804718",
+        "baskets": 290,
+        "shoppers": 247
+      },
+      {
+        "a": "4804056",
+        "b": "5100816",
+        "baskets": 276,
+        "shoppers": 256
+      },
+      {
+        "a": "1005105",
+        "b": "4804056",
+        "baskets": 271,
+        "shoppers": 262
+      },
+      {
+        "a": "4804056",
+        "b": "5100562",
+        "baskets": 245,
+        "shoppers": 227
+      },
+      {
+        "a": "4804295",
+        "b": "5100816",
+        "baskets": 195,
+        "shoppers": 179
+      },
+      {
+        "a": "4804295",
+        "b": "4804660",
+        "baskets": 182,
+        "shoppers": 163
+      },
+      {
+        "a": "1002524",
+        "b": "4804056",
+        "baskets": 177,
+        "shoppers": 167
+      },
+      {
+        "a": "4804056",
+        "b": "4804295",
+        "baskets": 175,
+        "shoppers": 165
+      },
+      {
+        "a": "1005116",
+        "b": "4804056",
+        "baskets": 171,
+        "shoppers": 163
+      }
+    ],
+    "stationery": [
+      {
+        "a": "12900361",
+        "b": "12900363",
+        "baskets": 28,
+        "shoppers": 26
+      },
+      {
+        "a": "12900362",
+        "b": "12900363",
+        "baskets": 25,
+        "shoppers": 24
+      },
+      {
+        "a": "12900361",
+        "b": "12900362",
+        "baskets": 25,
+        "shoppers": 23
+      },
+      {
+        "a": "12900110",
+        "b": "12900111",
+        "baskets": 17,
+        "shoppers": 16
+      },
+      {
+        "a": "12900178",
+        "b": "12900179",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "12900179",
+        "b": "12900181",
+        "baskets": 12,
+        "shoppers": 12
+      },
+      {
+        "a": "12900179",
+        "b": "12900192",
+        "baskets": 11,
+        "shoppers": 10
+      },
+      {
+        "a": "12900360",
+        "b": "12900361",
+        "baskets": 10,
+        "shoppers": 10
+      },
+      {
+        "a": "12901426",
+        "b": "12901428",
+        "baskets": 10,
+        "shoppers": 10
+      },
+      {
+        "a": "12900360",
+        "b": "12900363",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "12901428",
+        "b": "12901429",
+        "baskets": 9,
+        "shoppers": 9
+      },
+      {
+        "a": "12900178",
+        "b": "12900181",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "12901427",
+        "b": "12901428",
+        "baskets": 8,
+        "shoppers": 8
+      },
+      {
+        "a": "12900181",
+        "b": "12900192",
+        "baskets": 8,
+        "shoppers": 7
+      },
+      {
+        "a": "12900360",
+        "b": "12900362",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "12901426",
+        "b": "12901427",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "12901426",
+        "b": "12901429",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "12901427",
+        "b": "12901429",
+        "baskets": 7,
+        "shoppers": 7
+      },
+      {
+        "a": "12900085",
+        "b": "12900125",
+        "baskets": 6,
+        "shoppers": 6
+      },
+      {
+        "a": "12900178",
+        "b": "12900192",
+        "baskets": 6,
+        "shoppers": 6
+      }
+    ]
+  }
+}
