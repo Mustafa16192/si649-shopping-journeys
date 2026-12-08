@@ -486,10 +486,11 @@
 
   const dots = byId("hero-dots");
   dots.replaceChildren();
-  const repeated = row("furniture", "All", "Viewed carted item");
-  const allFurniture = row("furniture", "All", "All");
-  const rounded = Math.round(100 * (repeated.n - repeated.buyers) / (allFurniture.n - allFurniture.buyers));
-  for (let i = 0; i < 100; i++) dots.append(node("i", i < rounded ? "on" : ""));
+  for (const cat of categories.filter(c => c !== "Unknown")) {
+    const repeat = row(cat, "All", "Viewed carted item").n;
+    const leads = [...pathNames.keys()].every(path => path === "Viewed carted item" || repeat > row(cat, "All", path).n);
+    dots.append(node("i", leads ? "on" : ""));
+  }
   const options = byId("outcome-action");
   options.replaceChildren(new Option("All qualifying first carts", "All"));
   const actions = byId("actions");

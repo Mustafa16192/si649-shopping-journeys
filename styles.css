@@ -232,3 +232,5 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .trend-plot .trend-point {position:absolute;transform:translate(-50%,50%);background:#146458;border:1px solid white;border-radius:50%;width:12px;height:12px;min-height:0;padding:0}
 .trend-plot .trend-point.series-1 {background:#994627;border-radius:1px;width:9px;height:9px}
 .trend-point:focus-visible {outline:3px solid black;z-index:2}
+
+#hero-dots {grid-template-columns:repeat(13,1fr);width:min(100%,240px)}

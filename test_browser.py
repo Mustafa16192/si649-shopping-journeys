@@ -24,8 +24,8 @@ def check(url, screenshots):
         page.wait_for_selector('html[data-ready="true"]')
         assert page.locator("figure .figure-num").all_text_contents() == [f"Figure {i}" for i in range(1, 5)]
         assert page.locator('select[data-pair="1"]').count() == 1
-        assert "9 minutes 35 seconds" in page.locator("#first-view").inner_text()
-        assert page.locator("#hero-dots .on").count() == 71
+        assert "13 of 13 departments" in page.locator(".opening-stat").inner_text()
+        assert page.locator("#hero-dots .on").count() == 13
         page.locator("#action-detail summary").click()
         assert page.locator("#action-0 .share-0").inner_text() == "54.9%"
         assert "127,172" in page.locator("#branch-readout").inner_text()
@@ -35,7 +35,7 @@ def check(url, screenshots):
             assert set(control.locator("option").evaluate_all("els=>els.map(e=>e.value)")) == categories
         ranking = page.locator("#department-ranking .ranking-row")
         assert ranking.count() == len(categories)
-        page.locator("#all-departments summary").click()
+        assert page.locator("#all-departments").get_attribute("open") is not None
         assert ranking.first.inner_text().split() == ["Construction", "390,524"]
         ranking.first.click()
         assert page.locator("#department").input_value() == "construction"
