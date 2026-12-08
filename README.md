@@ -68,3 +68,7 @@ The article exporters use the seven-month event data. The purchase-timing supple
 Run `python test_browser.py` to check the rendered article and category interactions.
 
 Christopher Lee, Mustafa Mirza, and Issaram Laouan developed the article with AI assistance.
+
+### Chart interface
+
+The four main figures share a component stylesheet and locally bundled Ant Design controls. Search the product subcategory selector to move directly to a product type. The bundled controls work offline alongside the generated article. To rebuild them after changing the component source, run `npm ci` and `npm run build` in `viz-controls/`, then run `python build.py` in the article directory. The ordinary article build uses the committed bundle.

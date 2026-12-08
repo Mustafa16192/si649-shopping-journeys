@@ -44,12 +44,19 @@
       const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
       const points=rows.map((r,i)=>[100*i/(rows.length-1),100*r.sales/ceiling]);
       svg.append(svgNode("polyline",{points:points.map(([x,y])=>x+","+(100-y)).join(" "),fill:"none",stroke:"#146458","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
+      const shownMonth = activeMonth ?? rows.findIndex(r=>r.sales===max);
       rows.forEach((r,i)=>{
         const [x,y]=points[i],button=el("button","trend-point");
         button.style.left=x+"%";button.style.bottom=y+"%";
         button.title=r.label+" · "+money(r.sales)+" sales · "+count(r.orders)+" orders";
         button.setAttribute("aria-label",button.title);
-        button.setAttribute("aria-pressed",String(i===activeMonth));
+        button.setAttribute("aria-pressed",String(i===shownMonth));
+        if(i===shownMonth){
+          const value=el("span","sales-point-label",short(r.sales));
+          value.style.left=x+"%";value.style.bottom=y+"%";
+          value.dataset.position=i===0?"start":i===rows.length-1?"end":"middle";
+          plot.append(value);
+        }
         button.onclick=()=>{activeMonth=i;renderSales();host.querySelectorAll("button")[i].focus({preventScroll:true})};
         const tick=el("span","trend-month",r.label.slice(0,3));tick.style.left=x+"%";plot.append(button,tick);
       });
@@ -138,4 +145,5 @@
   document.querySelectorAll("button:disabled, select:disabled").forEach(e=>e.disabled=false);
   renderSales();window.renderJourneyFlow(data.journey);window.renderAudienceChart(data.audience);window.renderPriceChart(data.prices);window.renderBrandPairs(data.brandPairs);window.renderProductPairs(data.pairs);timing();
   document.documentElement.dataset.ready="true";
+  if (!window.prerenderCharts) window.enhanceVizControls?.();
 })();

@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 from threading import Thread
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 WIDTHS = (320, 390, 768, 1280)
@@ -325,13 +325,22 @@ def journey_interactions(page):
     details.locator('summary').click()
 
 
+def set_native(select, value):
+    """Drive the preserved native hook even when an enhanced control is visible."""
+    select.evaluate("""(el, value) => {
+        el.value = value;
+        if (el.value !== value) throw Error('Missing native option: '+value);
+        el.dispatchEvent(new Event('change', {bubbles:true}));
+    }""", value)
+
+
 def journey_downloads(page):
     chart = page.locator('#journey-flow')
     data = load('data/full_flow.json')
     category = 'electronics'
     month = '2019-10'
-    chart.locator('#tree-category').select_option(category)
-    chart.locator('#tree-month').select_option(month)
+    set_native(chart.locator('#tree-category'), category)
+    set_native(chart.locator('#tree-month'), month)
     details = chart.locator('.jt-exact')
     if not details.evaluate('el=>el.open'):
         details.locator('summary').click()
@@ -373,8 +382,8 @@ def journey_downloads(page):
         page.emulate_media(media='screen')
         if details.evaluate('el=>el.open'):
             details.locator('summary').click()
-        chart.locator('#tree-category').select_option(index=0)
-        chart.locator('#tree-month').select_option(index=0)
+        set_native(chart.locator('#tree-category'), '')
+        set_native(chart.locator('#tree-month'), '')
 
 
 def journey_layout(page):
@@ -451,8 +460,8 @@ def check_brand_controls(page, data):
     show_appendix(page)
     host = page.locator('#brand-pairs')
     assert host.is_visible() and not page.locator('#product-pairs select').is_visible()
-    assert host.get_by_label('Department').input_value() == 'All'
-    assert host.get_by_label('Show').input_value() == 'candidatePairs'
+    assert host.locator('select').nth(0).input_value() == 'All'
+    assert host.locator('select').nth(1).input_value() == 'candidatePairs'
     return exercise(page, data, """
     const root = $('#brand-pairs');
     const [cat,mode] = root.querySelectorAll('select');
@@ -517,7 +526,7 @@ def open_sku_details(page):
     disclosure = page.locator('#product-pairs').locator('xpath=ancestor::details[1]')
     if disclosure.get_attribute('open') is None:
         disclosure.locator('summary').first.click()
-    assert page.locator('#product-pairs select').is_visible()
+    assert page.locator('#product-pairs').is_visible()
 
 
 def pairs(page):
@@ -590,6 +599,105 @@ def local_server():
             thread.join()
 
 
+def enhanced_controls(page):
+    native_ids = ('sales-cat','audience-category','tree-category','tree-month','tree-trace','price-category')
+
+    def host(key):
+        return page.locator(f'.viz-select-host[data-native-id="{key}"]')
+
+    def choose(key, value, keyboard=False):
+        native = page.locator('#'+key)
+        label = native.locator(f'option[value="{value}"]').text_content()
+        combo = host(key).get_by_role('combobox')
+        if keyboard:
+            combo.focus()
+            combo.press('ArrowDown')
+        else:
+            host(key).locator(".ant-select-selector").click(timeout=5000)
+        expect(combo).to_have_attribute('aria-expanded','true')
+        combo.fill(label)
+        menu = page.locator('.ant-select-dropdown:visible')
+        option = menu.get_by_text(label, exact=True).last
+        expect(option).to_be_visible()
+        if keyboard:
+            combo.press('Enter')
+        else:
+            option.click()
+        expect(native).to_have_value(value)
+        expect(combo).to_have_attribute('aria-expanded','false')
+        expect(host(key)).to_contain_text(label)
+
+    for key in native_ids:
+        expect(host(key).get_by_role('combobox')).to_be_visible()
+        expect(page.locator('#'+key)).to_be_hidden()
+    for width in (1280,320):
+        page.set_viewport_size(dict(width=width,height=820))
+        choose('sales-cat','electronics')
+        selected_sales=next(r for r in load('data/sales.json') if r['cat']=='electronics' and r['month']=='All')
+        expect(page.locator('#sales-orders')).to_have_text(f"{selected_sales['orders']:,}")
+        sales_modes=page.locator('.viz-segment-host[data-first-id="monthly-sales"]')
+        sales_modes.get_by_text('Compare all categories',exact=True).click()
+        expect(page.locator('#compare-sales')).to_have_attribute('aria-pressed','true')
+        page.locator('#sales-chart .storebar').first.click()
+        top=max((r for r in load('data/sales.json') if r['month']=='All' and r['cat']!='All'),key=lambda r:r['sales'])
+        expect(host('sales-cat')).to_contain_text(top['cat'].capitalize())
+        sales_modes.get_by_text('Month by month',exact=True).click()
+        choose('tree-category','electronics')
+        choose('tree-month','2019-11',keyboard=True)
+        choose('tree-trace','otherCart__again',keyboard=True)
+        expect(page.locator('.jt-card[data-node=otherCart__again]')).to_have_attribute('aria-pressed','true')
+        choose('audience-category','furniture',keyboard=True)
+        expect(page.locator('#tree-category')).to_have_value('furniture')
+        expect(page.locator('#tree-month')).to_have_value('')
+        expect(host('tree-category')).to_contain_text('Furniture')
+        expect(host('tree-month')).to_contain_text('All months')
+        # A tree card writes directly to the native trace selector.
+        page.locator('.jt-card[data-node=sameCart]').click()
+        expect(page.locator('#tree-trace')).to_have_value('sameCart')
+        expect(host('tree-trace')).to_contain_text('Carted viewed item')
+        page.keyboard.press('Escape')
+        expect(host('tree-trace')).to_contain_text('All journeys')
+        basis=page.locator('.viz-segment-host[data-first-id="tree-parent"]')
+        basis.get_by_text('All views',exact=True).click()
+        expect(page.locator('#tree-all')).to_have_attribute('aria-pressed','true')
+        basis.get_by_text('Parent step',exact=True).click()
+        choose('price-category','accessories.bag',keyboard=True)
+        expect(page.locator('#price-detail')).to_contain_text('Bag')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
+        page.reload()
+        expect(host('sales-cat').get_by_role('combobox')).to_be_visible()
+    return 'desktop and mobile, searchable pointer and keyboard controls'
+
+
+def native_fallback(browser, target, offline):
+    """With enhancement disabled the hydrated charts must still respond to native controls."""
+    context=browser.new_context(offline=offline)
+    try:
+        # HTTP exercises an actual unavailable asset. The file path tests the supported opt-out.
+        blocked=[]
+        def block_bundle(route):
+            blocked.append(route.request.url)
+            route.abort()
+        if offline:
+            context.add_init_script('window.__DISABLE_VIZ_CONTROLS__=true')
+        else:
+            context.route('**/assets/viz-controls.js*',block_bundle)
+        page=context.new_page()
+        page.goto(target)
+        page.wait_for_selector('html[data-ready=true]')
+        assert offline or blocked, 'Expected the local enhancement asset to be requested'
+        assert page.locator('.viz-select-host,.viz-segment-host').count()==0
+        selector=page.locator('#audience-category')
+        expect(selector).to_be_visible()
+        selector.select_option('electronics')
+        expect(page.locator('#tree-category')).to_have_value('electronics')
+        expect(page.locator('#price-category')).to_have_value('electronics.smartphone')
+        page.locator('#sales-cat').select_option('electronics')
+        return 'native multichart selection works'
+    finally:
+        context.close()
+
+
 def check(url=None):
     failures=[]
     def run(name, fn):
@@ -617,6 +725,9 @@ def check(url=None):
                          journey_downloads, price, session_outcomes, brand_pairs, pairs, timing):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
+            run(label+' Ant Design controls',lambda: enhanced_controls(page))
+            run(label+' native fallback',lambda: native_fallback(browser,target,label=='offline file'))
+            page.reload()
             page.add_script_tag(path=str(ROOT/'qa/axe.min.js'))
             def layout(width):
                 page.set_viewport_size(dict(width=width,height=800))
@@ -628,6 +739,29 @@ def check(url=None):
                 run(f'{label} layout {width}',lambda width=width:layout(width))
                 if width in (320,1280):
                     run(f'{label} axe {width}',audit)
+                    def search_menu_audit():
+                        combo=page.locator('.viz-select-host[data-native-id="price-category"]').get_by_role('combobox')
+                        try:
+                            page.locator('.viz-select-host[data-native-id="price-category"] .ant-select-selector').click(timeout=5000)
+                            expect(combo).to_have_attribute('aria-expanded','true')
+                            menu=page.locator('.ant-select-dropdown:visible')
+                            expect(menu).to_contain_text('Smartphone')
+                            run(f'{label} unfiltered price menu axe {width}',audit)
+                            combo.fill('smartphone')
+                            expect(menu.locator('.ant-select-item-option')).to_have_count(1)
+                            expect(menu).to_contain_text('Smartphone')
+                            layout(width)
+                            audit()
+                        finally:
+                            try:
+                                combo.press('Escape')
+                                expect(combo).to_have_attribute('aria-expanded','false')
+                                expect(page.locator('.ant-select-dropdown:visible')).to_have_count(0)
+                            finally:
+                                # Isolate the next audit even when keyboard dismissal regresses.
+                                if combo.get_attribute('aria-expanded')=='true':
+                                    page.locator('#price-figure h3').click()
+                    run(f'{label} searchable menu layout and axe {width}', search_menu_audit)
                     def expanded():
                         open_sku_details(page)
                         try:
@@ -646,6 +780,8 @@ def check(url=None):
             def fallback():
                 assert page.locator('#sales-value').inner_text()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
                 main_figures(page)
+                assert page.locator('.viz-select-host').count()==0
+                assert page.locator('#sales-cat').is_visible()
                 assert page.locator('#audience-chart .aud-mark').count()==14
                 assert page.locator('#price-category').input_value()=='electronics.smartphone'
                 assert page.locator('#price-table tbody tr').count()==6

@@ -277,3 +277,7 @@ h1 em{color:var(--fern)}
 @media(max-width:600px){.outcome-bars{font-size:14px}.outcome-bars th,.outcome-bars td{padding:8px 3px}.outcome-bars td:last-child{width:27%}.outcome-rail{width:100%}.outcome-bars td:last-child span:last-child{display:block;min-width:0}}
 
 .outcome-bars .with-purchase i {background:var(--clay)}
+
+.sales-point-label {position:absolute;white-space:nowrap;pointer-events:none;transform:translate(-50%,-11px);padding:2px 7px;border-radius:5px;background:#e4f2eb;color:#194e41;font:650 12px var(--sans,system-ui);font-variant-numeric:tabular-nums}
+.sales-point-label[data-position="end"] {transform:translate(-100%,-11px)}
+.sales-point-label[data-position="start"] {transform:translateY(-11px)}

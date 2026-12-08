@@ -18,7 +18,7 @@ def render(root=ROOT):
     curves = json.loads((root/"eda/data/journeys.json").read_text())["curves"]
     bundle["timing"] = [r for r in curves if r["period"] == "All"]
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
-    for key,file in {"STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js","BRAND_VERSION":"brand_pairs.js"}.items():
+    for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js","BRAND_VERSION":"brand_pairs.js"}.items():
         values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]
     for name in ("price_chart", "audience_chart"):
         for ext,key in (("js","JS"),("css","STYLE")):
@@ -30,6 +30,7 @@ def render(root=ROOT):
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page()
+            page.add_init_script("window.prerenderCharts = true")
             page.goto(Path(temp.name).as_uri())
             page.wait_for_selector('html[data-ready="true"]')
             # Freeze the offline tree at its minimum width so its SVG links and HTML

@@ -4,8 +4,8 @@
 #price-category { max-width:100%; width:fit-content; font:inherit; padding:.35em .6em }
 #price-chart .pc-legend { font-size:.9rem; align-self:end }
 #price-chart .pc-legend::before { content:''; display:inline-block; width:24px; margin-right:7px; vertical-align:middle; border-top:2px dashed #965227 }
-#price-chart .pc-scroll,#price-chart .pc-table-wrap { overflow-x:auto; max-width:100% }
-#price-chart .pc-chart { display:block; width:100%; min-width:560px; font-family:inherit; overflow:visible }
+#price-chart .pc-table-wrap { overflow-x:auto; max-width:100% }
+#price-chart .pc-chart { display:block; width:100%; min-width:0;height:auto; font-family:inherit; overflow:visible }
 #price-chart .pc-grid { stroke:#d9dfda; stroke-width:1 }
 #price-chart .pc-average { stroke:#965227; stroke-width:2; stroke-dasharray:6 4 }
 #price-chart .pc-axis-title { font-size:13px; font-weight:650; fill:#263d36 }
@@ -29,3 +29,5 @@
 }
 #price-chart .pc-toolbar label {min-width:0;grid-template-columns:minmax(0,1fr)}
 #price-category {min-width:0}
+
+#price-chart .pc-point-label {font:600 12px var(--sans,system-ui);fill:#264b41;paint-order:stroke;stroke:white;stroke-width:3px;pointer-events:none}

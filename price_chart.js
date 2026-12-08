@@ -51,9 +51,6 @@ window.renderPriceChart = function renderPriceChart(rows) {
   selector.value = categories.has('electronics.smartphone') ? 'electronics.smartphone' : keys[0];
   const legend = add(toolbar, 'span', undefined, 'pc-legend');
   const scroll = add(host, 'div', undefined, 'pc-scroll');
-  scroll.tabIndex = 0;
-  scroll.setAttribute('role','region');
-  scroll.setAttribute('aria-label','Purchase rate by price band. Scroll horizontally if needed.');
   const chart = svg(scroll,'svg',{class:'pc-chart',role:'group','aria-label':'Purchase rate by recorded price band'});
   const detail = add(host,'p',undefined,'pc-detail');
   detail.id = 'price-detail';
@@ -70,10 +67,14 @@ window.renderPriceChart = function renderPriceChart(rows) {
   let currentBand;
   let currentWidth;
   function draw(reset = false) {
-    // A minimum plotting width keeps six ordered intervals and their denominators legible.
-    const width = Math.max(560, Math.round(scroll.clientWidth));
+    const width = scroll.clientWidth;
+    if (!width) { currentWidth = 0; return; }
     currentWidth = width;
-    const height = 288, left = 52, right = width-12, top = 30, bottom = 186;
+    const narrow = width < 540;
+    const focusedBand = chart.contains(document.activeElement) ? document.activeElement.dataset.band : undefined;
+    const left = narrow ? 94 : 52, right = width - (narrow ? 19 : 12);
+    const top = narrow ? 54 : 30, bottom = narrow ? 330 : 186;
+    const height = narrow ? bottom + 4 : 288;
     chart.setAttribute('viewBox','0 0 '+width+' '+height);
     chart.replaceChildren();
     body.replaceChildren();
@@ -92,14 +93,27 @@ window.renderPriceChart = function renderPriceChart(rows) {
     const y = rate => bottom - rate / limit * (bottom-top);
     const spacing = (right-left)/bands.length;
     const x = i => left + (i+0.5)*spacing;
+    const rateX = rate => left + rate / limit * (right - left);
+    const rowHeight = (bottom - top) / bands.length;
     svg(chart,'text',{x:left,y:16,class:'pc-axis-title'},'Purchase rate');
-    for (let t=0;t<=4;t++) {
-      const rate = limit*t/4;
-      svg(chart,'line',{x1:left,x2:right,y1:y(rate),y2:y(rate),class:'pc-grid'});
-      svg(chart,'text',{x:left-8,y:y(rate)+4,'text-anchor':'end',class:'pc-tick'},percent.format(rate));
+    const ticks = narrow ? 2 : 4;
+    for (let t=0;t<=ticks;t++) {
+      const rate = limit*t/ticks;
+      if (narrow) {
+        svg(chart,'line',{x1:rateX(rate),x2:rateX(rate),y1:top,y2:bottom,class:'pc-grid'});
+        svg(chart,'text',{x:rateX(rate),y:top-10,'text-anchor':'middle',class:'pc-tick'},percent.format(rate));
+      } else {
+        svg(chart,'line',{x1:left,x2:right,y1:y(rate),y2:y(rate),class:'pc-grid'});
+        svg(chart,'text',{x:left-8,y:y(rate)+4,'text-anchor':'end',class:'pc-tick'},percent.format(rate));
+      }
     }
-    if (average !== null) svg(chart,'line',{x1:left,x2:right,y1:y(average),y2:y(average),class:'pc-average'});
-    svg(chart,'text',{x:(left+right)/2,y:280,'text-anchor':'middle',class:'pc-axis-title'},'Product price (recorded units)');
+    if (average !== null) {
+      const line = narrow ? {x1:rateX(average),x2:rateX(average),y1:top,y2:bottom} :
+        {x1:left,x2:right,y1:y(average),y2:y(average)};
+      svg(chart,'line',{...line,class:'pc-average'});
+    }
+    if (narrow) svg(chart,'text',{x:4,y:top-10,class:'pc-axis-title'},'Price band');
+    else svg(chart,'text',{x:(left+right)/2,y:280,'text-anchor':'middle',class:'pc-axis-title'},'Product price (recorded units)');
     const bandButtons = [];
     const descriptions = [];
     function selectBand(index) {
@@ -117,22 +131,33 @@ window.renderPriceChart = function renderPriceChart(rows) {
       const button = svg(chart,'g',{class:'pc-band','data-band':i,role:'button',tabindex:0,'aria-label':sentence});
       bandButtons.push(button);
       svg(button,'title',{},sentence);
-      svg(button,'rect',{x:x(i)-spacing/2+2,y:top-7,width:spacing-4,height:bottom-top+74,rx:4,class:'pc-hit'});
+      const rowY = top+(i+0.5)*rowHeight;
+      const hit = narrow ? {x:1,y:rowY-rowHeight/2+1,width:width-2,height:rowHeight-2} :
+        {x:x(i)-spacing/2+2,y:top-7,width:spacing-4,height:bottom-top+74};
+      svg(button,'rect',{...hit,rx:4,class:'pc-hit'});
       if (rate !== null) {
-        svg(button,'circle',{cx:x(i),cy:y(rate),r:5.5,class:'pc-dot'});
+        const cx = narrow ? rateX(rate) : x(i);
+        const cy = narrow ? rowY : y(rate);
+        svg(button,'circle',{cx,cy,r:5.5,class:'pc-dot'});
+        const labelLeft = narrow && cx > (left+right)/2;
+        svg(button,'text',{x:narrow ? cx+(labelLeft ? -9 : 9) : cx,y:narrow ? cy+4 : cy-11,
+          'text-anchor':narrow ? (labelLeft ? 'end' : 'start') : 'middle',class:'pc-point-label'},
+          (100*rate).toFixed(1)+'%');
       } else {
-        svg(button,'text',{x:x(i),y:(top+bottom)/2,'text-anchor':'middle',class:'pc-missing'},row ? 'No shoppers' : 'No record');
+        svg(button,'text',{x:narrow ? (left+right)/2 : x(i),y:narrow ? rowY+4 : (top+bottom)/2,
+          'text-anchor':'middle',class:'pc-missing'},row ? 'No shoppers' : 'No record');
       }
-      svg(button,'text',{x:x(i),y:bottom+20,'text-anchor':'middle',class:'pc-band-label'},bands[i]);
-      svg(button,'text',{x:x(i),y:bottom+41,'text-anchor':'middle',class:'pc-tick'},row ? compact.format(row.shoppers)+' shoppers' : 'No count');
+      const labelPosition = narrow ? {x:4,'text-anchor':'start'} : {x:x(i),'text-anchor':'middle'};
+      svg(button,'text',{...labelPosition,y:narrow ? rowY-2 : bottom+20,class:'pc-band-label'},bands[i]);
+      svg(button,'text',{...labelPosition,y:narrow ? rowY+14 : bottom+41,class:'pc-tick'},row ? compact.format(row.shoppers)+' shoppers' : 'No count');
       button.addEventListener('focus',() => selectBand(i));
       button.addEventListener('click',() => selectBand(i));
       button.addEventListener('keydown',event => {
         if (['Enter',' '].includes(event.key)) {
           event.preventDefault(); selectBand(i);
-        } else if (['ArrowLeft','ArrowRight'].includes(event.key)) {
+        } else if ((narrow ? ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'] : ['ArrowLeft','ArrowRight']).includes(event.key)) {
           event.preventDefault();
-          bandButtons[Math.max(0,Math.min(5,i+(event.key==='ArrowRight'?1:-1)))].focus();
+          bandButtons[Math.max(0,Math.min(5,i+(['ArrowRight','ArrowDown'].includes(event.key)?1:-1)))].focus();
         }
       });
       const tr = add(body,'tr');
@@ -144,10 +169,11 @@ window.renderPriceChart = function renderPriceChart(rows) {
       currentBand = entries.reduce((best,row,i) => (row?.shoppers ?? -1) > (entries[best]?.shoppers ?? -1) ? i : best,0);
     }
     selectBand(currentBand);
+    if (focusedBand !== undefined) bandButtons[Number(focusedBand)].focus({preventScroll:true});
   }
   selector.addEventListener('change',() => draw(true));
   const observer = new ResizeObserver(() => {
-    if (Math.max(560,Math.round(scroll.clientWidth)) !== currentWidth) draw();
+    if (scroll.clientWidth !== currentWidth) draw();
   });
   host.priceObserver = observer;
   observer.observe(scroll);
