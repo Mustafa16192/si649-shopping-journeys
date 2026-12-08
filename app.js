@@ -109,12 +109,12 @@
     const scale = n => shownViews ? 174*n/shownViews : 0;
     const viewY = showViewOnly ? 112 : 94;
     const dropY = 57;
-    const cartY = showViewOnly ? Math.max(232,dropY+scale(before)+38) : viewY;
+    const cartY = showViewOnly ? Math.max(232,dropY+scale(before)+60) : viewY;
     const purchaseY = Math.max(showViewOnly ? 278 : 122,dropY+scale(shownBefore+after)+34);
     const directY = cartY+scale(carts)+14;
     const viewX = 25, cartX = 350, resultX = 674, nodeWidth = 12;
     const height = Math.max(showViewOnly ? 339 : 235,directY+scale(direct)+20,purchaseY+scale(buyers)+20);
-    const chart = svgNode("svg",{viewBox:"0 0 850 "+height,role:"img",
+    const chart = svgNode("svg",{viewBox:"0 0 890 "+height,role:"img",
       "aria-label":showViewOnly
         ? "Flows from first views to carts, purchases and no purchase within seven days. Exact counts follow in the table."
         : "Paths taken by shoppers who carted or purchased within seven days. Exact counts follow in the table."});
@@ -150,7 +150,7 @@
         const ribbon = svgNode("path",{fill:f.color,class:"sf-ribbon",d:
           "M"+from+" "+f.y1+edge(0,false)+"v"+width+edge(width,true)+"Z"});
         const tip = svgNode("title",{});
-        tip.textContent = f.label+" · "+count(f.count)+" shoppers"+(f.stageShare ? " · "+f.stageShare : "");
+        tip.textContent = f.label+" · "+count(f.count)+" shoppers · "+percent(f.count,views)+" of first viewers"+(f.stageShare ? " · "+f.stageShare : "");
         ribbon.append(tip);
         chart.append(ribbon);
       }
@@ -171,12 +171,15 @@
       ["Cart",carts,cartX,cartY,"#365f9f"],
       ["Purchase",buyers,resultX,purchaseY,"#214686"]
     ];
-    nodes.push([showViewOnly ? "No purchase in 7 days" : "No purchase after cart",shownBefore+after,resultX,dropY,"#a7502d"]);
-    for (const [label,n,x,y,color] of nodes) {
+    nodes.push([showViewOnly ? "No purchase in 7 days" : "No purchase after cart",shownBefore+after,resultX,dropY,"#a7502d",!showViewOnly]);
+    for (const [label,n,x,y,color,isCartDrop = false] of nodes) {
       chart.append(svgNode("rect",{x,y,width:nodeWidth,height:scale(n),fill:color,rx:1}));
       const onRight = x === resultX;
-      svgText(onRight ? x+nodeWidth+8 : x,y-19,label,"sf-sankey-label");
-      svgText(onRight ? x+nodeWidth+8 : x,y-4,count(n),"sf-sankey-count");
+      const labelX = onRight ? x+nodeWidth+8 : x;
+      const denominator = isCartDrop ? carts : views;
+      svgText(labelX,y-34,label,"sf-sankey-label");
+      svgText(labelX,y-18,count(n)+" · "+percent(n,denominator),"sf-sankey-count");
+      svgText(labelX,y-4,isCartDrop ? "of shoppers who carted" : "of all first viewers","sf-sankey-count");
     }
   }
 

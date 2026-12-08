@@ -77,6 +77,16 @@ def shopping_funnel(page):
         check($('#sf-bypass').textContent.startsWith(num(bypass)+' shoppers'), 'Direct purchases');
         check(counts.purchase+counts.lost+bypass===counts.views,'All shoppers accounted for');
     }
+    change(selector,'electronics');
+    const diagram = $('#sf-sankey-chart');
+    check(diagram.textContent.includes('First viewers3,114,127 · 100.0%of all first viewers'),
+      'Full diagram labels the whole cohort');
+    $('#sf-hide-view-only').click();
+    for (const label of ['Viewers shown479,855 · 15.4%of all first viewers',
+        'Cart415,335 · 13.3%of all first viewers','Purchase279,102 · 9.0%of all first viewers',
+        'No purchase after cart200,753 · 48.3%of shoppers who carted'])
+      check(diagram.textContent.includes(label), 'Filtered diagram labels '+label);
+    $('#sf-hide-view-only').click();
     change(selector,'');
     check(!$('#sf-sankey-panel').hidden && $('#sf-funnel-panel').hidden,'Sankey shown by default');
     const showViewOnly = $('#sf-hide-view-only');
