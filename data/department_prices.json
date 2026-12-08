@@ -1,0 +1,590 @@
+[
+  {
+    "category": "Unknown",
+    "band": 0,
+    "shoppers": 333087,
+    "buyers": 108671,
+    "any_buyers": 143741
+  },
+  {
+    "category": "Unknown",
+    "band": 1,
+    "shoppers": 154867,
+    "buyers": 54304,
+    "any_buyers": 70596
+  },
+  {
+    "category": "Unknown",
+    "band": 2,
+    "shoppers": 102437,
+    "buyers": 35599,
+    "any_buyers": 47353
+  },
+  {
+    "category": "Unknown",
+    "band": 3,
+    "shoppers": 70944,
+    "buyers": 23687,
+    "any_buyers": 31868
+  },
+  {
+    "category": "Unknown",
+    "band": 4,
+    "shoppers": 35682,
+    "buyers": 12105,
+    "any_buyers": 15942
+  },
+  {
+    "category": "Unknown",
+    "band": 5,
+    "shoppers": 9137,
+    "buyers": 3198,
+    "any_buyers": 4001
+  },
+  {
+    "category": "accessories",
+    "band": 0,
+    "shoppers": 32926,
+    "buyers": 10469,
+    "any_buyers": 14265
+  },
+  {
+    "category": "accessories",
+    "band": 1,
+    "shoppers": 9600,
+    "buyers": 3620,
+    "any_buyers": 4709
+  },
+  {
+    "category": "accessories",
+    "band": 2,
+    "shoppers": 9152,
+    "buyers": 3589,
+    "any_buyers": 4401
+  },
+  {
+    "category": "accessories",
+    "band": 3,
+    "shoppers": 1180,
+    "buyers": 372,
+    "any_buyers": 474
+  },
+  {
+    "category": "accessories",
+    "band": 4,
+    "shoppers": 688,
+    "buyers": 205,
+    "any_buyers": 257
+  },
+  {
+    "category": "accessories",
+    "band": 5,
+    "shoppers": 282,
+    "buyers": 41,
+    "any_buyers": 59
+  },
+  {
+    "category": "apparel",
+    "band": 0,
+    "shoppers": 216135,
+    "buyers": 70311,
+    "any_buyers": 89731
+  },
+  {
+    "category": "apparel",
+    "band": 1,
+    "shoppers": 121163,
+    "buyers": 47363,
+    "any_buyers": 59284
+  },
+  {
+    "category": "apparel",
+    "band": 2,
+    "shoppers": 68400,
+    "buyers": 27426,
+    "any_buyers": 33941
+  },
+  {
+    "category": "apparel",
+    "band": 3,
+    "shoppers": 51681,
+    "buyers": 21039,
+    "any_buyers": 25604
+  },
+  {
+    "category": "apparel",
+    "band": 4,
+    "shoppers": 33385,
+    "buyers": 12370,
+    "any_buyers": 15305
+  },
+  {
+    "category": "apparel",
+    "band": 5,
+    "shoppers": 6249,
+    "buyers": 1857,
+    "any_buyers": 2369
+  },
+  {
+    "category": "appliances",
+    "band": 0,
+    "shoppers": 139645,
+    "buyers": 50094,
+    "any_buyers": 65425
+  },
+  {
+    "category": "appliances",
+    "band": 1,
+    "shoppers": 128564,
+    "buyers": 53795,
+    "any_buyers": 67048
+  },
+  {
+    "category": "appliances",
+    "band": 2,
+    "shoppers": 171253,
+    "buyers": 71596,
+    "any_buyers": 89389
+  },
+  {
+    "category": "appliances",
+    "band": 3,
+    "shoppers": 215556,
+    "buyers": 87680,
+    "any_buyers": 109990
+  },
+  {
+    "category": "appliances",
+    "band": 4,
+    "shoppers": 128092,
+    "buyers": 52959,
+    "any_buyers": 65094
+  },
+  {
+    "category": "appliances",
+    "band": 5,
+    "shoppers": 23860,
+    "buyers": 9415,
+    "any_buyers": 11669
+  },
+  {
+    "category": "auto",
+    "band": 0,
+    "shoppers": 19607,
+    "buyers": 6792,
+    "any_buyers": 8893
+  },
+  {
+    "category": "auto",
+    "band": 1,
+    "shoppers": 10205,
+    "buyers": 3992,
+    "any_buyers": 5202
+  },
+  {
+    "category": "auto",
+    "band": 2,
+    "shoppers": 13774,
+    "buyers": 5498,
+    "any_buyers": 7080
+  },
+  {
+    "category": "auto",
+    "band": 3,
+    "shoppers": 11025,
+    "buyers": 5237,
+    "any_buyers": 6705
+  },
+  {
+    "category": "auto",
+    "band": 4,
+    "shoppers": 6525,
+    "buyers": 3134,
+    "any_buyers": 3989
+  },
+  {
+    "category": "auto",
+    "band": 5,
+    "shoppers": 358,
+    "buyers": 140,
+    "any_buyers": 176
+  },
+  {
+    "category": "computers",
+    "band": 0,
+    "shoppers": 55951,
+    "buyers": 18432,
+    "any_buyers": 24918
+  },
+  {
+    "category": "computers",
+    "band": 1,
+    "shoppers": 33594,
+    "buyers": 14023,
+    "any_buyers": 17628
+  },
+  {
+    "category": "computers",
+    "band": 2,
+    "shoppers": 43844,
+    "buyers": 19181,
+    "any_buyers": 23823
+  },
+  {
+    "category": "computers",
+    "band": 3,
+    "shoppers": 43826,
+    "buyers": 17628,
+    "any_buyers": 22495
+  },
+  {
+    "category": "computers",
+    "band": 4,
+    "shoppers": 24452,
+    "buyers": 8875,
+    "any_buyers": 11940
+  },
+  {
+    "category": "computers",
+    "band": 5,
+    "shoppers": 12079,
+    "buyers": 3608,
+    "any_buyers": 5190
+  },
+  {
+    "category": "construction",
+    "band": 0,
+    "shoppers": 52492,
+    "buyers": 15736,
+    "any_buyers": 21472
+  },
+  {
+    "category": "construction",
+    "band": 1,
+    "shoppers": 72042,
+    "buyers": 30391,
+    "any_buyers": 38135
+  },
+  {
+    "category": "construction",
+    "band": 2,
+    "shoppers": 474096,
+    "buyers": 227731,
+    "any_buyers": 273528
+  },
+  {
+    "category": "construction",
+    "band": 3,
+    "shoppers": 369798,
+    "buyers": 172814,
+    "any_buyers": 205519
+  },
+  {
+    "category": "construction",
+    "band": 4,
+    "shoppers": 184839,
+    "buyers": 81436,
+    "any_buyers": 97565
+  },
+  {
+    "category": "construction",
+    "band": 5,
+    "shoppers": 263008,
+    "buyers": 116309,
+    "any_buyers": 137015
+  },
+  {
+    "category": "country_yard",
+    "band": 0,
+    "shoppers": 14738,
+    "buyers": 4744,
+    "any_buyers": 6516
+  },
+  {
+    "category": "country_yard",
+    "band": 1,
+    "shoppers": 1305,
+    "buyers": 508,
+    "any_buyers": 649
+  },
+  {
+    "category": "country_yard",
+    "band": 2,
+    "shoppers": 287,
+    "buyers": 108,
+    "any_buyers": 141
+  },
+  {
+    "category": "country_yard",
+    "band": 3,
+    "shoppers": 411,
+    "buyers": 161,
+    "any_buyers": 202
+  },
+  {
+    "category": "country_yard",
+    "band": 4,
+    "shoppers": 230,
+    "buyers": 118,
+    "any_buyers": 140
+  },
+  {
+    "category": "country_yard",
+    "band": 5,
+    "shoppers": 20,
+    "buyers": 2,
+    "any_buyers": 4
+  },
+  {
+    "category": "electronics",
+    "band": 0,
+    "shoppers": 107387,
+    "buyers": 36486,
+    "any_buyers": 47968
+  },
+  {
+    "category": "electronics",
+    "band": 1,
+    "shoppers": 77179,
+    "buyers": 30487,
+    "any_buyers": 38596
+  },
+  {
+    "category": "electronics",
+    "band": 2,
+    "shoppers": 255496,
+    "buyers": 115903,
+    "any_buyers": 139806
+  },
+  {
+    "category": "electronics",
+    "band": 3,
+    "shoppers": 264292,
+    "buyers": 113866,
+    "any_buyers": 139913
+  },
+  {
+    "category": "electronics",
+    "band": 4,
+    "shoppers": 157892,
+    "buyers": 65020,
+    "any_buyers": 80865
+  },
+  {
+    "category": "electronics",
+    "band": 5,
+    "shoppers": 124928,
+    "buyers": 48637,
+    "any_buyers": 60782
+  },
+  {
+    "category": "furniture",
+    "band": 0,
+    "shoppers": 127448,
+    "buyers": 44838,
+    "any_buyers": 58554
+  },
+  {
+    "category": "furniture",
+    "band": 1,
+    "shoppers": 51063,
+    "buyers": 22260,
+    "any_buyers": 27647
+  },
+  {
+    "category": "furniture",
+    "band": 2,
+    "shoppers": 34987,
+    "buyers": 14172,
+    "any_buyers": 17863
+  },
+  {
+    "category": "furniture",
+    "band": 3,
+    "shoppers": 14266,
+    "buyers": 4878,
+    "any_buyers": 6420
+  },
+  {
+    "category": "furniture",
+    "band": 4,
+    "shoppers": 10536,
+    "buyers": 3338,
+    "any_buyers": 4417
+  },
+  {
+    "category": "furniture",
+    "band": 5,
+    "shoppers": 4251,
+    "buyers": 1350,
+    "any_buyers": 1722
+  },
+  {
+    "category": "kids",
+    "band": 0,
+    "shoppers": 48589,
+    "buyers": 15128,
+    "any_buyers": 20674
+  },
+  {
+    "category": "kids",
+    "band": 1,
+    "shoppers": 30279,
+    "buyers": 12281,
+    "any_buyers": 15243
+  },
+  {
+    "category": "kids",
+    "band": 2,
+    "shoppers": 22958,
+    "buyers": 9747,
+    "any_buyers": 12100
+  },
+  {
+    "category": "kids",
+    "band": 3,
+    "shoppers": 8851,
+    "buyers": 3757,
+    "any_buyers": 4601
+  },
+  {
+    "category": "kids",
+    "band": 4,
+    "shoppers": 4111,
+    "buyers": 1415,
+    "any_buyers": 1755
+  },
+  {
+    "category": "kids",
+    "band": 5,
+    "shoppers": 787,
+    "buyers": 233,
+    "any_buyers": 298
+  },
+  {
+    "category": "medicine",
+    "band": 0,
+    "shoppers": 3251,
+    "buyers": 1210,
+    "any_buyers": 1568
+  },
+  {
+    "category": "medicine",
+    "band": 1,
+    "shoppers": 529,
+    "buyers": 203,
+    "any_buyers": 291
+  },
+  {
+    "category": "medicine",
+    "band": 2,
+    "shoppers": 8,
+    "buyers": 5,
+    "any_buyers": 5
+  },
+  {
+    "category": "medicine",
+    "band": 3,
+    "shoppers": 13,
+    "buyers": 8,
+    "any_buyers": 9
+  },
+  {
+    "category": "medicine",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0,
+    "any_buyers": 0
+  },
+  {
+    "category": "medicine",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0,
+    "any_buyers": 0
+  },
+  {
+    "category": "sport",
+    "band": 0,
+    "shoppers": 115893,
+    "buyers": 42917,
+    "any_buyers": 54805
+  },
+  {
+    "category": "sport",
+    "band": 1,
+    "shoppers": 30343,
+    "buyers": 12767,
+    "any_buyers": 15929
+  },
+  {
+    "category": "sport",
+    "band": 2,
+    "shoppers": 120975,
+    "buyers": 56917,
+    "any_buyers": 65240
+  },
+  {
+    "category": "sport",
+    "band": 3,
+    "shoppers": 37824,
+    "buyers": 14080,
+    "any_buyers": 16725
+  },
+  {
+    "category": "sport",
+    "band": 4,
+    "shoppers": 3776,
+    "buyers": 1207,
+    "any_buyers": 1541
+  },
+  {
+    "category": "sport",
+    "band": 5,
+    "shoppers": 1038,
+    "buyers": 361,
+    "any_buyers": 448
+  },
+  {
+    "category": "stationery",
+    "band": 0,
+    "shoppers": 2144,
+    "buyers": 541,
+    "any_buyers": 710
+  },
+  {
+    "category": "stationery",
+    "band": 1,
+    "shoppers": 475,
+    "buyers": 172,
+    "any_buyers": 208
+  },
+  {
+    "category": "stationery",
+    "band": 2,
+    "shoppers": 244,
+    "buyers": 102,
+    "any_buyers": 136
+  },
+  {
+    "category": "stationery",
+    "band": 3,
+    "shoppers": 233,
+    "buyers": 114,
+    "any_buyers": 137
+  },
+  {
+    "category": "stationery",
+    "band": 4,
+    "shoppers": 43,
+    "buyers": 6,
+    "any_buyers": 12
+  },
+  {
+    "category": "stationery",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 2,
+    "any_buyers": 2
+  }
+]

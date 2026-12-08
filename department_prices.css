@@ -1,0 +1,31 @@
+.price-scroll { overflow-x: auto; padding: 3px; }
+#department-heatmap { min-width: 620px; width: 100%; border-collapse: separate; border-spacing: 3px; }
+#department-heatmap th, #department-heatmap td { padding: 0; border: 0; }
+#department-heatmap th { padding-inline: 5px; }
+#department-heatmap th:first-child { position: sticky; left: 0; z-index: 1; background: white; text-align: left; }
+#department-heatmap td { width: 13%; }
+#department-heatmap button {
+  display: grid; place-content: center; gap: 0; border: 0; border-radius: 4px;
+  width: 100%; min-height: 44px; padding: 2px; line-height: 1.05;
+  background: color-mix(in srgb, #79ada3 var(--intensity), #fafbf9);
+  color: #17332d; font-variant-numeric: tabular-nums;
+}
+#department-heatmap button:hover { box-shadow: inset 0 0 0 2px #17675d; }
+#department-heatmap button:focus-visible { outline: 2px solid #17675d; outline-offset: -2px; }
+#department-heatmap small { margin-top: 3px; }
+.price-key { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.price-key span { flex: 0 0 56px; height: 10px; border-radius: 3px; background: linear-gradient(90deg,#f1f5f2,#9bc2b8); border: 1px solid #9bb4aa; }
+.department-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; margin-top: .75rem; }
+.department-legend span::before { content: ""; display: inline-block; width: 1.3rem; margin: 0 .4rem .22rem 0; border-bottom: 3px solid var(--series); }
+.department-legend span:nth-child(2)::before { border-bottom-style: dashed; }
+#department-comparison { min-width: 500px; max-width: 900px; margin: auto; }
+#department-comparison svg { display: block; width: 100%; overflow: visible; font-size: 13px; }
+#department-comparison text { fill: #19342e; }
+.dp-grid { stroke: #cad7d2; stroke-width: 1; }
+.dp-highlight { fill: #e5efeb; }
+.dp-band { cursor: pointer; }
+.dp-target { fill: transparent; }
+.dp-band:focus-visible .dp-target { stroke: #17675d; stroke-width: 2; }
+@media print { .price-scroll { overflow: visible; } }
+.dp-value { font-weight: 650; paint-order: stroke; stroke: white; stroke-width: 3px; }
+#department-heatmap button small { color: #17332d; }

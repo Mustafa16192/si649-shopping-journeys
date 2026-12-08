@@ -49,7 +49,7 @@ def show_appendix(page, show=True):
 
 
 def main_figures(page):
-    hosts = ['#sales-chart', '#audience-chart', '#journey-flow', '#price-chart']
+    hosts = ['#session-rows', '#journey-flow', '#department-heatmap', '#department-comparison']
     actual = page.locator('figure').evaluate_all("""
         figures=>figures.filter(f=>!f.closest('#more-analyses')).map(f=>[
           f.querySelector('.figure-num')?.textContent.trim(),
@@ -61,12 +61,11 @@ def main_figures(page):
         assert number == f'Figure {i}' and host in ids, (number, ids, host)
     appendix = page.locator('details#more-analyses')
     assert not appendix.evaluate('el=>el.open'), 'Additional analyses must start collapsed'
-    for selector in ('#session-rows', '#brand-pairs', '#timing-chart'):
+    for selector in ('#sales-chart', '#audience-chart', '#price-chart', '#brand-pairs', '#timing-chart'):
         assert appendix.locator(selector).count() == 1, selector
 
 
 def session_outcomes(page):
-    show_appendix(page)
     source=load('data/session_outcomes.json')
     atlas={r['outcome']:r['n'] for r in load('eda/data/eda.json')['sessionOutcomes'] if r['period']=='All'}
     assert {k:n for k,n in source['All'].items() if n}==atlas
@@ -90,6 +89,34 @@ def session_outcomes(page):
     }
     change(c,'All');
     return Object.keys(data).length;
+    """)
+
+
+def department_prices(page):
+    source = load('data/department_prices.json')
+    return exercise(page, source, """
+    const select = $('#price-dept-a');
+    const heatmap = all('#department-heatmap td button');
+    check(heatmap.length === data.length, 'Every department and band has a cell');
+    sameOptions(select, [...new Set(data.map(r=>r.category))]);
+    for (const metric of ['buyers','any_buyers']) {
+        $(metric === 'buyers' ? '#price-same' : '#price-any').click();
+        for (const category of [...select.options].map(o=>o.value)) {
+            change(select,category);
+            const rows = all('#department-price-table tbody tr');
+            for (const record of data.filter(r=>r.category===category)) {
+                check(record.buyers<=record.any_buyers && record.any_buyers<=record.shoppers, 'Nested counts');
+                const text = rows[record.band].cells[1].textContent;
+                check(record.shoppers ? text.includes(num(record[metric])+' of '+num(record.shoppers)) :
+                    text === 'No eligible shoppers', category+' '+metric+' '+record.band);
+            }
+        }
+    }
+    heatmap[2].click();
+    check($('#comparison-detail').textContent.startsWith('100–<200') &&
+        heatmap[2].getAttribute('aria-label').startsWith(select.selectedOptions[0].text+', '), 'Heatmap drilldown');
+    check($('#price-same').getAttribute('aria-pressed')==='true', 'Heatmap uses same-item rate');
+    return heatmap.length+' cells and both outcomes';
     """)
 
 
@@ -600,6 +627,7 @@ def local_server():
 
 
 def enhanced_controls(page):
+    show_appendix(page)
     native_ids = ('sales-cat','audience-category','tree-category','tree-month','tree-trace','price-category')
 
     def host(key):
@@ -665,6 +693,7 @@ def enhanced_controls(page):
         expect(page.locator('#price-detail')).to_contain_text('Bag')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
         page.reload()
+        show_appendix(page)
         expect(host('sales-cat').get_by_role('combobox')).to_be_visible()
     return 'desktop and mobile, searchable pointer and keyboard controls'
 
@@ -687,6 +716,7 @@ def native_fallback(browser, target, offline):
         page.wait_for_selector('html[data-ready=true]')
         assert offline or blocked, 'Expected the local enhancement asset to be requested'
         assert page.locator('.viz-select-host,.viz-segment-host').count()==0
+        show_appendix(page)
         selector=page.locator('#audience-category')
         expect(selector).to_be_visible()
         selector.select_option('electronics')
@@ -722,7 +752,7 @@ def check(url=None):
                 main_figures(page)
             run(label+' hydration',ready)
             for test in (sales, audience, journey, journey_layout, journey_interactions,
-                         journey_downloads, price, session_outcomes, brand_pairs, pairs, timing):
+                         journey_downloads, price, session_outcomes, department_prices, brand_pairs, pairs, timing):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
             run(label+' Ant Design controls',lambda: enhanced_controls(page))
@@ -740,16 +770,16 @@ def check(url=None):
                 if width in (320,1280):
                     run(f'{label} axe {width}',audit)
                     def search_menu_audit():
-                        combo=page.locator('.viz-select-host[data-native-id="price-category"]').get_by_role('combobox')
+                        combo=page.locator('.viz-select-host[data-native-id="price-dept-a"]').get_by_role('combobox')
                         try:
-                            page.locator('.viz-select-host[data-native-id="price-category"] .ant-select-selector').click(timeout=5000)
+                            page.locator('.viz-select-host[data-native-id="price-dept-a"] .ant-select-selector').click(timeout=5000)
                             expect(combo).to_have_attribute('aria-expanded','true')
                             menu=page.locator('.ant-select-dropdown:visible')
-                            expect(menu).to_contain_text('Smartphone')
+                            expect(menu).to_contain_text('Electronics')
                             run(f'{label} unfiltered price menu axe {width}',audit)
-                            combo.fill('smartphone')
+                            combo.fill('electronics')
                             expect(menu.locator('.ant-select-item-option')).to_have_count(1)
-                            expect(menu).to_contain_text('Smartphone')
+                            expect(menu).to_contain_text('Electronics')
                             layout(width)
                             audit()
                         finally:
@@ -760,7 +790,7 @@ def check(url=None):
                             finally:
                                 # Isolate the next audit even when keyboard dismissal regresses.
                                 if combo.get_attribute('aria-expanded')=='true':
-                                    page.locator('#price-figure h3').click()
+                                    page.locator('#price-comparison h3').click()
                     run(f'{label} searchable menu layout and axe {width}', search_menu_audit)
                     def expanded():
                         open_sku_details(page)
@@ -778,14 +808,14 @@ def check(url=None):
             page=static.new_page()
             page.goto(target)
             def fallback():
-                assert page.locator('#sales-value').inner_text()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
+                assert page.locator('#sales-value').text_content()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
                 main_figures(page)
                 assert page.locator('.viz-select-host').count()==0
+                show_appendix(page)
                 assert page.locator('#sales-cat').is_visible()
                 assert page.locator('#audience-chart .aud-mark').count()==14
                 assert page.locator('#price-category').input_value()=='electronics.smartphone'
                 assert page.locator('#price-table tbody tr').count()==6
-                show_appendix(page)
                 assert page.locator('#brand-pairs .bp-row').first.is_visible()
                 assert page.locator('#brand-pairs .bp-detail').is_visible()
                 assert not page.locator('#product-pairs select').is_visible()

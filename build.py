@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def render(root=ROOT):
-    files = {"prices":"price_followthrough.json","sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json","outcomes":"session_outcomes.json","brandPairs":"brand_pairs.json"}
+    files = {"departmentPrices":"department_prices.json","prices":"price_followthrough.json","sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json","outcomes":"session_outcomes.json","brandPairs":"brand_pairs.json"}
     bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
     summary = json.loads((root/"eda/data/eda.json").read_text())["summary"]
     bundle["audience"] = [{key:r[key] for key in ("category","users","buyers")} for r in summary if r["period"] == "All" and r["category"] != "All"]
@@ -20,7 +20,7 @@ def render(root=ROOT):
     values = {"DATA": json.dumps(bundle, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")}
     for key,file in {"COMPONENT_STYLE":"chart-components.css","CONTROL_VERSION":"assets/viz-controls.js","STYLE_VERSION":"styles.css","APP_VERSION":"app.js","TREE_STYLE_VERSION":"journey_tree.css","TREE_VERSION":"journey_tree_data.js","FLOW_VERSION":"journey_flow.js","PAIR_VERSION":"product_pairs.js","BRAND_VERSION":"brand_pairs.js"}.items():
         values[key] = hashlib.sha256((root/file).read_bytes()).hexdigest()[:12]
-    for name in ("price_chart", "audience_chart"):
+    for name in ("price_chart", "audience_chart", "department_prices"):
         for ext,key in (("js","JS"),("css","STYLE")):
             values[name.upper()+"_"+key] = hashlib.sha256((root/(name+"."+ext)).read_bytes()).hexdigest()[:12]
     html = re.sub(r"__([A-Z_]+)__", lambda match: str(values[match.group(1)]), (root / "template.html").read_text())

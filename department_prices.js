@@ -1,0 +1,194 @@
+"use strict";
+
+window.renderDepartmentPrices = function (rows) {
+  const bands = ["0–<50", "50–<100", "100–<200", "200–<400", "400–<800", "800+"];
+  const number = new Intl.NumberFormat("en-US");
+  const compact = new Intl.NumberFormat("en-US", {notation:"compact", maximumFractionDigits:1});
+  const percent = ratio => ratio === null ? "—" : (ratio * 100).toFixed(1) + "%";
+  const name = category => category === "Unknown" ? "Missing department" :
+    category[0].toUpperCase() + category.slice(1).replaceAll("_", " ");
+  const byId = id => document.getElementById(id);
+  const carted = row => row.buyers;
+  const any = row => row.any_buyers;
+  const rate = (row, buyers = carted) => row.shoppers ? buyers(row) / row.shoppers : null;
+  const byCategory = new Map();
+  for (const row of rows) {
+    if (!byCategory.has(row.category)) byCategory.set(row.category, []);
+    byCategory.get(row.category)[row.band] = row;
+  }
+  const categories = [...byCategory.keys()].sort((a,b) =>
+    a === "Unknown" ? 1 : b === "Unknown" ? -1 : name(a).localeCompare(name(b)));
+  const selects = [byId("price-dept-a"), byId("price-dept-b")];
+  selects.forEach((select, i) => {
+    select.replaceChildren(...categories.map(category => new Option(name(category), category)));
+    select.value = ["electronics", "furniture"][i];
+  });
+  const sameButton = byId("price-same");
+  const anyButton = byId("price-any");
+  const colors = ["#17675d", "#9b4a28"];
+  let buyers = carted;
+  let activeBand = 0;
+
+  function header(table, labels) {
+    const row = table.createTHead().insertRow();
+    for (const label of labels) {
+      const cell = document.createElement("th");
+      cell.textContent = label;
+      cell.scope = "col";
+      row.append(cell);
+    }
+  }
+
+  function svg(parent, tag, attributes, label) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+    if (label) node.textContent = label;
+    parent.append(node);
+    return node;
+  }
+
+  function counts(row, tally) {
+    if (!row.shoppers) return "No eligible shoppers";
+    return number.format(tally(row)) + " of " + number.format(row.shoppers) +
+      " shoppers (" + percent(rate(row,tally)) + ")";
+  }
+
+  function drawComparison() {
+    sameButton.setAttribute("aria-pressed", String(buyers === carted));
+    anyButton.setAttribute("aria-pressed", String(buyers === any));
+    const series = selects.map(select => byCategory.get(select.value));
+    const labels = selects.map(select => name(select.value));
+    const legend = byId("department-legend");
+    legend.replaceChildren(...labels.map((label, i) => {
+      const item = document.createElement("span");
+      item.style.setProperty("--series", colors[i]);
+      item.textContent = label;
+      return item;
+    }));
+
+    const host = byId("department-comparison");
+    host.replaceChildren();
+    const chart = svg(host,"svg",{viewBox:"0 0 680 306", role:"group",
+      "aria-label":"Purchase rate by price of the carted item. Select a price band for exact counts."});
+    const top = 26, bottom = 238, left = 55, right = 643;
+    const step = (right-left)/(bands.length-1);
+    const x = band => left + step * band;
+    const y = value => bottom - value * (bottom-top);
+    for (const tick of [0,.25,.5,.75,1]) {
+      svg(chart,"line",{x1:left,x2:right,y1:y(tick),y2:y(tick),class:"dp-grid"});
+      svg(chart,"text",{x:left-11,y:y(tick)+4,"text-anchor":"end"},Math.round(tick*100)+"%");
+    }
+    svg(chart,"text",{x:(right+left)/2,y:291,"text-anchor":"middle"},"Recorded price of carted item");
+    const highlight = svg(chart,"rect",{y:top,width:44,height:bottom-top,rx:5,class:"dp-highlight"});
+
+    series.forEach((entries,i) => {
+      let path = "", hasPrevious = false;
+      entries.forEach((row,band) => {
+        const value = rate(row,buyers);
+        if (value !== null) path += (hasPrevious ? " L" : " M") + x(band) + " " + y(value);
+        hasPrevious = value !== null;
+      });
+      svg(chart,"path",{d:path,stroke:colors[i],fill:"none","stroke-width":2.5,
+        "stroke-dasharray":i ? "6 4" : "none"});
+      entries.forEach((row,band) => {
+        const value = rate(row,buyers);
+        if (value === null) return;
+        if (i === 0) svg(chart,"circle",{cx:x(band),cy:y(value),r:5,fill:colors[i]});
+        else svg(chart,"rect",{x:x(band)-4,y:y(value)-4,width:8,height:8,fill:colors[i]});
+        const other = rate(series[1-i][band],buyers);
+        const close = other !== null && Math.abs(y(value)-y(other)) < 20;
+        const offset = close && (value < other || (value === other && i === 1)) ? 18 : -10;
+        svg(chart,"text",{x:x(band),y:y(value)+offset,"text-anchor":"middle",
+          class:"dp-value",style:"fill:"+colors[i]},percent(value));
+      });
+    });
+
+    const buttons = [];
+    function selectBand(band) {
+      activeBand = band;
+      highlight.setAttribute("x", x(band)-22);
+      byId("comparison-detail").textContent = bands[band] + " · " +
+        labels.map((label,i) => label + " · " + counts(series[i][band],buyers)).join(" | ");
+      buttons.forEach((button,i) => button.setAttribute("aria-pressed",String(i === band)));
+    }
+    bands.forEach((label,band) => {
+      const button = svg(chart,"g",{role:"button",tabindex:0,class:"dp-band",
+        "aria-label":label + ". " + labels.map((dept,i) => dept + ": " + counts(series[i][band],buyers)).join(". ")});
+      buttons.push(button);
+      svg(button,"rect",{x:x(band)-27,y:top-4,width:54,height:253,rx:5,class:"dp-target"});
+      svg(button,"text",{x:x(band),y:262,"text-anchor":"middle"},label);
+      button.addEventListener("pointerenter",() => selectBand(band));
+      button.addEventListener("focus",() => selectBand(band));
+      button.addEventListener("click",() => selectBand(band));
+      button.addEventListener("keydown",event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectBand(band);
+        }
+      });
+    });
+    selectBand(activeBand);
+
+    const table = byId("department-price-table");
+    table.replaceChildren();
+    header(table,["Price band", ...labels]);
+    const body = table.createTBody();
+    bands.forEach((label,band) => {
+      const row = body.insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = label;
+      row.append(heading);
+      series.forEach(entries => { row.insertCell().textContent = counts(entries[band],buyers); });
+    });
+  }
+
+  function inspect(row) {
+    byId("heatmap-detail").textContent = name(row.category) + " · " + bands[row.band] +
+      " · " + counts(row,carted);
+  }
+
+  const heatmap = byId("department-heatmap");
+  heatmap.replaceChildren();
+  header(heatmap,["Department", ...bands]);
+  const body = heatmap.createTBody();
+  for (const category of categories) {
+    const tr = body.insertRow();
+    const label = document.createElement("th");
+    label.scope = "row";
+    label.textContent = name(category);
+    tr.append(label);
+    for (const row of byCategory.get(category)) {
+      const cell = tr.insertCell();
+      const conversion = rate(row);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label",name(category) + ", " + bands[row.band] +
+        ": " + counts(row,carted) + ". Show comparison.");
+      button.style.setProperty("--intensity", conversion === null ? "0%" : (conversion*66+8) + "%");
+      const value = document.createElement("strong");
+      value.textContent = percent(conversion);
+      const volume = document.createElement("small");
+      volume.textContent = compact.format(row.shoppers);
+      button.append(value,volume);
+      button.addEventListener("focus",() => inspect(row));
+      button.addEventListener("click",() => {
+        inspect(row);
+        if (selects[1].value === category) selects[1].value = selects[0].value === category ?
+          categories.find(option => option !== category) : selects[0].value;
+        selects[0].value = category;
+        activeBand = row.band;
+        buyers = carted;
+        drawComparison();
+        byId("price-comparison").scrollIntoView({block:"start"});
+        selects[0].focus({preventScroll:true});
+      });
+      cell.append(button);
+    }
+  }
+  selects.forEach(select => { select.onchange = drawComparison; });
+  sameButton.onclick = () => { buyers = carted; drawComparison(); };
+  anyButton.onclick = () => { buyers = any; drawComparison(); };
+  inspect(byCategory.get("electronics")[0]);
+  drawComparison();
+};

@@ -180,7 +180,7 @@ window.enhanceVizControls = function enhanceVizControls() {
   story.querySelectorAll('select').forEach(native => {
     if (!mounted.has(native)) mounted.set(native,searchable(native));
   });
-  for (const ids of [['monthly-sales','compare-sales'],['tree-parent','tree-all']]) {
+  for (const ids of [['monthly-sales','compare-sales'],['tree-parent','tree-all'],['price-same','price-any']]) {
     const buttons = ids.map(id => document.getElementById(id));
     if (buttons.every(button => button && story.contains(button)) && !mounted.has(buttons[0]))
       mounted.set(buttons[0],segmented(buttons));

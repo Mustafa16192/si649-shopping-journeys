@@ -4,18 +4,18 @@ Team 13’s SI 649 article follows shopping activity at one online store from Oc
 
 | Figure | Owner’s question | What gets counted |
 | --- | --- | --- |
-| 1. Sales by department | Which categories drove sales, and when? | Purchase-event prices and distinct purchasing sessions |
-| 2. Audience and buyer rate | Where do many people visit but few buy? | Distinct recorded users and category purchasers over all seven months |
-| 3. Shopping journey | What happened to the first product a shopper viewed? | One seven-day path per qualifying shopper |
-| 4. Cart price and follow-through | Which price bands have lower same-item purchase rates? | One first eligible cart per shopper within a recorded subcategory |
+| 1. Recorded session outcomes | Which shopping steps appear together? | Distinct shopper-session pairs |
+| 2. Shopping journey | What happened to the first product a shopper viewed? | One seven-day path per qualifying shopper |
+| 3. Department and price heatmap | Which price segments merit a closer look? | One first eligible cart per shopper and department |
+| 4. Price comparison | How do same-item and any-item purchase rates vary across price bands? | The same cart cohort as Figure 3 |
 
 ## How to read the figures and cohorts
 
-**1. Sales.** Select a category to update the total sales and order count above the monthly line. Switch to the category ranking to compare the full seven-month period. The purchase event determines the month and department. Sales sum recorded prices, including repeated purchase events, in the dataset’s price units. The source has no order ID, so an order is a distinct shopper/session pair with a purchase in the selected scope. A session can span months or departments. Use the precomputed total for each scope when reporting orders. Across the store, 6,848,824 purchase events total 2,057,447,227.86 price units. Four events lack a complete shopper/session key and contribute only to sales. [Sales export](export_sales.py)
+**Supplement: sales.** Select a category to update the total sales and order count above the monthly line. Switch to the category ranking to compare the full seven-month period. The purchase event determines the month and department. Sales sum recorded prices, including repeated purchase events, in the dataset’s price units. The source has no order ID, so an order is a distinct shopper/session pair with a purchase in the selected scope. A session can span months or departments. Use the precomputed total for each scope when reporting orders. Across the store, 6,848,824 purchase events total 2,057,447,227.86 price units. Four events lack a complete shopper/session key and contribute only to sales. [Sales export](export_sales.py)
 
-**Recorded session outcomes.** Storewide counts reproduce chart 19 of the EDA. The category filter classifies sessions using only events in that department and recalculates the denominator. Sessions with activity in several departments can appear in each. A purchase without an earlier recorded cart still counts as a purchase. [Session outcome export](export_session_outcomes.py)
+**1. Recorded session outcomes.** Storewide counts reproduce chart 19 of the EDA. The category filter classifies sessions using only events in that department and recalculates the denominator. Sessions with activity in several departments can appear in each. A purchase without an earlier recorded cart still counts as a purchase. [Session outcome export](export_session_outcomes.py)
 
-**3. Journey.** The horizontal decision tree starts with 15,054,841 shoppers. Each enters once at their earliest observed view anywhere in the store. At that timestamp, all recorded events must be views of a single identifiable SKU, and seven full days of follow-up must be available. Filter by the first view’s category or month, or trace a branch. Fixed-height cards preserve each path. Connector widths scale logarithmically with the shopper count. Read the exact counts and toggle between the share of the parent step and the share of all qualifying views. Subsequent events can occur in another session, category, or month. [Journey export](export_journey_flow.py)
+**2. Journey.** The horizontal decision tree starts with 15,054,841 shoppers. Each enters once at their earliest observed view anywhere in the store. At that timestamp, all recorded events must be views of a single identifiable SKU, and seven full days of follow-up must be available. Filter by the first view’s category or month, or trace a branch. Fixed-height cards preserve each path. Connector widths scale logarithmically with the shopper count. Read the exact counts and toggle between the share of the parent step and the share of all qualifying views. Subsequent events can occur in another session, category, or month. [Journey export](export_journey_flow.py)
 
 Follow the first cart before purchase, any further cart addition before purchase, and the observed purchase outcome. A purchase without an earlier cart remains visible. The seven-month extract contains three observed first-cart branches. The no-preceding-cart branch connects directly to its outcomes. Each outcome card checks every purchase in the window: a shopper who bought the viewed SKU and another SKU counts under the viewed SKU. “No purchase” refers to the seven-day window. [Journey renderer](journey_flow.js)
 
@@ -27,7 +27,9 @@ Select a pair to compare two rates. For products A and B, the conditional rate i
 
 **Supplement: time to purchase.** The storewide curve starts each shopper’s clock at their first observed view anywhere. A department selection starts a new clock at that shopper’s first observed view in the department and looks for a purchase in the same department. A shopper may qualify in multiple departments. The denominator contains only shoppers with full follow-up who purchased within seven days in the selected scope. The curve divides buyers who had purchased by each cutoff by those seven-day buyers. For example, the storewide 24-hour cutoff captures 789,078 buyers and misses 206,629 who bought later that week. Elapsed time includes time away from the site. [Timing analysis](eda/scripts/journeys.py)
 
-Figure 2 uses the seven-month category counts from EDA 11. Figure 3 follows an identifiable first view. Figure 4 starts a separate cohort at the first cart in each subcategory. Its rate is the share of shoppers in a band who subsequently bought that exact item within seven days. The baseline pools buyers and shoppers across all bands in the selected subcategory. The denominators differ across figures. [Cart price analysis](export_price_followthrough.py)
+**3. Heatmap and 4. Price comparison.** Both charts count the first recorded cart addition per shopper and department, requiring one identifiable item and a valid price at that time. Follow purchases strictly after the cart and within seven days. Figure 3 shows the same-item rate and number of shoppers. Selecting a cell sets the first department and price band in Figure 4. The comparison toggles between purchasing that exact SKU and purchasing any product in the store. Both outcomes use the same denominator. [Department price export](export_department_prices.py)
+
+The supplementary audience view uses the seven-month category counts from EDA 11. The supplementary subcategory price view follows first carts separately within each recorded subcategory. [Subcategory export](export_price_followthrough.py)
 
 ## Reproduce the article from the supplied aggregates
 
@@ -42,7 +44,7 @@ python build.py
 python -m http.server 8000
 ```
 
-Open [the local article](http://localhost:8000/) or open the generated `index.html` directly. The build reads `data/price_followthrough.json`, the category totals from `eda/data/eda.json`, `data/sales.json`, `data/session_outcomes.json`, `data/full_flow.json`, `data/product_pairs.json`, `data/brand_pairs.json`, and the all-period curves in `eda/data/journeys.json`. It embeds the aggregates into the page. Keep the local scripts, stylesheet, and assets alongside the HTML when serving it.
+Open [the local article](http://localhost:8000/) or open the generated `index.html` directly. The build reads `data/department_prices.json`, `data/price_followthrough.json`, the category totals from `eda/data/eda.json`, `data/sales.json`, `data/session_outcomes.json`, `data/full_flow.json`, `data/product_pairs.json`, `data/brand_pairs.json`, and the all-period curves in `eda/data/journeys.json`. It embeds the aggregates into the page. Keep the local scripts, stylesheet, and assets alongside the HTML when serving it.
 
 ## Recalculate the aggregates from source
 
@@ -56,6 +58,7 @@ python eda/scripts/analyze.py
 python eda/scripts/journeys.py
 python export_sales.py
 python export_price_followthrough.py
+python export_department_prices.py
 python export_session_outcomes.py
 python export_journey_flow.py
 python export_product_pairs.py
