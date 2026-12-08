@@ -80,6 +80,7 @@ def shopping_funnel(page):
     change(selector,'');
     $('#sf-view-sankey').click();
     const showDropoffs = $('#sf-show-dropoffs');
+    check(!showDropoffs.disabled,'Sankey toggle is enabled after hydration');
     check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths visible');
     showDropoffs.click();
     check(all('#sf-sankey-chart .sf-ribbon').length===3,'Purchase paths only');

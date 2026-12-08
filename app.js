@@ -213,7 +213,7 @@
   byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   options("sales-cat",["All",...categories],display,"All");
-  document.querySelectorAll("button:disabled, select:disabled").forEach(e=>e.disabled=false);
+  document.querySelectorAll("button:disabled, select:disabled, #sf-show-dropoffs:disabled").forEach(e=>e.disabled=false);
   renderSales();
   renderShoppingFunnel();
   window.renderJourneyFlow(data.journey);
