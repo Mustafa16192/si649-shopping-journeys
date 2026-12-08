@@ -25,7 +25,7 @@ window.renderDepartmentPrices = function (rows) {
   });
   const sameButton = byId("price-same");
   const anyButton = byId("price-any");
-  const colors = ["#17675d", "#9b4a28"];
+  const colors = ["#2453a6", "#9a4b1f"];
   let buyers = carted;
   let activeBand = 0;
 

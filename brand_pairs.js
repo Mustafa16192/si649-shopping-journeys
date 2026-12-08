@@ -26,18 +26,18 @@ window.renderBrandPairs = function renderBrandPairs(data) {
     #brand-pairs .bp-controls label {display:grid;gap:.2rem;font-size:.94rem;font-weight:650;max-width:100%}
     #brand-pairs select {max-width:100%;font:inherit;padding:.3rem}
     #brand-pairs .bp-head,#brand-pairs .bp-row {display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.2rem 1rem;align-items:center}
-    #brand-pairs .bp-head {color:#495f59;font-size:.87rem;padding:0 .65rem .3rem}
-    #brand-pairs .bp-row {width:100%;background:transparent;color:inherit;text-align:left;border:0;border-top:1px solid #ced6cd;border-radius:0;padding:.55rem .65rem;font:inherit;line-height:1.25;cursor:pointer}
-    #brand-pairs .bp-row[aria-expanded=true] {background:#e6efea;color:#153e35}
+    #brand-pairs .bp-head {color:#535353;font-size:.87rem;padding:0 .65rem .3rem}
+    #brand-pairs .bp-row {width:100%;background:transparent;color:inherit;text-align:left;border:0;border-top:1px solid #e3e3e3;border-radius:0;padding:.55rem .65rem;font:inherit;line-height:1.25;cursor:pointer}
+    #brand-pairs .bp-row[aria-expanded=true] {background:#edf2fa;color:#313131}
     #brand-pairs .bp-products {overflow-wrap:anywhere}
     #brand-pairs .bp-products span {display:inline-block;max-width:100%}
     #brand-pairs .bp-count {font-variant-numeric:tabular-nums}
-    #brand-pairs .bp-meter {grid-column:1/-1;height:4px;background:#277064;display:block}
-    #brand-pairs .bp-detail {border-left:3px solid #277064;padding:.6rem .8rem;margin:.25rem 0 .7rem;font-size:.96rem}
+    #brand-pairs .bp-meter {grid-column:1/-1;height:4px;background:#2453a6;display:block}
+    #brand-pairs .bp-detail {border-left:3px solid #2453a6;padding:.6rem .8rem;margin:.25rem 0 .7rem;font-size:.96rem}
     #brand-pairs .bp-detail p {margin:.2rem 0}
-    #brand-pairs .bp-path {font-size:.85rem;color:#495f59;overflow-wrap:anywhere}
+    #brand-pairs .bp-path {font-size:.85rem;color:#535353;overflow-wrap:anywhere}
     #brand-pairs .bp-more {margin-top:.6rem}
-    #brand-pairs :focus-visible {outline:3px solid #974128;outline-offset:-2px}
+    #brand-pairs :focus-visible {outline:3px solid #9a4b1f;outline-offset:-2px}
     @media(max-width:550px){#brand-pairs .bp-products span{display:block} #brand-pairs .bp-row{gap:.25rem .5rem}}
   `);
   const controls = node('div', undefined, 'bp-controls');

@@ -17,11 +17,11 @@ window.renderProductPairs = function renderProductPairs(data) {
     #product-pairs .pp-grid {display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.4rem;align-items:start}
     #product-pairs .pp-row {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .8rem;
       width:100%;text-align:left;padding:.65rem;background:transparent;color:inherit;border:0;
-      border-bottom:1px solid #c4d2cb;border-radius:0;font:inherit;cursor:pointer}
-    #product-pairs .pp-row[aria-pressed=true] {background:#e7f1ed;color:#153e35}
-    #product-pairs .pp-row:focus-visible {outline:3px solid #0c6254;outline-offset:-3px}
-    #product-pairs .pp-bar {display:block;height:.35rem;background:#216557;grid-column:1/-1}
-    #product-pairs .pp-detail {padding:1rem;border-left:3px solid #216557;background:#f5f6f1;color:#20352f}
+      border-bottom:1px solid #d3d3d3;border-radius:0;font:inherit;cursor:pointer}
+    #product-pairs .pp-row[aria-pressed=true] {background:#edf2fa;color:#313131}
+    #product-pairs .pp-row:focus-visible {outline:3px solid #2453a6;outline-offset:-3px}
+    #product-pairs .pp-bar {display:block;height:.35rem;background:#2453a6;grid-column:1/-1}
+    #product-pairs .pp-detail {padding:1rem;border-left:3px solid #2453a6;background:#f5f5f5;color:#171717}
     #product-pairs .pp-detail h4 {margin:0 0 .5rem} #product-pairs .pp-detail p {margin:.65rem 0}
     #product-pairs .pp-list {max-height:30rem;overflow:auto;scrollbar-gutter:stable}
     #product-pairs select {max-width:100%}

@@ -43,7 +43,7 @@
       }
       const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
       const points=rows.map((r,i)=>[100*i/(rows.length-1),100*r.sales/ceiling]);
-      svg.append(svgNode("polyline",{points:points.map(([x,y])=>x+","+(100-y)).join(" "),fill:"none",stroke:"#146458","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
+      svg.append(svgNode("polyline",{points:points.map(([x,y])=>x+","+(100-y)).join(" "),fill:"none",stroke:"#2453a6","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
       const shownMonth = activeMonth ?? rows.findIndex(r=>r.sales===max);
       rows.forEach((r,i)=>{
         const [x,y]=points[i],button=el("button","trend-point");
@@ -121,7 +121,7 @@
     }
     const svg=svgNode("svg",{viewBox:"0 0 100 100",preserveAspectRatio:"none","aria-hidden":true});
     const xy=r=>[100*r.seconds/604800,100*r.buyersBy/r.buyers];
-    svg.append(svgNode("polyline",{points:records.map(r=>{const [x,y]=xy(r);return x+","+(100-y)}).join(" "),fill:"none",stroke:"#146458","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
+    svg.append(svgNode("polyline",{points:records.map(r=>{const [x,y]=xy(r);return x+","+(100-y)}).join(" "),fill:"none",stroke:"#2453a6","stroke-width":3,"vector-effect":"non-scaling-stroke"}));plot.append(svg);
     for(const r of records.filter(r=>cutoffs.includes(r.seconds))){
       const [x,y]=xy(r),b=el("button","trend-point");b.style.left=x+"%";b.style.bottom=y+"%";
       b.title=cutoffLabel(r.seconds)+" · "+percent(r.buyersBy,r.buyers);b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",String(r.seconds===selected.seconds));

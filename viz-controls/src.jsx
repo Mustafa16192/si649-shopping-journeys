@@ -9,9 +9,9 @@ import css from './controls.css';
 
 const theme = {
   algorithm: compactAlgorithm,
-  token: {colorPrimary:'#17675d', colorText:'#19342e', colorBgContainer:'#fffefa',
-    colorBorder:'#849b93', colorPrimaryBg:'#e8f3ee', motion:false, fontSize:15, controlHeight:38, borderRadius:6},
-  components: {Segmented:{itemSelectedBg:'#17675d',itemSelectedColor:'#fff',trackBg:'#edf2ee'}}
+  token: {colorPrimary:'#2453a6', colorText:'#171717', colorBgContainer:'#ffffff',
+    colorBorder:'#949494', colorPrimaryBg:'#edf2fa', motion:false, fontSize:15, controlHeight:38, borderRadius:6},
+  components: {Segmented:{itemSelectedBg:'#171717',itemSelectedColor:'#fff',trackBg:'#f5f5f5'}}
 };
 const mounted = new Map();
 let seq = 0;

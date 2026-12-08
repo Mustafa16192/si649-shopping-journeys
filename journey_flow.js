@@ -14,7 +14,7 @@ window.renderJourneyFlow = function renderJourneyFlow(data) {
   const labels = {view: 'First product view', sameCart: 'Carted viewed item', otherCart: 'Carted another item',
     noCart: 'No preceding cart', again: 'Carted again', noMore: 'No further cart'};
   const outcomes = ['Bought viewed item', 'Bought only other items', 'No purchase in 7 days'];
-  const colors = ['#2E7D6B', '#5C6BC0', '#9E9A90'];
+  const colors = ['#305fb1', '#9a4b1f', '#949494'];
   const nodes = new Map();
   const edges = [];
   let rootCount = 0, basis = 'parent', locked = '', preview = '', width = 0;
@@ -101,7 +101,7 @@ window.renderJourneyFlow = function renderJourneyFlow(data) {
     const ancestor = nodes.get(parent);
     const path = ancestor ? [...ancestor.path,id] : [id];
     const name = path.filter(k => k !== 'view').map(k => nodes.get(k)?.label || label).join(' → ') || label;
-    const color = id === 'view' ? '#1F5C5B' : colors[['sameCart','otherCart','noCart'].indexOf(path[1])];
+    const color = id === 'view' ? '#214686' : colors[['sameCart','otherCart','noCart'].indexOf(path[1])];
     card.style.setProperty('--jt-accent',color);
     const height = isOutcome ? 108 : 80;
     Object.assign(card.style,{position:'absolute',boxSizing:'border-box',top:(y-height/2)+'px',height:height+'px'});
@@ -142,7 +142,7 @@ window.renderJourneyFlow = function renderJourneyFlow(data) {
       const hit = svg(group,'path','jt-hit',{fill:'none',stroke:'transparent','stroke-width':16,'pointer-events':'stroke'});
       const pill = svg(group,'g','jt-pill',{'pointer-events':'none'});
       svg(pill,'rect','',{x:-22,y:-9,width:44,height:18,rx:9,fill:'#fff'});
-      const text = svg(pill,'text','',{'text-anchor':'middle',y:4,'font-size':11,fill:'#263330'});
+      const text = svg(pill,'text','',{'text-anchor':'middle',y:4,'font-size':11,fill:'#171717'});
       edges.push({ancestor,model,group,stroke,hit,pill,text});
       listen(hit,'pointerenter',() => hover(id));
       listen(hit,'pointerleave',() => hover(''));

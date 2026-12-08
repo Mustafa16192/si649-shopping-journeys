@@ -3,7 +3,7 @@
 .viz-select-host { width:min(16em,calc(100vw - 4rem)) }
 .viz-select-host[data-native-id="price-category"],.viz-select-host[data-native-id="tree-trace"] { width:min(25em,calc(100vw - 4rem)) }
 .viz-select-host .ant-select { min-width:0; max-width:100% }
-.viz-select-host .ant-select-focused .ant-select-selector, .viz-segment-host label:has(input:focus-visible) { outline:2px solid #17675d; outline-offset:2px }
+.viz-select-host .ant-select-focused .ant-select-selector, .viz-segment-host label:has(input:focus-visible) { outline:2px solid #2453a6; outline-offset:2px }
 .viz-select-popup { max-width:calc(100vw - 12px) }
 .viz-select-popup .ant-select-item-option-content { white-space:normal; overflow-wrap:anywhere }
 #story .viz-segment-host .ant-segmented-item { display:inline-flex; flex-direction:row; gap:0; font-size:14px; font-weight:500; align-items:center }
@@ -14,4 +14,4 @@
 }
 .viz-select-host .ant-select-selection-item { pointer-events:none }
 
-.viz-select-host .ant-select-open .ant-select-selection-item { color:#4b5e55 }
+.viz-select-host .ant-select-open .ant-select-selection-item { color:#535353 }
