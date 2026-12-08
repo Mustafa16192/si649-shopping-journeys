@@ -26,6 +26,7 @@ def check(url, screenshots):
         assert page.locator('select[data-pair="1"]').count() == 1
         assert "9 minutes 35 seconds" in page.locator("#first-view").inner_text()
         assert page.locator("#hero-dots .on").count() == 71
+        page.locator("#action-detail summary").click()
         assert page.locator("#action-0 .share-0").inner_text() == "54.9%"
         assert "127,172" in page.locator("#branch-readout").inner_text()
         assert "25,462" in page.locator("#counts").inner_text()
@@ -82,12 +83,21 @@ def check(url, screenshots):
             page.screenshot(path=str(screenshots / "opening.png"))
             for id_, name in [("funnel-figure", "funnel"), ("flow-figure", "flow"), ("outcome-figure", "outcome")]:
                 page.locator("#" + id_).screenshot(path=str(screenshots / (name + ".png")))
+        assert page.locator(".trend-point").count() == 14
+        assert page.locator("#trend-lines .trend-stroke").count() == 2
+        page.locator('.trend-point[title^="Electronics · Dec"]').click()
+        assert page.locator("#department").input_value() == "electronics"
+        assert page.locator("#outcome-month").input_value() == "2019-12"
+        page.select_option("#department", "furniture")
+        page.select_option("#entry", "All")
+        page.locator("#action-detail summary").click()
         assert page.locator("#time").count() == 0
         for figure in ("#research-priority", "#flow-figure"):
             assert "their order is unknown" in page.locator(figure).inner_text()
         assert "another cart addition anywhere in the store" in page.locator("#flow-figure").inner_text()
         assert page.locator("#intro-chart .bar-label").all_inner_texts() == ["1,000", "69", "30"]
-        assert page.locator("#months-detail").get_attribute("open") is not None
+        assert page.locator("#months-detail").get_attribute("open") is None
+        page.locator("#months-detail summary").click()
         assert "67.6%" in page.locator('[data-month="2019-11"] .coverage-note').inner_text()
         page.locator('[data-month="2019-11"]').click()
         assert page.locator("#outcome-month").input_value() == "2019-11"
@@ -157,7 +167,7 @@ def check(url, screenshots):
         plain = browser.new_context(java_script_enabled=False)
         static = plain.new_page()
         static.goto(url, wait_until="networkidle")
-        assert "127,172" in static.locator("#branch-readout").inner_text()
+        assert "127,172" in static.locator("#branch-readout").text_content()
         assert "25,462" in static.locator("#counts").inner_text()
         assert static.locator("#time").count() == 0
         assert static.locator("#intro-chart .bar-label").count() == 3

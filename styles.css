@@ -216,3 +216,19 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
   .sankey-wrap svg {min-width:605px}
   .flow-transcript {position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 }
+
+.trend-finding {font:550 clamp(19px,2.5vw,27px)/1.3 var(--serif);max-width:39em}
+.trend-key {display:flex;flex-wrap:wrap;gap:20px;font-weight:700}
+.trend-series::before {content:"";display:inline-block;width:22px;margin-right:6px;border-top:3px solid #146458;vertical-align:middle}
+.trend-series.series-1::before {border-top:3px dashed #994627}
+.trend-plot {position:relative;height:clamp(160px,23vw,228px);margin:18px 17px 44px 45px}
+.trend-plot svg,.trend-grid {position:absolute;width:100%;left:0}
+.trend-plot svg {inset:0;height:100%;overflow:visible;pointer-events:none}
+.trend-grid {border-top:1px solid #d2d9d3}
+.trend-grid span {position:absolute;right:calc(100% + 7px);transform:translateY(-55%);font:13px system-ui}
+.trend-stroke {fill:none;stroke:#146458;stroke-width:3}
+.trend-stroke.series-1 {stroke:#994627;stroke-dasharray:6 4}
+.trend-month {position:absolute;top:calc(100% + 9px);transform:translateX(-50%);font:13px system-ui}
+.trend-plot .trend-point {position:absolute;transform:translate(-50%,50%);background:#146458;border:1px solid white;border-radius:50%;width:12px;height:12px;min-height:0;padding:0}
+.trend-plot .trend-point.series-1 {background:#994627;border-radius:1px;width:9px;height:9px}
+.trend-point:focus-visible {outline:3px solid black;z-index:2}

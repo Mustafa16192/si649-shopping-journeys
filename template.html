@@ -71,11 +71,15 @@
       <p>For <strong>__F_REVIEW_COUNT__</strong> of __F_TOTAL__ qualifying furniture carts, the next event was a view of that same product. Half of these views appeared within <strong>__MEDIAN__ seconds</strong> of the cart addition. That is a short enough interval to raise a practical question. Does the shopper reopen the page, or does the interface itself record a view?</p>
     </div>
     <figure class="figure" id="flow-figure">
-      <figcaption><span class="figure-num">Figure 3</span><h3>What happened next in each department?</h3></figcaption>
+      <figcaption><span class="figure-num">Figure 3</span><h3 id="trend-title">How often did shoppers view the carted item next?</h3></figcaption>
       <div class="filters"><label>Cart department<select id="department" data-pair="0"></select></label>
       <label>Compare with<select data-pair="1"></select></label>
-      <label>Month of first cart<select id="entry">__MONTH_OPTIONS__</select></label></div>
-      <p class="scope">Of every 100 qualifying first carts in each department, how many had each action next? Select a row to follow the first department’s shoppers into Figure 4.</p>
+      <label>Next action<select id="trend-action"></select></label></div>
+      <p id="trend-scope" class="scope">Share of each department’s first carts followed by the selected action, October 2019 through April 2020.</p>
+      <p class="trend-finding" id="trend-finding"></p>
+      <div id="trend-lines"></div>
+      <div class="follow-controls"><label>Explore a month<select id="entry">__MONTH_OPTIONS__</select></label><a id="trend-follow" href="#outcome-figure"></a></div>
+      <details id="action-detail"><summary>See all six actions for this period</summary>
       <div id="action-key" class="action-key"></div>
       <div class="comparison-head"><span>Next recorded action</span><div class="share-axis" aria-hidden="true"><i>0%</i><i>25%</i><i>50%</i><i>75%</i><i>100%</i></div><span id="col-focus"></span><span id="col-peer"></span></div>
       <div id="actions" class="actions" role="group" aria-label="Select a next action to follow into Figure 4"></div>
@@ -84,7 +88,8 @@
       <p id="selected-gap" class="gap-note"></p>
       <p id="branch-readout" class="readout" aria-live="polite"></p>
       <div class="follow-controls"><a href="#outcome-figure">Follow the first department into Figure 4 ↓</a><button id="origin" aria-pressed="false">Include all first carts</button></div>
-      <details id="months-detail" open><summary>Compare this action month by month</summary>
+      </details>
+      <details id="months-detail"><summary>See monthly counts and category coverage</summary>
         <p class="fine">Each point shows a share of that department’s qualifying first carts. Counts below the percentages give each group’s size. Label coverage is the share of all storewide event rows that month with a known category. Choose a month to follow it into Figure 4.</p>
         <div id="month-chart"></div>
       </details>

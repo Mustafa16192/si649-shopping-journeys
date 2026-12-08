@@ -98,6 +98,101 @@
     byId("funnel-table").replaceChildren(el);
   }
 
+  function drawTrend(period) {
+    const path = currentPath;
+    const host = byId("trend-lines");
+    host.replaceChildren();
+    byId("trend-action").value = path;
+    const questions = {
+      "Viewed carted item": "How often did shoppers view the carted item next?",
+      "Viewed another item": "How often did shoppers look at a different item next?",
+      "Purchase": "How often was a purchase the next action?",
+      "Cart again": "How often did shoppers add something to their cart again?",
+      "Tied actions": "How often did different next actions share a timestamp?",
+      "No later event": "How often was there no later event within seven days?",
+      "All": "Which shoppers are we following?"
+    };
+    byId("trend-title").textContent = questions[path];
+    const definition = {
+      "Cart again": "The next cart addition could involve the original product or a different one.",
+      "Tied actions": "Several kinds of action shared the earliest later timestamp, so their order is unknown."
+    };
+    byId("trend-scope").textContent = "Share of each department’s first carts, October 2019 through April 2020. " + (definition[path] || "");
+    const follow = byId("trend-follow");
+    follow.textContent = "Follow " + count(row(departments[0], period, path).n) + " " +
+      capital(departments[0]) + " shoppers into Figure 4 ↓";
+    const finding = byId("trend-finding");
+    if (path === "All") {
+      finding.textContent = "All qualifying carts are selected. Choose a next action to see how often it occurred.";
+      return;
+    }
+    const series = departments.map(cat => months.map(m => {
+      const total = row(cat, m, "All").n;
+      return total ? 100 * row(cat, m, path).n / total : null;
+    }));
+    const gaps = months.map((m,i) => series.every(v => v[i] !== null) ? Math.abs(series[0][i]-series[1][i]) : null);
+    const valid = gaps.filter(v => v !== null);
+    if (valid.length) {
+      const high = gaps.indexOf(Math.max(...valid)), low = gaps.indexOf(Math.min(...valid));
+      const gapText = i => gaps[i].toFixed(1) + (gaps[i].toFixed(1) === "1.0" ? " point" : " points");
+      finding.textContent = high === low ? "The department gap was " + gapText(high) + " in every comparable month." :
+        "The gap was widest in " + monthName(months[high]) + " (" + gapText(high) + ") and narrowest in " +
+        monthName(months[low]) + " (" + gapText(low) + ").";
+    } else finding.textContent = "No month has qualifying carts in both departments.";
+    const key = node("div","trend-key");
+    departments.forEach((cat,j) => key.append(node("span","trend-series series-"+j,capital(cat))));
+    host.append(key);
+    const plot = node("div","trend-plot");
+    const observed = series.flat().filter(v => v !== null);
+    const step = [1,2,5,10,20,25].find(v => 4*v >= Math.max(0,...observed));
+    const ceiling = step * 4;
+    for (let i=0;i<=4;i++) {
+      const grid = node("div","trend-grid");
+      grid.style.bottom = i*25+"%";
+      grid.append(node("span","",step*i+"%"));
+      plot.append(grid);
+    }
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns,"svg");
+    svg.setAttribute("viewBox","0 0 100 100");
+    svg.setAttribute("preserveAspectRatio","none");
+    svg.setAttribute("aria-hidden","true");
+    series.forEach((values,j) => {
+      const line = document.createElementNS(ns,"path");
+      let d = "";
+      values.forEach((v,i) => {
+        if (v === null) return;
+        d += (i && values[i-1] !== null ? "L" : "M") + (100*i/(months.length-1)) + " " + (100-100*v/ceiling)+" ";
+      });
+      line.setAttribute("d",d);
+      line.setAttribute("class","trend-stroke series-"+j);
+      line.setAttribute("vector-effect","non-scaling-stroke");
+      svg.append(line);
+    });
+    plot.append(svg);
+    months.forEach((m,i) => {
+      const x = 100*i/(months.length-1)+"%";
+      const tick = node("span","trend-month",monthName(m).split(" ")[0]);
+      tick.style.left = x;
+      plot.append(tick);
+      series.forEach((v,j) => {
+        if (v[i] === null) return;
+        const point = node("button","trend-point series-"+j);
+        point.style.left = x;
+        point.style.bottom = 100*v[i]/ceiling+"%";
+        point.title = capital(departments[j])+" · "+monthName(m)+" · "+v[i].toFixed(1)+"%";
+        point.setAttribute("aria-label",point.title+". Follow this group in Figure 4.");
+        point.onclick = () => {
+          if (j) chooseDepartment(0, departments[j]);
+          choosePeriod(m);
+          follow.focus();
+        };
+        plot.append(point);
+      });
+    });
+    host.append(plot);
+  }
+
   function drawMonthly(period) {
     const host = byId("month-chart");
     host.replaceChildren();
@@ -293,6 +388,7 @@
       }
     }
     byId("branch-readout").textContent = text;
+    drawTrend(period);
     drawMonthly(period);
     drawOutcomes(period);
   }
@@ -405,6 +501,9 @@
     button.onclick = () => { currentPath = path; drawLinked(); };
     actions.append(button);
   });
+  const trendAction = byId("trend-action");
+  trendAction.replaceChildren(...Array.from(options.options, o => new Option(o.text, o.value)));
+  trendAction.onchange = () => { currentPath = trendAction.value; drawLinked(); };
   byId("origin").onclick = () => { currentPath = "All"; drawLinked(); };
   function choosePeriod(period) {
     byId("entry").value = byId("priority-month").value = period;
