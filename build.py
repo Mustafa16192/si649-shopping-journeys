@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def render(root=ROOT):
-    files = {"departmentPrices":"department_prices.json","prices":"price_followthrough.json","sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json","outcomes":"session_outcomes.json","brandPairs":"brand_pairs.json"}
+    files = {"departmentPrices":"department_prices.json","prices":"price_followthrough.json","sales":"sales.json","journey":"full_flow.json","pairs":"product_pairs.json","brandPairs":"brand_pairs.json"}
     bundle = {key:json.loads((root/"data"/file).read_text()) for key,file in files.items()}
     summary = json.loads((root/"eda/data/eda.json").read_text())["summary"]
     bundle["audience"] = [{key:r[key] for key in ("category","users","buyers")} for r in summary if r["period"] == "All" and r["category"] != "All"]

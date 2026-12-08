@@ -49,7 +49,7 @@ def show_appendix(page, show=True):
 
 
 def main_figures(page):
-    hosts = ['#sales-chart', '#session-rows', '#journey-flow', '#department-heatmap', '#department-comparison']
+    hosts = ['#sales-chart', '#journey-flow', '#department-heatmap', '#department-comparison']
     actual = page.locator('figure').evaluate_all("""
         figures=>figures.filter(f=>!f.closest('#more-analyses')).map(f=>[
           f.querySelector('.figure-num')?.textContent.trim(),
@@ -63,33 +63,6 @@ def main_figures(page):
     assert not appendix.evaluate('el=>el.open'), 'Additional analyses must start collapsed'
     for selector in ('#audience-chart', '#price-chart', '#brand-pairs', '#timing-chart'):
         assert appendix.locator(selector).count() == 1, selector
-
-
-def session_outcomes(page):
-    source=load('data/session_outcomes.json')
-    atlas={r['outcome']:r['n'] for r in load('eda/data/eda.json')['sessionOutcomes'] if r['period']=='All'}
-    assert {k:n for k,n in source['All'].items() if n}==atlas
-    return exercise(page,source,"""
-    const c=$('#session-category');
-    sameOptions(c,Object.keys(data));
-    check(c.value==='All','initial scope');
-    for(const [scope,counts] of Object.entries(data)){
-        change(c,scope);
-        const total=Object.values(counts).reduce((a,b)=>a+b,0);
-        check($('#session-base').textContent.includes(num(total)),scope+' total');
-        const rows=all('#session-rows tr');
-        check(rows.length===Object.keys(counts).length,scope+' row count');
-        for(const row of rows){
-            const [name,count,share]=row.cells;
-            const n=counts[name.textContent];
-            check(count.textContent===num(n),scope+' count');
-            const label=n>0 && n/total<0.001?'<0.1%':(100*n/total).toFixed(1)+'%';
-            check(share.textContent===label,scope+' share');
-        }
-    }
-    change(c,'All');
-    return Object.keys(data).length;
-    """)
 
 
 def department_prices(page):
@@ -753,7 +726,7 @@ def check(url=None):
                 main_figures(page)
             run(label+' hydration',ready)
             for test in (sales, audience, journey, journey_layout, journey_interactions,
-                         journey_downloads, price, session_outcomes, department_prices, brand_pairs, pairs, timing):
+                         journey_downloads, price, department_prices, brand_pairs, pairs, timing):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
             run(label+' Ant Design controls',lambda: enhanced_controls(page))
@@ -821,7 +794,7 @@ def check(url=None):
                 assert page.locator('#brand-pairs .bp-detail').is_visible()
                 assert not page.locator('#product-pairs select').is_visible()
                 open_sku_details(page)
-                for selector in ('#session-rows tr','#journey-flow .jt-card[data-node="view"]','#product-pairs button','#timing-chart button'):
+                for selector in ('#journey-flow .jt-card[data-node="view"]','#product-pairs button','#timing-chart button'):
                     assert page.locator(selector).count(),selector
                 assert '789,078' in page.locator('#timing-note').inner_text()
                 assert page.locator('figure select:enabled, figure button:enabled').count()==0
