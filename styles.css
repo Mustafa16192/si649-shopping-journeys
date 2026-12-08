@@ -336,3 +336,15 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
   .sf-branches, .sf-stages li:nth-child(-n+2)::after { display: none; }
   .sf-drop { margin-inline: 4%; }
 }
+
+#sf-sankey-chart { min-width: 620px; }
+#sf-sankey-chart svg { display: block; width: 100%; }
+.sf-ribbon { fill-opacity: .78; }
+.sf-ribbon:hover { fill-opacity: 1; }
+.sf-sankey-label { fill: #171717; font-size: 16px; font-weight: 700; }
+.sf-sankey-count { fill: #535353; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sf-path-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .92em; }
+.sf-path-table th, .sf-path-table td { padding: 7px 3px; text-align: left; border-bottom: 1px solid #e3e3e3; }
+.sf-path-table tbody th { font-weight: 500; }
+.sf-path-table th:not(:first-child), .sf-path-table td { text-align: right; }
+.sf-path-swatch { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; }

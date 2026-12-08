@@ -31,7 +31,8 @@
 <p class="scope" id="sales-scope"></p><div id="sales-chart"></div><p class="readout" id="sales-note" aria-live="polite"></p><details><summary>Exact values and how we count orders</summary><div id="funnel-table"></div><p>Total sales sums recorded purchase prices in the dataset’s price units. For orders, we count distinct shopper sessions containing a purchase. Each session counts once in the selected scope. A session can contain several categories or span two months, so adding their order counts can double-count it. The records contain no order ID, refund amount or confirmed currency.</p></details></figure></section>
 <section><div class="prose"><h2>Where do shoppers stop?</h2><p>Follow shoppers from their first recorded view through the next seven days. The funnel shows who carted and then bought. The side branches show where shoppers went without a recorded purchase.</p></div>
 <figure class="figure" id="shopping-funnel"><figcaption><span class="figure-num">Figure 2</span><h3>From first view to purchase</h3></figcaption>
-<div class="filters"><label>First-view category<select id="overview-category"></select></label></div>
+<div class="filters"><label>First-view category<select id="overview-category"></select></label><div class="switch" role="group" aria-label="Funnel display"><button id="sf-view-funnel" type="button" aria-pressed="true">Funnel</button><button id="sf-view-sankey" type="button" aria-pressed="false">Sankey</button></div></div>
+<div id="sf-funnel-panel">
 <p class="scope">Seven days after the first recorded view · Counts and rates show how many shoppers reached each stage.</p>
 <div class="sf-diagram" aria-live="polite">
   <ol class="sf-stages">
@@ -50,6 +51,14 @@
   </aside>
 </div>
 <p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>
+</div>
+<div id="sf-sankey-panel" hidden>
+  <p class="scope">Band thickness shows how many shoppers followed each path.</p>
+  <div class="price-scroll" tabindex="0" role="region" aria-label="Shopping path Sankey">
+    <div id="sf-sankey-chart"></div>
+  </div>
+  <table class="sf-path-table"><thead><tr><th scope="col">Path</th><th scope="col">Shoppers</th><th scope="col">Share of first viewers</th></tr></thead><tbody id="sf-sankey-paths"></tbody></table>
+</div>
 <details><summary>How we count funnel stages</summary><p>The funnel uses the same qualifying first-view cohort as the decision tree. The cart stage counts a cart recorded before any purchase, including shoppers who carted and never purchased. A purchase can be for the viewed item or for another product. “No purchase” means none was recorded during the seven-day window. A purchase without a preceding cart is shown separately.</p></details>
 </figure></section>
 <section><div class="prose"><h2>Follow the product that first drew attention</h2><p>The funnel shows how many shoppers reached each step. The decision tree shows which items they carted and bought, following them across sessions from their first recorded product view. Among shoppers who started with one identifiable product and bought within seven days, 448,070 bought that product and 544,998 bought only other items. Trace a branch to see how often shoppers bought their first product after carting it, carting something else, or making no recorded cart addition before purchase.</p></div>

@@ -83,6 +83,80 @@
     b.append(el("span","",label),rail,el("strong","",value));return b;
   }
 
+  function renderShoppingSankey(views, carts, before, after, purchased, direct) {
+    const host = byId("sf-sankey-chart");
+    const body = byId("sf-sankey-paths");
+    host.replaceChildren();
+    body.replaceChildren();
+    const scale = n => views ? 174*n/views : 0;
+    const viewY = 112, dropY = 57;
+    const cartY = Math.max(232,dropY+scale(before)+28);
+    const purchaseY = Math.max(278,dropY+scale(before+after)+34);
+    const directY = cartY+scale(carts)+14;
+    const viewX = 25, cartX = 350, resultX = 674, nodeWidth = 12;
+    const height = Math.max(339,directY+scale(direct)+20,purchaseY+scale(purchased+direct)+20);
+    const chart = svgNode("svg",{viewBox:"0 0 850 "+height,role:"img",
+      "aria-label":"Flows from first views to carts, purchases and no purchase within seven days. Exact counts follow in the table."});
+    host.append(chart);
+    function svgText(x,y,label,cls) {
+      const text = svgNode("text",{x,y,class:cls});
+      text.textContent = label;
+      chart.append(text);
+    }
+    const flows = [
+      {label:"Viewed, never carted, no purchase", count:before, color:"#c8774d", x1:viewX,x2:resultX,y1:viewY,y2:dropY, via:dropY},
+      {label:"Viewed, then carted", count:carts, color:"#709be2", x1:viewX,x2:cartX,y1:viewY+scale(before),y2:cartY},
+      {label:"Carted, no purchase", count:after, color:"#ac4826", x1:cartX,x2:resultX,y1:cartY,y2:dropY+scale(before)},
+      {label:"Purchased after carting", count:purchased, color:"#2453a6", x1:cartX,x2:resultX,y1:cartY+scale(after),y2:purchaseY},
+      {label:"Purchased without a preceding cart", count:direct, color:"#7352a2", x1:viewX,x2:resultX,y1:viewY+scale(before+carts),y2:purchaseY+scale(purchased), via:directY}
+    ];
+    for (const f of flows) {
+      if (f.count) {
+        const from = f.x1+nodeWidth;
+        const width = scale(f.count);
+        function curve(x1,y1,x2,y2) {
+          const mid = (x1+x2)/2;
+          return "C"+mid+" "+y1+" "+mid+" "+y2+" "+x2+" "+y2;
+        }
+        function edge(offset,reverse) {
+          const points = [[from,f.y1+offset]];
+          if (f.via !== undefined) points.push([cartX,f.via+offset]);
+          points.push([f.x2,f.y2+offset]);
+          if (reverse) points.reverse();
+          return points.slice(1).map((point,i)=>curve(...points[i],...point)).join("");
+        }
+        const ribbon = svgNode("path",{fill:f.color,class:"sf-ribbon",d:
+          "M"+from+" "+f.y1+edge(0,false)+"v"+width+edge(width,true)+"Z"});
+        const tip = svgNode("title",{});
+        tip.textContent = f.label+" · "+count(f.count)+" shoppers";
+        ribbon.append(tip);
+        chart.append(ribbon);
+      }
+      const row = body.insertRow();
+      const label = el("th");
+      label.scope = "row";
+      const swatch = el("i","sf-path-swatch");
+      swatch.style.background = f.color;
+      swatch.setAttribute("aria-hidden","true");
+      label.append(swatch,f.label);
+      row.append(label);
+      row.insertCell().textContent = count(f.count);
+      row.insertCell().textContent = percent(f.count,views);
+    }
+    const nodes = [
+      ["Views",views,viewX,viewY,"#234274"],
+      ["Cart",carts,cartX,cartY,"#365f9f"],
+      ["No purchase in 7 days",before+after,resultX,dropY,"#a7502d"],
+      ["Purchase",purchased+direct,resultX,purchaseY,"#214686"]
+    ];
+    for (const [label,n,x,y,color] of nodes) {
+      chart.append(svgNode("rect",{x,y,width:nodeWidth,height:scale(n),fill:color,rx:1}));
+      const onRight = x === resultX;
+      svgText(onRight ? x+nodeWidth+8 : x,y-19,label,"sf-sankey-label");
+      svgText(onRight ? x+nodeWidth+8 : x,y-4,count(n),"sf-sankey-count");
+    }
+  }
+
   function renderShoppingFunnel() {
     const {root} = window.journeyTree(data.journey, byId("overview-category").value);
     const [sameCart, otherCart, noCart] = root.children;
@@ -106,11 +180,20 @@
       "sf-bypass":count(direct)+" shoppers · "+percent(direct,root.count)+" of first viewers"
     };
     for (const [id,value] of Object.entries(metrics)) byId(id).textContent = value;
+    renderShoppingSankey(root.count,carts,noCart.outcomes.noPurchase,cartLost,purchases,direct);
     byId("sf-drop-bar").style.setProperty("--cart-drop-share", lost ? (100*cartLost/lost)+"%" : "0%");
   }
 
   const firstViewCategories = [...new Set(data.journey.rows.map(row=>row.category))].sort();
   options("overview-category",["", ...firstViewCategories],category=>category ? display(category) : "All categories","");
+  for (const view of ["funnel","sankey"]) {
+    byId("sf-view-"+view).onclick = () => {
+      for (const panel of ["funnel","sankey"]) {
+        byId("sf-"+panel+"-panel").hidden = panel !== view;
+        byId("sf-view-"+panel).setAttribute("aria-pressed",String(panel === view));
+      }
+    };
+  }
   byId("overview-category").onchange=renderShoppingFunnel;
   byId("sales-cat").onchange=()=>{activeMonth=null;renderSales()};
   byId("monthly-sales").onclick=()=>{salesMode="monthly";renderSales()};
