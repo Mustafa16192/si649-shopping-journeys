@@ -136,6 +136,6 @@
   byId("compare-sales").onclick=()=>{salesMode="compare";renderSales()};
   byId("timing-cat").onchange=byId("cutoff").onchange=timing;
   document.querySelectorAll("button:disabled, select:disabled").forEach(e=>e.disabled=false);
-  renderSales();window.renderJourneyFlow(data.journey);window.renderBrandPairs(data.brandPairs);window.renderProductPairs(data.pairs);timing();
+  renderSales();window.renderJourneyFlow(data.journey);window.renderAudienceChart(data.audience);window.renderPriceChart(data.prices);window.renderBrandPairs(data.brandPairs);window.renderProductPairs(data.pairs);timing();
   document.documentElement.dataset.ready="true";
 })();

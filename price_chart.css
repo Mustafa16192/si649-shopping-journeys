@@ -1,0 +1,29 @@
+#price-chart { color:#19352f; font-variant-numeric:tabular-nums; min-width:0 }
+#price-chart .pc-toolbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 24px; margin:16px 0 }
+#price-chart label { display:grid; gap:4px; max-width:100%; font-size:.9rem; font-weight:650 }
+#price-category { max-width:100%; width:fit-content; font:inherit; padding:.35em .6em }
+#price-chart .pc-legend { font-size:.9rem; align-self:end }
+#price-chart .pc-legend::before { content:''; display:inline-block; width:24px; margin-right:7px; vertical-align:middle; border-top:2px dashed #965227 }
+#price-chart .pc-scroll,#price-chart .pc-table-wrap { overflow-x:auto; max-width:100% }
+#price-chart .pc-chart { display:block; width:100%; min-width:560px; font-family:inherit; overflow:visible }
+#price-chart .pc-grid { stroke:#d9dfda; stroke-width:1 }
+#price-chart .pc-average { stroke:#965227; stroke-width:2; stroke-dasharray:6 4 }
+#price-chart .pc-axis-title { font-size:13px; font-weight:650; fill:#263d36 }
+#price-chart .pc-band-label { font-size:13px; font-weight:650; fill:#28433b }
+#price-chart .pc-tick,#price-chart .pc-missing { font-size:12px; fill:#495b54 }
+#price-chart .pc-dot { fill:#12685b; stroke:white; stroke-width:1.5 }
+#price-chart .pc-band { cursor:pointer }
+#price-chart .pc-hit { fill:transparent; stroke:transparent }
+#price-chart .pc-band[aria-pressed=true] .pc-hit { fill:rgba(36,107,90,.055) }
+#price-chart .pc-band[aria-pressed=true] .pc-band-label { text-decoration:underline }
+#price-chart .pc-band:focus-visible .pc-hit { stroke:#155e54; stroke-width:2 }
+#price-chart .pc-detail { padding:8px 12px; margin:10px 0; border-left:3px solid #12685b; line-height:1.45 }
+#price-chart table { border-collapse:collapse; width:100%; font-size:.9rem }
+#price-chart caption { text-align:left; padding:8px 0 }
+#price-chart th,#price-chart td { padding:6px 8px; border-bottom:1px solid #d9dfda; text-align:right }
+#price-chart th:first-child { text-align:left }
+@media print {
+  #price-chart .pc-scroll { overflow:visible }
+  #price-chart .pc-chart { min-width:0 }
+  #price-chart .pc-band .pc-hit { fill:transparent }
+}

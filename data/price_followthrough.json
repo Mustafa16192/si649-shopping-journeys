@@ -1,0 +1,5042 @@
+[
+  {
+    "category": "accessories.bag",
+    "band": 0,
+    "shoppers": 26784,
+    "buyers": 8401
+  },
+  {
+    "category": "accessories.bag",
+    "band": 1,
+    "shoppers": 6591,
+    "buyers": 2382
+  },
+  {
+    "category": "accessories.bag",
+    "band": 2,
+    "shoppers": 3221,
+    "buyers": 1057
+  },
+  {
+    "category": "accessories.bag",
+    "band": 3,
+    "shoppers": 320,
+    "buyers": 72
+  },
+  {
+    "category": "accessories.bag",
+    "band": 4,
+    "shoppers": 132,
+    "buyers": 46
+  },
+  {
+    "category": "accessories.bag",
+    "band": 5,
+    "shoppers": 40,
+    "buyers": 4
+  },
+  {
+    "category": "accessories.umbrella",
+    "band": 0,
+    "shoppers": 1781,
+    "buyers": 455
+  },
+  {
+    "category": "accessories.umbrella",
+    "band": 1,
+    "shoppers": 79,
+    "buyers": 22
+  },
+  {
+    "category": "accessories.umbrella",
+    "band": 2,
+    "shoppers": 118,
+    "buyers": 38
+  },
+  {
+    "category": "accessories.umbrella",
+    "band": 3,
+    "shoppers": 269,
+    "buyers": 89
+  },
+  {
+    "category": "accessories.umbrella",
+    "band": 4,
+    "shoppers": 159,
+    "buyers": 40
+  },
+  {
+    "category": "accessories.umbrella",
+    "band": 5,
+    "shoppers": 99,
+    "buyers": 15
+  },
+  {
+    "category": "accessories.wallet",
+    "band": 0,
+    "shoppers": 4883,
+    "buyers": 1822
+  },
+  {
+    "category": "accessories.wallet",
+    "band": 1,
+    "shoppers": 3055,
+    "buyers": 1273
+  },
+  {
+    "category": "accessories.wallet",
+    "band": 2,
+    "shoppers": 6549,
+    "buyers": 2745
+  },
+  {
+    "category": "accessories.wallet",
+    "band": 3,
+    "shoppers": 346,
+    "buyers": 133
+  },
+  {
+    "category": "accessories.wallet",
+    "band": 4,
+    "shoppers": 136,
+    "buyers": 18
+  },
+  {
+    "category": "accessories.wallet",
+    "band": 5,
+    "shoppers": 46,
+    "buyers": 8
+  },
+  {
+    "category": "apparel.belt",
+    "band": 0,
+    "shoppers": 218,
+    "buyers": 69
+  },
+  {
+    "category": "apparel.belt",
+    "band": 1,
+    "shoppers": 26,
+    "buyers": 10
+  },
+  {
+    "category": "apparel.belt",
+    "band": 2,
+    "shoppers": 10,
+    "buyers": 4
+  },
+  {
+    "category": "apparel.belt",
+    "band": 3,
+    "shoppers": 1,
+    "buyers": 1
+  },
+  {
+    "category": "apparel.belt",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.belt",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.costume",
+    "band": 0,
+    "shoppers": 13709,
+    "buyers": 4403
+  },
+  {
+    "category": "apparel.costume",
+    "band": 1,
+    "shoppers": 14017,
+    "buyers": 6223
+  },
+  {
+    "category": "apparel.costume",
+    "band": 2,
+    "shoppers": 3808,
+    "buyers": 1383
+  },
+  {
+    "category": "apparel.costume",
+    "band": 3,
+    "shoppers": 1434,
+    "buyers": 454
+  },
+  {
+    "category": "apparel.costume",
+    "band": 4,
+    "shoppers": 831,
+    "buyers": 252
+  },
+  {
+    "category": "apparel.costume",
+    "band": 5,
+    "shoppers": 240,
+    "buyers": 77
+  },
+  {
+    "category": "apparel.dress",
+    "band": 0,
+    "shoppers": 540,
+    "buyers": 145
+  },
+  {
+    "category": "apparel.dress",
+    "band": 1,
+    "shoppers": 158,
+    "buyers": 54
+  },
+  {
+    "category": "apparel.dress",
+    "band": 2,
+    "shoppers": 149,
+    "buyers": 57
+  },
+  {
+    "category": "apparel.dress",
+    "band": 3,
+    "shoppers": 6,
+    "buyers": 1
+  },
+  {
+    "category": "apparel.dress",
+    "band": 4,
+    "shoppers": 4,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.dress",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.glove",
+    "band": 0,
+    "shoppers": 2274,
+    "buyers": 716
+  },
+  {
+    "category": "apparel.glove",
+    "band": 1,
+    "shoppers": 100,
+    "buyers": 32
+  },
+  {
+    "category": "apparel.glove",
+    "band": 2,
+    "shoppers": 120,
+    "buyers": 40
+  },
+  {
+    "category": "apparel.glove",
+    "band": 3,
+    "shoppers": 59,
+    "buyers": 26
+  },
+  {
+    "category": "apparel.glove",
+    "band": 4,
+    "shoppers": 1,
+    "buyers": 1
+  },
+  {
+    "category": "apparel.glove",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.jacket",
+    "band": 0,
+    "shoppers": 310,
+    "buyers": 59
+  },
+  {
+    "category": "apparel.jacket",
+    "band": 1,
+    "shoppers": 159,
+    "buyers": 58
+  },
+  {
+    "category": "apparel.jacket",
+    "band": 2,
+    "shoppers": 53,
+    "buyers": 8
+  },
+  {
+    "category": "apparel.jacket",
+    "band": 3,
+    "shoppers": 54,
+    "buyers": 10
+  },
+  {
+    "category": "apparel.jacket",
+    "band": 4,
+    "shoppers": 15,
+    "buyers": 2
+  },
+  {
+    "category": "apparel.jacket",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.jeans",
+    "band": 0,
+    "shoppers": 5755,
+    "buyers": 1866
+  },
+  {
+    "category": "apparel.jeans",
+    "band": 1,
+    "shoppers": 966,
+    "buyers": 382
+  },
+  {
+    "category": "apparel.jeans",
+    "band": 2,
+    "shoppers": 416,
+    "buyers": 152
+  },
+  {
+    "category": "apparel.jeans",
+    "band": 3,
+    "shoppers": 132,
+    "buyers": 57
+  },
+  {
+    "category": "apparel.jeans",
+    "band": 4,
+    "shoppers": 27,
+    "buyers": 4
+  },
+  {
+    "category": "apparel.jeans",
+    "band": 5,
+    "shoppers": 4,
+    "buyers": 1
+  },
+  {
+    "category": "apparel.jumper",
+    "band": 0,
+    "shoppers": 1674,
+    "buyers": 487
+  },
+  {
+    "category": "apparel.jumper",
+    "band": 1,
+    "shoppers": 568,
+    "buyers": 217
+  },
+  {
+    "category": "apparel.jumper",
+    "band": 2,
+    "shoppers": 266,
+    "buyers": 94
+  },
+  {
+    "category": "apparel.jumper",
+    "band": 3,
+    "shoppers": 122,
+    "buyers": 43
+  },
+  {
+    "category": "apparel.jumper",
+    "band": 4,
+    "shoppers": 26,
+    "buyers": 8
+  },
+  {
+    "category": "apparel.jumper",
+    "band": 5,
+    "shoppers": 41,
+    "buyers": 7
+  },
+  {
+    "category": "apparel.pajamas",
+    "band": 0,
+    "shoppers": 1617,
+    "buyers": 475
+  },
+  {
+    "category": "apparel.pajamas",
+    "band": 1,
+    "shoppers": 510,
+    "buyers": 188
+  },
+  {
+    "category": "apparel.pajamas",
+    "band": 2,
+    "shoppers": 1670,
+    "buyers": 697
+  },
+  {
+    "category": "apparel.pajamas",
+    "band": 3,
+    "shoppers": 129,
+    "buyers": 53
+  },
+  {
+    "category": "apparel.pajamas",
+    "band": 4,
+    "shoppers": 24,
+    "buyers": 5
+  },
+  {
+    "category": "apparel.pajamas",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 2
+  },
+  {
+    "category": "apparel.scarf",
+    "band": 0,
+    "shoppers": 31507,
+    "buyers": 6324
+  },
+  {
+    "category": "apparel.scarf",
+    "band": 1,
+    "shoppers": 7854,
+    "buyers": 2959
+  },
+  {
+    "category": "apparel.scarf",
+    "band": 2,
+    "shoppers": 2724,
+    "buyers": 1168
+  },
+  {
+    "category": "apparel.scarf",
+    "band": 3,
+    "shoppers": 1082,
+    "buyers": 439
+  },
+  {
+    "category": "apparel.scarf",
+    "band": 4,
+    "shoppers": 84,
+    "buyers": 35
+  },
+  {
+    "category": "apparel.scarf",
+    "band": 5,
+    "shoppers": 24,
+    "buyers": 6
+  },
+  {
+    "category": "apparel.shirt",
+    "band": 0,
+    "shoppers": 20162,
+    "buyers": 6516
+  },
+  {
+    "category": "apparel.shirt",
+    "band": 1,
+    "shoppers": 5601,
+    "buyers": 2182
+  },
+  {
+    "category": "apparel.shirt",
+    "band": 2,
+    "shoppers": 2489,
+    "buyers": 960
+  },
+  {
+    "category": "apparel.shirt",
+    "band": 3,
+    "shoppers": 962,
+    "buyers": 425
+  },
+  {
+    "category": "apparel.shirt",
+    "band": 4,
+    "shoppers": 129,
+    "buyers": 51
+  },
+  {
+    "category": "apparel.shirt",
+    "band": 5,
+    "shoppers": 69,
+    "buyers": 17
+  },
+  {
+    "category": "apparel.shoes",
+    "band": 0,
+    "shoppers": 88686,
+    "buyers": 35266
+  },
+  {
+    "category": "apparel.shoes",
+    "band": 1,
+    "shoppers": 32067,
+    "buyers": 11281
+  },
+  {
+    "category": "apparel.shoes",
+    "band": 2,
+    "shoppers": 20676,
+    "buyers": 7903
+  },
+  {
+    "category": "apparel.shoes",
+    "band": 3,
+    "shoppers": 32823,
+    "buyers": 14099
+  },
+  {
+    "category": "apparel.shoes",
+    "band": 4,
+    "shoppers": 7544,
+    "buyers": 2960
+  },
+  {
+    "category": "apparel.shoes",
+    "band": 5,
+    "shoppers": 127,
+    "buyers": 51
+  },
+  {
+    "category": "apparel.shoes.ballet_shoes",
+    "band": 0,
+    "shoppers": 756,
+    "buyers": 227
+  },
+  {
+    "category": "apparel.shoes.ballet_shoes",
+    "band": 1,
+    "shoppers": 2139,
+    "buyers": 947
+  },
+  {
+    "category": "apparel.shoes.ballet_shoes",
+    "band": 2,
+    "shoppers": 1213,
+    "buyers": 424
+  },
+  {
+    "category": "apparel.shoes.ballet_shoes",
+    "band": 3,
+    "shoppers": 434,
+    "buyers": 147
+  },
+  {
+    "category": "apparel.shoes.ballet_shoes",
+    "band": 4,
+    "shoppers": 46,
+    "buyers": 14
+  },
+  {
+    "category": "apparel.shoes.ballet_shoes",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.shoes.espadrilles",
+    "band": 0,
+    "shoppers": 204,
+    "buyers": 51
+  },
+  {
+    "category": "apparel.shoes.espadrilles",
+    "band": 1,
+    "shoppers": 65,
+    "buyers": 20
+  },
+  {
+    "category": "apparel.shoes.espadrilles",
+    "band": 2,
+    "shoppers": 3481,
+    "buyers": 1319
+  },
+  {
+    "category": "apparel.shoes.espadrilles",
+    "band": 3,
+    "shoppers": 918,
+    "buyers": 342
+  },
+  {
+    "category": "apparel.shoes.espadrilles",
+    "band": 4,
+    "shoppers": 103,
+    "buyers": 28
+  },
+  {
+    "category": "apparel.shoes.espadrilles",
+    "band": 5,
+    "shoppers": 67,
+    "buyers": 21
+  },
+  {
+    "category": "apparel.shoes.keds",
+    "band": 0,
+    "shoppers": 18068,
+    "buyers": 6616
+  },
+  {
+    "category": "apparel.shoes.keds",
+    "band": 1,
+    "shoppers": 17387,
+    "buyers": 7184
+  },
+  {
+    "category": "apparel.shoes.keds",
+    "band": 2,
+    "shoppers": 10151,
+    "buyers": 4118
+  },
+  {
+    "category": "apparel.shoes.keds",
+    "band": 3,
+    "shoppers": 2720,
+    "buyers": 1061
+  },
+  {
+    "category": "apparel.shoes.keds",
+    "band": 4,
+    "shoppers": 543,
+    "buyers": 166
+  },
+  {
+    "category": "apparel.shoes.keds",
+    "band": 5,
+    "shoppers": 117,
+    "buyers": 32
+  },
+  {
+    "category": "apparel.shoes.moccasins",
+    "band": 0,
+    "shoppers": 5108,
+    "buyers": 1837
+  },
+  {
+    "category": "apparel.shoes.moccasins",
+    "band": 1,
+    "shoppers": 6148,
+    "buyers": 2630
+  },
+  {
+    "category": "apparel.shoes.moccasins",
+    "band": 2,
+    "shoppers": 3284,
+    "buyers": 1357
+  },
+  {
+    "category": "apparel.shoes.moccasins",
+    "band": 3,
+    "shoppers": 1281,
+    "buyers": 615
+  },
+  {
+    "category": "apparel.shoes.moccasins",
+    "band": 4,
+    "shoppers": 555,
+    "buyers": 189
+  },
+  {
+    "category": "apparel.shoes.moccasins",
+    "band": 5,
+    "shoppers": 139,
+    "buyers": 44
+  },
+  {
+    "category": "apparel.shoes.sandals",
+    "band": 0,
+    "shoppers": 21770,
+    "buyers": 7541
+  },
+  {
+    "category": "apparel.shoes.sandals",
+    "band": 1,
+    "shoppers": 24044,
+    "buyers": 10464
+  },
+  {
+    "category": "apparel.shoes.sandals",
+    "band": 2,
+    "shoppers": 11670,
+    "buyers": 4796
+  },
+  {
+    "category": "apparel.shoes.sandals",
+    "band": 3,
+    "shoppers": 1605,
+    "buyers": 553
+  },
+  {
+    "category": "apparel.shoes.sandals",
+    "band": 4,
+    "shoppers": 146,
+    "buyers": 32
+  },
+  {
+    "category": "apparel.shoes.sandals",
+    "band": 5,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "apparel.shoes.slipons",
+    "band": 0,
+    "shoppers": 5141,
+    "buyers": 1587
+  },
+  {
+    "category": "apparel.shoes.slipons",
+    "band": 1,
+    "shoppers": 12642,
+    "buyers": 5594
+  },
+  {
+    "category": "apparel.shoes.slipons",
+    "band": 2,
+    "shoppers": 23071,
+    "buyers": 11290
+  },
+  {
+    "category": "apparel.shoes.slipons",
+    "band": 3,
+    "shoppers": 7087,
+    "buyers": 2996
+  },
+  {
+    "category": "apparel.shoes.slipons",
+    "band": 4,
+    "shoppers": 3625,
+    "buyers": 1370
+  },
+  {
+    "category": "apparel.shoes.slipons",
+    "band": 5,
+    "shoppers": 1480,
+    "buyers": 435
+  },
+  {
+    "category": "apparel.shoes.step_ins",
+    "band": 0,
+    "shoppers": 1732,
+    "buyers": 737
+  },
+  {
+    "category": "apparel.shoes.step_ins",
+    "band": 1,
+    "shoppers": 1566,
+    "buyers": 628
+  },
+  {
+    "category": "apparel.shoes.step_ins",
+    "band": 2,
+    "shoppers": 2392,
+    "buyers": 741
+  },
+  {
+    "category": "apparel.shoes.step_ins",
+    "band": 3,
+    "shoppers": 753,
+    "buyers": 228
+  },
+  {
+    "category": "apparel.shoes.step_ins",
+    "band": 4,
+    "shoppers": 253,
+    "buyers": 65
+  },
+  {
+    "category": "apparel.shoes.step_ins",
+    "band": 5,
+    "shoppers": 30,
+    "buyers": 3
+  },
+  {
+    "category": "apparel.shorts",
+    "band": 0,
+    "shoppers": 2697,
+    "buyers": 875
+  },
+  {
+    "category": "apparel.shorts",
+    "band": 1,
+    "shoppers": 5398,
+    "buyers": 2320
+  },
+  {
+    "category": "apparel.shorts",
+    "band": 2,
+    "shoppers": 448,
+    "buyers": 117
+  },
+  {
+    "category": "apparel.shorts",
+    "band": 3,
+    "shoppers": 9025,
+    "buyers": 3392
+  },
+  {
+    "category": "apparel.shorts",
+    "band": 4,
+    "shoppers": 4099,
+    "buyers": 1299
+  },
+  {
+    "category": "apparel.shorts",
+    "band": 5,
+    "shoppers": 1022,
+    "buyers": 283
+  },
+  {
+    "category": "apparel.skirt",
+    "band": 0,
+    "shoppers": 401,
+    "buyers": 135
+  },
+  {
+    "category": "apparel.skirt",
+    "band": 1,
+    "shoppers": 15,
+    "buyers": 4
+  },
+  {
+    "category": "apparel.skirt",
+    "band": 2,
+    "shoppers": 40,
+    "buyers": 13
+  },
+  {
+    "category": "apparel.skirt",
+    "band": 3,
+    "shoppers": 79,
+    "buyers": 32
+  },
+  {
+    "category": "apparel.skirt",
+    "band": 4,
+    "shoppers": 18,
+    "buyers": 6
+  },
+  {
+    "category": "apparel.skirt",
+    "band": 5,
+    "shoppers": 2,
+    "buyers": 1
+  },
+  {
+    "category": "apparel.sock",
+    "band": 0,
+    "shoppers": 1137,
+    "buyers": 346
+  },
+  {
+    "category": "apparel.sock",
+    "band": 1,
+    "shoppers": 1359,
+    "buyers": 635
+  },
+  {
+    "category": "apparel.sock",
+    "band": 2,
+    "shoppers": 484,
+    "buyers": 181
+  },
+  {
+    "category": "apparel.sock",
+    "band": 3,
+    "shoppers": 118,
+    "buyers": 60
+  },
+  {
+    "category": "apparel.sock",
+    "band": 4,
+    "shoppers": 40,
+    "buyers": 14
+  },
+  {
+    "category": "apparel.sock",
+    "band": 5,
+    "shoppers": 59,
+    "buyers": 14
+  },
+  {
+    "category": "apparel.trousers",
+    "band": 0,
+    "shoppers": 16799,
+    "buyers": 6880
+  },
+  {
+    "category": "apparel.trousers",
+    "band": 1,
+    "shoppers": 4990,
+    "buyers": 2580
+  },
+  {
+    "category": "apparel.trousers",
+    "band": 2,
+    "shoppers": 682,
+    "buyers": 271
+  },
+  {
+    "category": "apparel.trousers",
+    "band": 3,
+    "shoppers": 272,
+    "buyers": 89
+  },
+  {
+    "category": "apparel.trousers",
+    "band": 4,
+    "shoppers": 49,
+    "buyers": 17
+  },
+  {
+    "category": "apparel.trousers",
+    "band": 5,
+    "shoppers": 29,
+    "buyers": 9
+  },
+  {
+    "category": "apparel.tshirt",
+    "band": 0,
+    "shoppers": 7754,
+    "buyers": 2756
+  },
+  {
+    "category": "apparel.tshirt",
+    "band": 1,
+    "shoppers": 2125,
+    "buyers": 961
+  },
+  {
+    "category": "apparel.tshirt",
+    "band": 2,
+    "shoppers": 742,
+    "buyers": 277
+  },
+  {
+    "category": "apparel.tshirt",
+    "band": 3,
+    "shoppers": 303,
+    "buyers": 80
+  },
+  {
+    "category": "apparel.tshirt",
+    "band": 4,
+    "shoppers": 138,
+    "buyers": 38
+  },
+  {
+    "category": "apparel.tshirt",
+    "band": 5,
+    "shoppers": 56,
+    "buyers": 18
+  },
+  {
+    "category": "apparel.underwear",
+    "band": 0,
+    "shoppers": 10120,
+    "buyers": 2580
+  },
+  {
+    "category": "apparel.underwear",
+    "band": 1,
+    "shoppers": 4908,
+    "buyers": 1665
+  },
+  {
+    "category": "apparel.underwear",
+    "band": 2,
+    "shoppers": 3941,
+    "buyers": 1550
+  },
+  {
+    "category": "apparel.underwear",
+    "band": 3,
+    "shoppers": 1928,
+    "buyers": 738
+  },
+  {
+    "category": "apparel.underwear",
+    "band": 4,
+    "shoppers": 1526,
+    "buyers": 542
+  },
+  {
+    "category": "apparel.underwear",
+    "band": 5,
+    "shoppers": 781,
+    "buyers": 267
+  },
+  {
+    "category": "appliances.environment.air_conditioner",
+    "band": 0,
+    "shoppers": 449,
+    "buyers": 147
+  },
+  {
+    "category": "appliances.environment.air_conditioner",
+    "band": 1,
+    "shoppers": 850,
+    "buyers": 326
+  },
+  {
+    "category": "appliances.environment.air_conditioner",
+    "band": 2,
+    "shoppers": 5958,
+    "buyers": 1812
+  },
+  {
+    "category": "appliances.environment.air_conditioner",
+    "band": 3,
+    "shoppers": 5248,
+    "buyers": 1603
+  },
+  {
+    "category": "appliances.environment.air_conditioner",
+    "band": 4,
+    "shoppers": 907,
+    "buyers": 291
+  },
+  {
+    "category": "appliances.environment.air_conditioner",
+    "band": 5,
+    "shoppers": 278,
+    "buyers": 80
+  },
+  {
+    "category": "appliances.environment.air_heater",
+    "band": 0,
+    "shoppers": 10402,
+    "buyers": 3869
+  },
+  {
+    "category": "appliances.environment.air_heater",
+    "band": 1,
+    "shoppers": 3730,
+    "buyers": 1599
+  },
+  {
+    "category": "appliances.environment.air_heater",
+    "band": 2,
+    "shoppers": 4768,
+    "buyers": 1676
+  },
+  {
+    "category": "appliances.environment.air_heater",
+    "band": 3,
+    "shoppers": 2219,
+    "buyers": 788
+  },
+  {
+    "category": "appliances.environment.air_heater",
+    "band": 4,
+    "shoppers": 661,
+    "buyers": 211
+  },
+  {
+    "category": "appliances.environment.air_heater",
+    "band": 5,
+    "shoppers": 174,
+    "buyers": 32
+  },
+  {
+    "category": "appliances.environment.climate",
+    "band": 0,
+    "shoppers": 1653,
+    "buyers": 465
+  },
+  {
+    "category": "appliances.environment.climate",
+    "band": 1,
+    "shoppers": 1435,
+    "buyers": 462
+  },
+  {
+    "category": "appliances.environment.climate",
+    "band": 2,
+    "shoppers": 334,
+    "buyers": 112
+  },
+  {
+    "category": "appliances.environment.climate",
+    "band": 3,
+    "shoppers": 60,
+    "buyers": 25
+  },
+  {
+    "category": "appliances.environment.climate",
+    "band": 4,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.environment.climate",
+    "band": 5,
+    "shoppers": 10,
+    "buyers": 4
+  },
+  {
+    "category": "appliances.environment.fan",
+    "band": 0,
+    "shoppers": 655,
+    "buyers": 146
+  },
+  {
+    "category": "appliances.environment.fan",
+    "band": 1,
+    "shoppers": 86,
+    "buyers": 25
+  },
+  {
+    "category": "appliances.environment.fan",
+    "band": 2,
+    "shoppers": 63,
+    "buyers": 19
+  },
+  {
+    "category": "appliances.environment.fan",
+    "band": 3,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.environment.fan",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.environment.fan",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.environment.vacuum",
+    "band": 0,
+    "shoppers": 11394,
+    "buyers": 4917
+  },
+  {
+    "category": "appliances.environment.vacuum",
+    "band": 1,
+    "shoppers": 42825,
+    "buyers": 20941
+  },
+  {
+    "category": "appliances.environment.vacuum",
+    "band": 2,
+    "shoppers": 55005,
+    "buyers": 25925
+  },
+  {
+    "category": "appliances.environment.vacuum",
+    "band": 3,
+    "shoppers": 22249,
+    "buyers": 9402
+  },
+  {
+    "category": "appliances.environment.vacuum",
+    "band": 4,
+    "shoppers": 2940,
+    "buyers": 1102
+  },
+  {
+    "category": "appliances.environment.vacuum",
+    "band": 5,
+    "shoppers": 152,
+    "buyers": 29
+  },
+  {
+    "category": "appliances.environment.water_heater",
+    "band": 0,
+    "shoppers": 648,
+    "buyers": 241
+  },
+  {
+    "category": "appliances.environment.water_heater",
+    "band": 1,
+    "shoppers": 2022,
+    "buyers": 774
+  },
+  {
+    "category": "appliances.environment.water_heater",
+    "band": 2,
+    "shoppers": 4365,
+    "buyers": 1879
+  },
+  {
+    "category": "appliances.environment.water_heater",
+    "band": 3,
+    "shoppers": 83,
+    "buyers": 27
+  },
+  {
+    "category": "appliances.environment.water_heater",
+    "band": 4,
+    "shoppers": 10,
+    "buyers": 6
+  },
+  {
+    "category": "appliances.environment.water_heater",
+    "band": 5,
+    "shoppers": 2,
+    "buyers": 1
+  },
+  {
+    "category": "appliances.iron",
+    "band": 0,
+    "shoppers": 5890,
+    "buyers": 2454
+  },
+  {
+    "category": "appliances.iron",
+    "band": 1,
+    "shoppers": 2412,
+    "buyers": 981
+  },
+  {
+    "category": "appliances.iron",
+    "band": 2,
+    "shoppers": 1235,
+    "buyers": 476
+  },
+  {
+    "category": "appliances.iron",
+    "band": 3,
+    "shoppers": 521,
+    "buyers": 213
+  },
+  {
+    "category": "appliances.iron",
+    "band": 4,
+    "shoppers": 265,
+    "buyers": 108
+  },
+  {
+    "category": "appliances.iron",
+    "band": 5,
+    "shoppers": 29,
+    "buyers": 10
+  },
+  {
+    "category": "appliances.ironing_board",
+    "band": 0,
+    "shoppers": 4230,
+    "buyers": 1581
+  },
+  {
+    "category": "appliances.ironing_board",
+    "band": 1,
+    "shoppers": 602,
+    "buyers": 224
+  },
+  {
+    "category": "appliances.ironing_board",
+    "band": 2,
+    "shoppers": 2114,
+    "buyers": 552
+  },
+  {
+    "category": "appliances.ironing_board",
+    "band": 3,
+    "shoppers": 594,
+    "buyers": 144
+  },
+  {
+    "category": "appliances.ironing_board",
+    "band": 4,
+    "shoppers": 22,
+    "buyers": 3
+  },
+  {
+    "category": "appliances.ironing_board",
+    "band": 5,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.kitchen.blender",
+    "band": 0,
+    "shoppers": 21297,
+    "buyers": 8695
+  },
+  {
+    "category": "appliances.kitchen.blender",
+    "band": 1,
+    "shoppers": 16348,
+    "buyers": 7406
+  },
+  {
+    "category": "appliances.kitchen.blender",
+    "band": 2,
+    "shoppers": 4769,
+    "buyers": 2180
+  },
+  {
+    "category": "appliances.kitchen.blender",
+    "band": 3,
+    "shoppers": 106,
+    "buyers": 34
+  },
+  {
+    "category": "appliances.kitchen.blender",
+    "band": 4,
+    "shoppers": 10,
+    "buyers": 6
+  },
+  {
+    "category": "appliances.kitchen.blender",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.kitchen.coffee_grinder",
+    "band": 0,
+    "shoppers": 921,
+    "buyers": 357
+  },
+  {
+    "category": "appliances.kitchen.coffee_grinder",
+    "band": 1,
+    "shoppers": 1048,
+    "buyers": 506
+  },
+  {
+    "category": "appliances.kitchen.coffee_grinder",
+    "band": 2,
+    "shoppers": 16578,
+    "buyers": 8753
+  },
+  {
+    "category": "appliances.kitchen.coffee_grinder",
+    "band": 3,
+    "shoppers": 11452,
+    "buyers": 5879
+  },
+  {
+    "category": "appliances.kitchen.coffee_grinder",
+    "band": 4,
+    "shoppers": 5625,
+    "buyers": 2997
+  },
+  {
+    "category": "appliances.kitchen.coffee_grinder",
+    "band": 5,
+    "shoppers": 570,
+    "buyers": 354
+  },
+  {
+    "category": "appliances.kitchen.coffee_machine",
+    "band": 0,
+    "shoppers": 588,
+    "buyers": 189
+  },
+  {
+    "category": "appliances.kitchen.coffee_machine",
+    "band": 1,
+    "shoppers": 285,
+    "buyers": 94
+  },
+  {
+    "category": "appliances.kitchen.coffee_machine",
+    "band": 2,
+    "shoppers": 677,
+    "buyers": 246
+  },
+  {
+    "category": "appliances.kitchen.coffee_machine",
+    "band": 3,
+    "shoppers": 129,
+    "buyers": 47
+  },
+  {
+    "category": "appliances.kitchen.coffee_machine",
+    "band": 4,
+    "shoppers": 339,
+    "buyers": 115
+  },
+  {
+    "category": "appliances.kitchen.coffee_machine",
+    "band": 5,
+    "shoppers": 141,
+    "buyers": 35
+  },
+  {
+    "category": "appliances.kitchen.dishwasher",
+    "band": 0,
+    "shoppers": 188,
+    "buyers": 36
+  },
+  {
+    "category": "appliances.kitchen.dishwasher",
+    "band": 1,
+    "shoppers": 13,
+    "buyers": 2
+  },
+  {
+    "category": "appliances.kitchen.dishwasher",
+    "band": 2,
+    "shoppers": 145,
+    "buyers": 57
+  },
+  {
+    "category": "appliances.kitchen.dishwasher",
+    "band": 3,
+    "shoppers": 5476,
+    "buyers": 2028
+  },
+  {
+    "category": "appliances.kitchen.dishwasher",
+    "band": 4,
+    "shoppers": 2189,
+    "buyers": 771
+  },
+  {
+    "category": "appliances.kitchen.dishwasher",
+    "band": 5,
+    "shoppers": 24,
+    "buyers": 4
+  },
+  {
+    "category": "appliances.kitchen.fryer",
+    "band": 0,
+    "shoppers": 676,
+    "buyers": 206
+  },
+  {
+    "category": "appliances.kitchen.fryer",
+    "band": 1,
+    "shoppers": 67,
+    "buyers": 20
+  },
+  {
+    "category": "appliances.kitchen.fryer",
+    "band": 2,
+    "shoppers": 66,
+    "buyers": 24
+  },
+  {
+    "category": "appliances.kitchen.fryer",
+    "band": 3,
+    "shoppers": 18,
+    "buyers": 7
+  },
+  {
+    "category": "appliances.kitchen.fryer",
+    "band": 4,
+    "shoppers": 3,
+    "buyers": 1
+  },
+  {
+    "category": "appliances.kitchen.fryer",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 1
+  },
+  {
+    "category": "appliances.kitchen.grill",
+    "band": 0,
+    "shoppers": 16738,
+    "buyers": 5308
+  },
+  {
+    "category": "appliances.kitchen.grill",
+    "band": 1,
+    "shoppers": 6308,
+    "buyers": 2445
+  },
+  {
+    "category": "appliances.kitchen.grill",
+    "band": 2,
+    "shoppers": 1906,
+    "buyers": 480
+  },
+  {
+    "category": "appliances.kitchen.grill",
+    "band": 3,
+    "shoppers": 929,
+    "buyers": 341
+  },
+  {
+    "category": "appliances.kitchen.grill",
+    "band": 4,
+    "shoppers": 75,
+    "buyers": 21
+  },
+  {
+    "category": "appliances.kitchen.grill",
+    "band": 5,
+    "shoppers": 13,
+    "buyers": 3
+  },
+  {
+    "category": "appliances.kitchen.hob",
+    "band": 0,
+    "shoppers": 278,
+    "buyers": 96
+  },
+  {
+    "category": "appliances.kitchen.hob",
+    "band": 1,
+    "shoppers": 1097,
+    "buyers": 449
+  },
+  {
+    "category": "appliances.kitchen.hob",
+    "band": 2,
+    "shoppers": 6600,
+    "buyers": 2618
+  },
+  {
+    "category": "appliances.kitchen.hob",
+    "band": 3,
+    "shoppers": 3462,
+    "buyers": 1378
+  },
+  {
+    "category": "appliances.kitchen.hob",
+    "band": 4,
+    "shoppers": 241,
+    "buyers": 71
+  },
+  {
+    "category": "appliances.kitchen.hob",
+    "band": 5,
+    "shoppers": 35,
+    "buyers": 18
+  },
+  {
+    "category": "appliances.kitchen.hood",
+    "band": 0,
+    "shoppers": 7730,
+    "buyers": 2704
+  },
+  {
+    "category": "appliances.kitchen.hood",
+    "band": 1,
+    "shoppers": 6825,
+    "buyers": 2755
+  },
+  {
+    "category": "appliances.kitchen.hood",
+    "band": 2,
+    "shoppers": 4075,
+    "buyers": 1560
+  },
+  {
+    "category": "appliances.kitchen.hood",
+    "band": 3,
+    "shoppers": 712,
+    "buyers": 203
+  },
+  {
+    "category": "appliances.kitchen.hood",
+    "band": 4,
+    "shoppers": 151,
+    "buyers": 45
+  },
+  {
+    "category": "appliances.kitchen.hood",
+    "band": 5,
+    "shoppers": 18,
+    "buyers": 5
+  },
+  {
+    "category": "appliances.kitchen.juicer",
+    "band": 0,
+    "shoppers": 7746,
+    "buyers": 2895
+  },
+  {
+    "category": "appliances.kitchen.juicer",
+    "band": 1,
+    "shoppers": 4682,
+    "buyers": 1979
+  },
+  {
+    "category": "appliances.kitchen.juicer",
+    "band": 2,
+    "shoppers": 2072,
+    "buyers": 835
+  },
+  {
+    "category": "appliances.kitchen.juicer",
+    "band": 3,
+    "shoppers": 252,
+    "buyers": 89
+  },
+  {
+    "category": "appliances.kitchen.juicer",
+    "band": 4,
+    "shoppers": 38,
+    "buyers": 10
+  },
+  {
+    "category": "appliances.kitchen.juicer",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.kitchen.kettle",
+    "band": 0,
+    "shoppers": 15844,
+    "buyers": 5885
+  },
+  {
+    "category": "appliances.kitchen.kettle",
+    "band": 1,
+    "shoppers": 5669,
+    "buyers": 2554
+  },
+  {
+    "category": "appliances.kitchen.kettle",
+    "band": 2,
+    "shoppers": 1259,
+    "buyers": 523
+  },
+  {
+    "category": "appliances.kitchen.kettle",
+    "band": 3,
+    "shoppers": 399,
+    "buyers": 152
+  },
+  {
+    "category": "appliances.kitchen.kettle",
+    "band": 4,
+    "shoppers": 77,
+    "buyers": 24
+  },
+  {
+    "category": "appliances.kitchen.kettle",
+    "band": 5,
+    "shoppers": 7,
+    "buyers": 2
+  },
+  {
+    "category": "appliances.kitchen.meat_grinder",
+    "band": 0,
+    "shoppers": 1725,
+    "buyers": 586
+  },
+  {
+    "category": "appliances.kitchen.meat_grinder",
+    "band": 1,
+    "shoppers": 6215,
+    "buyers": 2351
+  },
+  {
+    "category": "appliances.kitchen.meat_grinder",
+    "band": 2,
+    "shoppers": 2918,
+    "buyers": 1108
+  },
+  {
+    "category": "appliances.kitchen.meat_grinder",
+    "band": 3,
+    "shoppers": 170,
+    "buyers": 53
+  },
+  {
+    "category": "appliances.kitchen.meat_grinder",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.kitchen.meat_grinder",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.kitchen.microwave",
+    "band": 0,
+    "shoppers": 1152,
+    "buyers": 518
+  },
+  {
+    "category": "appliances.kitchen.microwave",
+    "band": 1,
+    "shoppers": 5638,
+    "buyers": 2421
+  },
+  {
+    "category": "appliances.kitchen.microwave",
+    "band": 2,
+    "shoppers": 3602,
+    "buyers": 1455
+  },
+  {
+    "category": "appliances.kitchen.microwave",
+    "band": 3,
+    "shoppers": 141,
+    "buyers": 48
+  },
+  {
+    "category": "appliances.kitchen.microwave",
+    "band": 4,
+    "shoppers": 18,
+    "buyers": 5
+  },
+  {
+    "category": "appliances.kitchen.microwave",
+    "band": 5,
+    "shoppers": 7,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.kitchen.mixer",
+    "band": 0,
+    "shoppers": 15532,
+    "buyers": 6150
+  },
+  {
+    "category": "appliances.kitchen.mixer",
+    "band": 1,
+    "shoppers": 4299,
+    "buyers": 1974
+  },
+  {
+    "category": "appliances.kitchen.mixer",
+    "band": 2,
+    "shoppers": 3712,
+    "buyers": 1626
+  },
+  {
+    "category": "appliances.kitchen.mixer",
+    "band": 3,
+    "shoppers": 2995,
+    "buyers": 1188
+  },
+  {
+    "category": "appliances.kitchen.mixer",
+    "band": 4,
+    "shoppers": 1975,
+    "buyers": 754
+  },
+  {
+    "category": "appliances.kitchen.mixer",
+    "band": 5,
+    "shoppers": 124,
+    "buyers": 32
+  },
+  {
+    "category": "appliances.kitchen.oven",
+    "band": 0,
+    "shoppers": 8911,
+    "buyers": 3697
+  },
+  {
+    "category": "appliances.kitchen.oven",
+    "band": 1,
+    "shoppers": 14477,
+    "buyers": 6176
+  },
+  {
+    "category": "appliances.kitchen.oven",
+    "band": 2,
+    "shoppers": 4195,
+    "buyers": 1740
+  },
+  {
+    "category": "appliances.kitchen.oven",
+    "band": 3,
+    "shoppers": 5198,
+    "buyers": 2031
+  },
+  {
+    "category": "appliances.kitchen.oven",
+    "band": 4,
+    "shoppers": 603,
+    "buyers": 196
+  },
+  {
+    "category": "appliances.kitchen.oven",
+    "band": 5,
+    "shoppers": 60,
+    "buyers": 18
+  },
+  {
+    "category": "appliances.kitchen.refrigerators",
+    "band": 0,
+    "shoppers": 1203,
+    "buyers": 363
+  },
+  {
+    "category": "appliances.kitchen.refrigerators",
+    "band": 1,
+    "shoppers": 2456,
+    "buyers": 874
+  },
+  {
+    "category": "appliances.kitchen.refrigerators",
+    "band": 2,
+    "shoppers": 39030,
+    "buyers": 14496
+  },
+  {
+    "category": "appliances.kitchen.refrigerators",
+    "band": 3,
+    "shoppers": 52437,
+    "buyers": 20673
+  },
+  {
+    "category": "appliances.kitchen.refrigerators",
+    "band": 4,
+    "shoppers": 47066,
+    "buyers": 20917
+  },
+  {
+    "category": "appliances.kitchen.refrigerators",
+    "band": 5,
+    "shoppers": 5340,
+    "buyers": 1809
+  },
+  {
+    "category": "appliances.kitchen.steam_cooker",
+    "band": 0,
+    "shoppers": 315,
+    "buyers": 113
+  },
+  {
+    "category": "appliances.kitchen.steam_cooker",
+    "band": 1,
+    "shoppers": 578,
+    "buyers": 251
+  },
+  {
+    "category": "appliances.kitchen.steam_cooker",
+    "band": 2,
+    "shoppers": 269,
+    "buyers": 126
+  },
+  {
+    "category": "appliances.kitchen.steam_cooker",
+    "band": 3,
+    "shoppers": 17,
+    "buyers": 6
+  },
+  {
+    "category": "appliances.kitchen.steam_cooker",
+    "band": 4,
+    "shoppers": 6,
+    "buyers": 1
+  },
+  {
+    "category": "appliances.kitchen.steam_cooker",
+    "band": 5,
+    "shoppers": 4,
+    "buyers": 1
+  },
+  {
+    "category": "appliances.kitchen.toster",
+    "band": 0,
+    "shoppers": 8410,
+    "buyers": 3044
+  },
+  {
+    "category": "appliances.kitchen.toster",
+    "band": 1,
+    "shoppers": 5396,
+    "buyers": 2090
+  },
+  {
+    "category": "appliances.kitchen.toster",
+    "band": 2,
+    "shoppers": 16485,
+    "buyers": 6442
+  },
+  {
+    "category": "appliances.kitchen.toster",
+    "band": 3,
+    "shoppers": 3478,
+    "buyers": 1225
+  },
+  {
+    "category": "appliances.kitchen.toster",
+    "band": 4,
+    "shoppers": 1395,
+    "buyers": 472
+  },
+  {
+    "category": "appliances.kitchen.toster",
+    "band": 5,
+    "shoppers": 368,
+    "buyers": 94
+  },
+  {
+    "category": "appliances.kitchen.washer",
+    "band": 0,
+    "shoppers": 587,
+    "buyers": 201
+  },
+  {
+    "category": "appliances.kitchen.washer",
+    "band": 1,
+    "shoppers": 6208,
+    "buyers": 2504
+  },
+  {
+    "category": "appliances.kitchen.washer",
+    "band": 2,
+    "shoppers": 34787,
+    "buyers": 15663
+  },
+  {
+    "category": "appliances.kitchen.washer",
+    "band": 3,
+    "shoppers": 58852,
+    "buyers": 24766
+  },
+  {
+    "category": "appliances.kitchen.washer",
+    "band": 4,
+    "shoppers": 5762,
+    "buyers": 2349
+  },
+  {
+    "category": "appliances.kitchen.washer",
+    "band": 5,
+    "shoppers": 454,
+    "buyers": 149
+  },
+  {
+    "category": "appliances.personal.hair_cutter",
+    "band": 0,
+    "shoppers": 19665,
+    "buyers": 8264
+  },
+  {
+    "category": "appliances.personal.hair_cutter",
+    "band": 1,
+    "shoppers": 3814,
+    "buyers": 1917
+  },
+  {
+    "category": "appliances.personal.hair_cutter",
+    "band": 2,
+    "shoppers": 642,
+    "buyers": 288
+  },
+  {
+    "category": "appliances.personal.hair_cutter",
+    "band": 3,
+    "shoppers": 4,
+    "buyers": 1
+  },
+  {
+    "category": "appliances.personal.hair_cutter",
+    "band": 4,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.personal.hair_cutter",
+    "band": 5,
+    "shoppers": 131,
+    "buyers": 71
+  },
+  {
+    "category": "appliances.personal.massager",
+    "band": 0,
+    "shoppers": 9274,
+    "buyers": 3200
+  },
+  {
+    "category": "appliances.personal.massager",
+    "band": 1,
+    "shoppers": 11174,
+    "buyers": 4715
+  },
+  {
+    "category": "appliances.personal.massager",
+    "band": 2,
+    "shoppers": 55998,
+    "buyers": 25697
+  },
+  {
+    "category": "appliances.personal.massager",
+    "band": 3,
+    "shoppers": 62902,
+    "buyers": 28521
+  },
+  {
+    "category": "appliances.personal.massager",
+    "band": 4,
+    "shoppers": 32757,
+    "buyers": 14585
+  },
+  {
+    "category": "appliances.personal.massager",
+    "band": 5,
+    "shoppers": 5358,
+    "buyers": 2213
+  },
+  {
+    "category": "appliances.personal.scales",
+    "band": 0,
+    "shoppers": 5934,
+    "buyers": 2175
+  },
+  {
+    "category": "appliances.personal.scales",
+    "band": 1,
+    "shoppers": 703,
+    "buyers": 284
+  },
+  {
+    "category": "appliances.personal.scales",
+    "band": 2,
+    "shoppers": 310,
+    "buyers": 149
+  },
+  {
+    "category": "appliances.personal.scales",
+    "band": 3,
+    "shoppers": 138,
+    "buyers": 68
+  },
+  {
+    "category": "appliances.personal.scales",
+    "band": 4,
+    "shoppers": 13,
+    "buyers": 6
+  },
+  {
+    "category": "appliances.personal.scales",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "appliances.sewing_machine",
+    "band": 0,
+    "shoppers": 702,
+    "buyers": 174
+  },
+  {
+    "category": "appliances.sewing_machine",
+    "band": 1,
+    "shoppers": 5502,
+    "buyers": 2276
+  },
+  {
+    "category": "appliances.sewing_machine",
+    "band": 2,
+    "shoppers": 16825,
+    "buyers": 7147
+  },
+  {
+    "category": "appliances.sewing_machine",
+    "band": 3,
+    "shoppers": 2282,
+    "buyers": 1051
+  },
+  {
+    "category": "appliances.sewing_machine",
+    "band": 4,
+    "shoppers": 381,
+    "buyers": 144
+  },
+  {
+    "category": "appliances.sewing_machine",
+    "band": 5,
+    "shoppers": 650,
+    "buyers": 258
+  },
+  {
+    "category": "auto.accessories.alarm",
+    "band": 0,
+    "shoppers": 6851,
+    "buyers": 2541
+  },
+  {
+    "category": "auto.accessories.alarm",
+    "band": 1,
+    "shoppers": 2618,
+    "buyers": 1025
+  },
+  {
+    "category": "auto.accessories.alarm",
+    "band": 2,
+    "shoppers": 5937,
+    "buyers": 2537
+  },
+  {
+    "category": "auto.accessories.alarm",
+    "band": 3,
+    "shoppers": 311,
+    "buyers": 106
+  },
+  {
+    "category": "auto.accessories.alarm",
+    "band": 4,
+    "shoppers": 21,
+    "buyers": 5
+  },
+  {
+    "category": "auto.accessories.alarm",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.anti_freeze",
+    "band": 0,
+    "shoppers": 893,
+    "buyers": 311
+  },
+  {
+    "category": "auto.accessories.anti_freeze",
+    "band": 1,
+    "shoppers": 42,
+    "buyers": 19
+  },
+  {
+    "category": "auto.accessories.anti_freeze",
+    "band": 2,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.anti_freeze",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.anti_freeze",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.anti_freeze",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.compressor",
+    "band": 0,
+    "shoppers": 1764,
+    "buyers": 580
+  },
+  {
+    "category": "auto.accessories.compressor",
+    "band": 1,
+    "shoppers": 979,
+    "buyers": 383
+  },
+  {
+    "category": "auto.accessories.compressor",
+    "band": 2,
+    "shoppers": 2873,
+    "buyers": 1408
+  },
+  {
+    "category": "auto.accessories.compressor",
+    "band": 3,
+    "shoppers": 10741,
+    "buyers": 5437
+  },
+  {
+    "category": "auto.accessories.compressor",
+    "band": 4,
+    "shoppers": 2335,
+    "buyers": 1102
+  },
+  {
+    "category": "auto.accessories.compressor",
+    "band": 5,
+    "shoppers": 254,
+    "buyers": 109
+  },
+  {
+    "category": "auto.accessories.light",
+    "band": 0,
+    "shoppers": 71,
+    "buyers": 15
+  },
+  {
+    "category": "auto.accessories.light",
+    "band": 1,
+    "shoppers": 44,
+    "buyers": 15
+  },
+  {
+    "category": "auto.accessories.light",
+    "band": 2,
+    "shoppers": 29,
+    "buyers": 2
+  },
+  {
+    "category": "auto.accessories.light",
+    "band": 3,
+    "shoppers": 10,
+    "buyers": 3
+  },
+  {
+    "category": "auto.accessories.light",
+    "band": 4,
+    "shoppers": 3,
+    "buyers": 1
+  },
+  {
+    "category": "auto.accessories.light",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.parktronic",
+    "band": 0,
+    "shoppers": 677,
+    "buyers": 218
+  },
+  {
+    "category": "auto.accessories.parktronic",
+    "band": 1,
+    "shoppers": 99,
+    "buyers": 29
+  },
+  {
+    "category": "auto.accessories.parktronic",
+    "band": 2,
+    "shoppers": 46,
+    "buyers": 10
+  },
+  {
+    "category": "auto.accessories.parktronic",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.parktronic",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.parktronic",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.player",
+    "band": 0,
+    "shoppers": 999,
+    "buyers": 300
+  },
+  {
+    "category": "auto.accessories.player",
+    "band": 1,
+    "shoppers": 3140,
+    "buyers": 1272
+  },
+  {
+    "category": "auto.accessories.player",
+    "band": 2,
+    "shoppers": 3108,
+    "buyers": 1156
+  },
+  {
+    "category": "auto.accessories.player",
+    "band": 3,
+    "shoppers": 586,
+    "buyers": 176
+  },
+  {
+    "category": "auto.accessories.player",
+    "band": 4,
+    "shoppers": 61,
+    "buyers": 18
+  },
+  {
+    "category": "auto.accessories.player",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "auto.accessories.radar",
+    "band": 0,
+    "shoppers": 4919,
+    "buyers": 1737
+  },
+  {
+    "category": "auto.accessories.radar",
+    "band": 1,
+    "shoppers": 1519,
+    "buyers": 611
+  },
+  {
+    "category": "auto.accessories.radar",
+    "band": 2,
+    "shoppers": 1556,
+    "buyers": 631
+  },
+  {
+    "category": "auto.accessories.radar",
+    "band": 3,
+    "shoppers": 145,
+    "buyers": 60
+  },
+  {
+    "category": "auto.accessories.radar",
+    "band": 4,
+    "shoppers": 37,
+    "buyers": 19
+  },
+  {
+    "category": "auto.accessories.radar",
+    "band": 5,
+    "shoppers": 13,
+    "buyers": 5
+  },
+  {
+    "category": "auto.accessories.videoregister",
+    "band": 0,
+    "shoppers": 1098,
+    "buyers": 395
+  },
+  {
+    "category": "auto.accessories.videoregister",
+    "band": 1,
+    "shoppers": 1884,
+    "buyers": 674
+  },
+  {
+    "category": "auto.accessories.videoregister",
+    "band": 2,
+    "shoppers": 3783,
+    "buyers": 1362
+  },
+  {
+    "category": "auto.accessories.videoregister",
+    "band": 3,
+    "shoppers": 362,
+    "buyers": 122
+  },
+  {
+    "category": "auto.accessories.videoregister",
+    "band": 4,
+    "shoppers": 201,
+    "buyers": 83
+  },
+  {
+    "category": "auto.accessories.videoregister",
+    "band": 5,
+    "shoppers": 23,
+    "buyers": 7
+  },
+  {
+    "category": "auto.accessories.winch",
+    "band": 0,
+    "shoppers": 2901,
+    "buyers": 952
+  },
+  {
+    "category": "auto.accessories.winch",
+    "band": 1,
+    "shoppers": 389,
+    "buyers": 190
+  },
+  {
+    "category": "auto.accessories.winch",
+    "band": 2,
+    "shoppers": 50,
+    "buyers": 19
+  },
+  {
+    "category": "auto.accessories.winch",
+    "band": 3,
+    "shoppers": 18,
+    "buyers": 8
+  },
+  {
+    "category": "auto.accessories.winch",
+    "band": 4,
+    "shoppers": 9,
+    "buyers": 2
+  },
+  {
+    "category": "auto.accessories.winch",
+    "band": 5,
+    "shoppers": 1,
+    "buyers": 1
+  },
+  {
+    "category": "computers.components.cdrw",
+    "band": 0,
+    "shoppers": 37,
+    "buyers": 13
+  },
+  {
+    "category": "computers.components.cdrw",
+    "band": 1,
+    "shoppers": 2,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.cdrw",
+    "band": 2,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.cdrw",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.cdrw",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.cdrw",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.cooler",
+    "band": 0,
+    "shoppers": 10256,
+    "buyers": 4022
+  },
+  {
+    "category": "computers.components.cooler",
+    "band": 1,
+    "shoppers": 9630,
+    "buyers": 4484
+  },
+  {
+    "category": "computers.components.cooler",
+    "band": 2,
+    "shoppers": 5183,
+    "buyers": 2386
+  },
+  {
+    "category": "computers.components.cooler",
+    "band": 3,
+    "shoppers": 510,
+    "buyers": 209
+  },
+  {
+    "category": "computers.components.cooler",
+    "band": 4,
+    "shoppers": 686,
+    "buyers": 225
+  },
+  {
+    "category": "computers.components.cooler",
+    "band": 5,
+    "shoppers": 279,
+    "buyers": 74
+  },
+  {
+    "category": "computers.components.cpu",
+    "band": 0,
+    "shoppers": 61,
+    "buyers": 12
+  },
+  {
+    "category": "computers.components.cpu",
+    "band": 1,
+    "shoppers": 130,
+    "buyers": 20
+  },
+  {
+    "category": "computers.components.cpu",
+    "band": 2,
+    "shoppers": 812,
+    "buyers": 232
+  },
+  {
+    "category": "computers.components.cpu",
+    "band": 3,
+    "shoppers": 277,
+    "buyers": 74
+  },
+  {
+    "category": "computers.components.cpu",
+    "band": 4,
+    "shoppers": 80,
+    "buyers": 22
+  },
+  {
+    "category": "computers.components.cpu",
+    "band": 5,
+    "shoppers": 6,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.hdd",
+    "band": 0,
+    "shoppers": 1631,
+    "buyers": 631
+  },
+  {
+    "category": "computers.components.hdd",
+    "band": 1,
+    "shoppers": 1100,
+    "buyers": 417
+  },
+  {
+    "category": "computers.components.hdd",
+    "band": 2,
+    "shoppers": 399,
+    "buyers": 148
+  },
+  {
+    "category": "computers.components.hdd",
+    "band": 3,
+    "shoppers": 72,
+    "buyers": 26
+  },
+  {
+    "category": "computers.components.hdd",
+    "band": 4,
+    "shoppers": 5,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.hdd",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.memory",
+    "band": 0,
+    "shoppers": 1185,
+    "buyers": 330
+  },
+  {
+    "category": "computers.components.memory",
+    "band": 1,
+    "shoppers": 588,
+    "buyers": 211
+  },
+  {
+    "category": "computers.components.memory",
+    "band": 2,
+    "shoppers": 270,
+    "buyers": 103
+  },
+  {
+    "category": "computers.components.memory",
+    "band": 3,
+    "shoppers": 5,
+    "buyers": 1
+  },
+  {
+    "category": "computers.components.memory",
+    "band": 4,
+    "shoppers": 2,
+    "buyers": 1
+  },
+  {
+    "category": "computers.components.memory",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.motherboard",
+    "band": 0,
+    "shoppers": 2900,
+    "buyers": 994
+  },
+  {
+    "category": "computers.components.motherboard",
+    "band": 1,
+    "shoppers": 639,
+    "buyers": 204
+  },
+  {
+    "category": "computers.components.motherboard",
+    "band": 2,
+    "shoppers": 481,
+    "buyers": 152
+  },
+  {
+    "category": "computers.components.motherboard",
+    "band": 3,
+    "shoppers": 78,
+    "buyers": 36
+  },
+  {
+    "category": "computers.components.motherboard",
+    "band": 4,
+    "shoppers": 18,
+    "buyers": 3
+  },
+  {
+    "category": "computers.components.motherboard",
+    "band": 5,
+    "shoppers": 6,
+    "buyers": 3
+  },
+  {
+    "category": "computers.components.power_supply",
+    "band": 0,
+    "shoppers": 8599,
+    "buyers": 3233
+  },
+  {
+    "category": "computers.components.power_supply",
+    "band": 1,
+    "shoppers": 3513,
+    "buyers": 1609
+  },
+  {
+    "category": "computers.components.power_supply",
+    "band": 2,
+    "shoppers": 2767,
+    "buyers": 1197
+  },
+  {
+    "category": "computers.components.power_supply",
+    "band": 3,
+    "shoppers": 911,
+    "buyers": 361
+  },
+  {
+    "category": "computers.components.power_supply",
+    "band": 4,
+    "shoppers": 114,
+    "buyers": 52
+  },
+  {
+    "category": "computers.components.power_supply",
+    "band": 5,
+    "shoppers": 38,
+    "buyers": 8
+  },
+  {
+    "category": "computers.components.sound_card",
+    "band": 0,
+    "shoppers": 121,
+    "buyers": 32
+  },
+  {
+    "category": "computers.components.sound_card",
+    "band": 1,
+    "shoppers": 5,
+    "buyers": 1
+  },
+  {
+    "category": "computers.components.sound_card",
+    "band": 2,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.sound_card",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.sound_card",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.sound_card",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.components.videocards",
+    "band": 0,
+    "shoppers": 622,
+    "buyers": 190
+  },
+  {
+    "category": "computers.components.videocards",
+    "band": 1,
+    "shoppers": 566,
+    "buyers": 131
+  },
+  {
+    "category": "computers.components.videocards",
+    "band": 2,
+    "shoppers": 1397,
+    "buyers": 428
+  },
+  {
+    "category": "computers.components.videocards",
+    "band": 3,
+    "shoppers": 907,
+    "buyers": 222
+  },
+  {
+    "category": "computers.components.videocards",
+    "band": 4,
+    "shoppers": 289,
+    "buyers": 71
+  },
+  {
+    "category": "computers.components.videocards",
+    "band": 5,
+    "shoppers": 50,
+    "buyers": 4
+  },
+  {
+    "category": "computers.desktop",
+    "band": 0,
+    "shoppers": 17725,
+    "buyers": 5864
+  },
+  {
+    "category": "computers.desktop",
+    "band": 1,
+    "shoppers": 6712,
+    "buyers": 2480
+  },
+  {
+    "category": "computers.desktop",
+    "band": 2,
+    "shoppers": 5426,
+    "buyers": 1937
+  },
+  {
+    "category": "computers.desktop",
+    "band": 3,
+    "shoppers": 2244,
+    "buyers": 731
+  },
+  {
+    "category": "computers.desktop",
+    "band": 4,
+    "shoppers": 2983,
+    "buyers": 878
+  },
+  {
+    "category": "computers.desktop",
+    "band": 5,
+    "shoppers": 1057,
+    "buyers": 284
+  },
+  {
+    "category": "computers.ebooks",
+    "band": 0,
+    "shoppers": 2443,
+    "buyers": 713
+  },
+  {
+    "category": "computers.ebooks",
+    "band": 1,
+    "shoppers": 692,
+    "buyers": 259
+  },
+  {
+    "category": "computers.ebooks",
+    "band": 2,
+    "shoppers": 3381,
+    "buyers": 1326
+  },
+  {
+    "category": "computers.ebooks",
+    "band": 3,
+    "shoppers": 331,
+    "buyers": 131
+  },
+  {
+    "category": "computers.ebooks",
+    "band": 4,
+    "shoppers": 47,
+    "buyers": 19
+  },
+  {
+    "category": "computers.ebooks",
+    "band": 5,
+    "shoppers": 4,
+    "buyers": 0
+  },
+  {
+    "category": "computers.notebook",
+    "band": 0,
+    "shoppers": 3690,
+    "buyers": 1159
+  },
+  {
+    "category": "computers.notebook",
+    "band": 1,
+    "shoppers": 208,
+    "buyers": 95
+  },
+  {
+    "category": "computers.notebook",
+    "band": 2,
+    "shoppers": 1698,
+    "buyers": 758
+  },
+  {
+    "category": "computers.notebook",
+    "band": 3,
+    "shoppers": 17932,
+    "buyers": 7044
+  },
+  {
+    "category": "computers.notebook",
+    "band": 4,
+    "shoppers": 16145,
+    "buyers": 5726
+  },
+  {
+    "category": "computers.notebook",
+    "band": 5,
+    "shoppers": 5910,
+    "buyers": 1861
+  },
+  {
+    "category": "computers.peripherals.camera",
+    "band": 0,
+    "shoppers": 835,
+    "buyers": 264
+  },
+  {
+    "category": "computers.peripherals.camera",
+    "band": 1,
+    "shoppers": 63,
+    "buyers": 24
+  },
+  {
+    "category": "computers.peripherals.camera",
+    "band": 2,
+    "shoppers": 23,
+    "buyers": 7
+  },
+  {
+    "category": "computers.peripherals.camera",
+    "band": 3,
+    "shoppers": 3,
+    "buyers": 1
+  },
+  {
+    "category": "computers.peripherals.camera",
+    "band": 4,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "computers.peripherals.camera",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "computers.peripherals.keyboard",
+    "band": 0,
+    "shoppers": 1326,
+    "buyers": 400
+  },
+  {
+    "category": "computers.peripherals.keyboard",
+    "band": 1,
+    "shoppers": 325,
+    "buyers": 120
+  },
+  {
+    "category": "computers.peripherals.keyboard",
+    "band": 2,
+    "shoppers": 185,
+    "buyers": 52
+  },
+  {
+    "category": "computers.peripherals.keyboard",
+    "band": 3,
+    "shoppers": 41,
+    "buyers": 9
+  },
+  {
+    "category": "computers.peripherals.keyboard",
+    "band": 4,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "computers.peripherals.keyboard",
+    "band": 5,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "computers.peripherals.monitor",
+    "band": 0,
+    "shoppers": 14,
+    "buyers": 6
+  },
+  {
+    "category": "computers.peripherals.monitor",
+    "band": 1,
+    "shoppers": 379,
+    "buyers": 118
+  },
+  {
+    "category": "computers.peripherals.monitor",
+    "band": 2,
+    "shoppers": 2781,
+    "buyers": 1048
+  },
+  {
+    "category": "computers.peripherals.monitor",
+    "band": 3,
+    "shoppers": 921,
+    "buyers": 293
+  },
+  {
+    "category": "computers.peripherals.monitor",
+    "band": 4,
+    "shoppers": 153,
+    "buyers": 54
+  },
+  {
+    "category": "computers.peripherals.monitor",
+    "band": 5,
+    "shoppers": 20,
+    "buyers": 4
+  },
+  {
+    "category": "computers.peripherals.mouse",
+    "band": 0,
+    "shoppers": 6362,
+    "buyers": 2016
+  },
+  {
+    "category": "computers.peripherals.mouse",
+    "band": 1,
+    "shoppers": 1739,
+    "buyers": 597
+  },
+  {
+    "category": "computers.peripherals.mouse",
+    "band": 2,
+    "shoppers": 623,
+    "buyers": 223
+  },
+  {
+    "category": "computers.peripherals.mouse",
+    "band": 3,
+    "shoppers": 116,
+    "buyers": 43
+  },
+  {
+    "category": "computers.peripherals.mouse",
+    "band": 4,
+    "shoppers": 11,
+    "buyers": 0
+  },
+  {
+    "category": "computers.peripherals.mouse",
+    "band": 5,
+    "shoppers": 22,
+    "buyers": 2
+  },
+  {
+    "category": "computers.peripherals.printer",
+    "band": 0,
+    "shoppers": 5995,
+    "buyers": 1903
+  },
+  {
+    "category": "computers.peripherals.printer",
+    "band": 1,
+    "shoppers": 11113,
+    "buyers": 5099
+  },
+  {
+    "category": "computers.peripherals.printer",
+    "band": 2,
+    "shoppers": 37045,
+    "buyers": 17583
+  },
+  {
+    "category": "computers.peripherals.printer",
+    "band": 3,
+    "shoppers": 15894,
+    "buyers": 6382
+  },
+  {
+    "category": "computers.peripherals.printer",
+    "band": 4,
+    "shoppers": 1295,
+    "buyers": 474
+  },
+  {
+    "category": "computers.peripherals.printer",
+    "band": 5,
+    "shoppers": 522,
+    "buyers": 148
+  },
+  {
+    "category": "construction.components.faucet",
+    "band": 0,
+    "shoppers": 3805,
+    "buyers": 1129
+  },
+  {
+    "category": "construction.components.faucet",
+    "band": 1,
+    "shoppers": 5942,
+    "buyers": 2720
+  },
+  {
+    "category": "construction.components.faucet",
+    "band": 2,
+    "shoppers": 25098,
+    "buyers": 11390
+  },
+  {
+    "category": "construction.components.faucet",
+    "band": 3,
+    "shoppers": 4430,
+    "buyers": 2037
+  },
+  {
+    "category": "construction.components.faucet",
+    "band": 4,
+    "shoppers": 403,
+    "buyers": 142
+  },
+  {
+    "category": "construction.components.faucet",
+    "band": 5,
+    "shoppers": 549,
+    "buyers": 166
+  },
+  {
+    "category": "construction.tools.axe",
+    "band": 0,
+    "shoppers": 131,
+    "buyers": 37
+  },
+  {
+    "category": "construction.tools.axe",
+    "band": 1,
+    "shoppers": 4,
+    "buyers": 1
+  },
+  {
+    "category": "construction.tools.axe",
+    "band": 2,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "construction.tools.axe",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "construction.tools.axe",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "construction.tools.axe",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "construction.tools.drill",
+    "band": 0,
+    "shoppers": 7868,
+    "buyers": 2684
+  },
+  {
+    "category": "construction.tools.drill",
+    "band": 1,
+    "shoppers": 8988,
+    "buyers": 3542
+  },
+  {
+    "category": "construction.tools.drill",
+    "band": 2,
+    "shoppers": 7515,
+    "buyers": 2803
+  },
+  {
+    "category": "construction.tools.drill",
+    "band": 3,
+    "shoppers": 913,
+    "buyers": 309
+  },
+  {
+    "category": "construction.tools.drill",
+    "band": 4,
+    "shoppers": 486,
+    "buyers": 187
+  },
+  {
+    "category": "construction.tools.drill",
+    "band": 5,
+    "shoppers": 563,
+    "buyers": 196
+  },
+  {
+    "category": "construction.tools.generator",
+    "band": 0,
+    "shoppers": 18933,
+    "buyers": 7011
+  },
+  {
+    "category": "construction.tools.generator",
+    "band": 1,
+    "shoppers": 2213,
+    "buyers": 897
+  },
+  {
+    "category": "construction.tools.generator",
+    "band": 2,
+    "shoppers": 1972,
+    "buyers": 704
+  },
+  {
+    "category": "construction.tools.generator",
+    "band": 3,
+    "shoppers": 447,
+    "buyers": 140
+  },
+  {
+    "category": "construction.tools.generator",
+    "band": 4,
+    "shoppers": 284,
+    "buyers": 91
+  },
+  {
+    "category": "construction.tools.generator",
+    "band": 5,
+    "shoppers": 22,
+    "buyers": 7
+  },
+  {
+    "category": "construction.tools.light",
+    "band": 0,
+    "shoppers": 7582,
+    "buyers": 2818
+  },
+  {
+    "category": "construction.tools.light",
+    "band": 1,
+    "shoppers": 47555,
+    "buyers": 21273
+  },
+  {
+    "category": "construction.tools.light",
+    "band": 2,
+    "shoppers": 633719,
+    "buyers": 306380
+  },
+  {
+    "category": "construction.tools.light",
+    "band": 3,
+    "shoppers": 255362,
+    "buyers": 119977
+  },
+  {
+    "category": "construction.tools.light",
+    "band": 4,
+    "shoppers": 259600,
+    "buyers": 114545
+  },
+  {
+    "category": "construction.tools.light",
+    "band": 5,
+    "shoppers": 116251,
+    "buyers": 50171
+  },
+  {
+    "category": "construction.tools.painting",
+    "band": 0,
+    "shoppers": 5434,
+    "buyers": 1171
+  },
+  {
+    "category": "construction.tools.painting",
+    "band": 1,
+    "shoppers": 63,
+    "buyers": 25
+  },
+  {
+    "category": "construction.tools.painting",
+    "band": 2,
+    "shoppers": 31,
+    "buyers": 10
+  },
+  {
+    "category": "construction.tools.painting",
+    "band": 3,
+    "shoppers": 45,
+    "buyers": 14
+  },
+  {
+    "category": "construction.tools.painting",
+    "band": 4,
+    "shoppers": 80,
+    "buyers": 20
+  },
+  {
+    "category": "construction.tools.painting",
+    "band": 5,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "construction.tools.pump",
+    "band": 0,
+    "shoppers": 5233,
+    "buyers": 1555
+  },
+  {
+    "category": "construction.tools.pump",
+    "band": 1,
+    "shoppers": 461,
+    "buyers": 145
+  },
+  {
+    "category": "construction.tools.pump",
+    "band": 2,
+    "shoppers": 609,
+    "buyers": 196
+  },
+  {
+    "category": "construction.tools.pump",
+    "band": 3,
+    "shoppers": 52,
+    "buyers": 13
+  },
+  {
+    "category": "construction.tools.pump",
+    "band": 4,
+    "shoppers": 4,
+    "buyers": 2
+  },
+  {
+    "category": "construction.tools.pump",
+    "band": 5,
+    "shoppers": 4,
+    "buyers": 1
+  },
+  {
+    "category": "construction.tools.saw",
+    "band": 0,
+    "shoppers": 5392,
+    "buyers": 1591
+  },
+  {
+    "category": "construction.tools.saw",
+    "band": 1,
+    "shoppers": 7460,
+    "buyers": 3143
+  },
+  {
+    "category": "construction.tools.saw",
+    "band": 2,
+    "shoppers": 3422,
+    "buyers": 1306
+  },
+  {
+    "category": "construction.tools.saw",
+    "band": 3,
+    "shoppers": 718,
+    "buyers": 233
+  },
+  {
+    "category": "construction.tools.saw",
+    "band": 4,
+    "shoppers": 355,
+    "buyers": 107
+  },
+  {
+    "category": "construction.tools.saw",
+    "band": 5,
+    "shoppers": 87,
+    "buyers": 22
+  },
+  {
+    "category": "construction.tools.screw",
+    "band": 0,
+    "shoppers": 334,
+    "buyers": 113
+  },
+  {
+    "category": "construction.tools.screw",
+    "band": 1,
+    "shoppers": 17,
+    "buyers": 8
+  },
+  {
+    "category": "construction.tools.screw",
+    "band": 2,
+    "shoppers": 99,
+    "buyers": 33
+  },
+  {
+    "category": "construction.tools.screw",
+    "band": 3,
+    "shoppers": 35,
+    "buyers": 10
+  },
+  {
+    "category": "construction.tools.screw",
+    "band": 4,
+    "shoppers": 144,
+    "buyers": 75
+  },
+  {
+    "category": "construction.tools.screw",
+    "band": 5,
+    "shoppers": 18,
+    "buyers": 6
+  },
+  {
+    "category": "construction.tools.soldering",
+    "band": 0,
+    "shoppers": 38,
+    "buyers": 8
+  },
+  {
+    "category": "construction.tools.soldering",
+    "band": 1,
+    "shoppers": 133,
+    "buyers": 51
+  },
+  {
+    "category": "construction.tools.soldering",
+    "band": 2,
+    "shoppers": 76,
+    "buyers": 32
+  },
+  {
+    "category": "construction.tools.soldering",
+    "band": 3,
+    "shoppers": 4,
+    "buyers": 2
+  },
+  {
+    "category": "construction.tools.soldering",
+    "band": 4,
+    "shoppers": 11,
+    "buyers": 2
+  },
+  {
+    "category": "construction.tools.soldering",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 0
+  },
+  {
+    "category": "construction.tools.welding",
+    "band": 0,
+    "shoppers": 15290,
+    "buyers": 4991
+  },
+  {
+    "category": "construction.tools.welding",
+    "band": 1,
+    "shoppers": 7911,
+    "buyers": 3098
+  },
+  {
+    "category": "construction.tools.welding",
+    "band": 2,
+    "shoppers": 8467,
+    "buyers": 3598
+  },
+  {
+    "category": "construction.tools.welding",
+    "band": 3,
+    "shoppers": 2102,
+    "buyers": 814
+  },
+  {
+    "category": "construction.tools.welding",
+    "band": 4,
+    "shoppers": 536,
+    "buyers": 167
+  },
+  {
+    "category": "construction.tools.welding",
+    "band": 5,
+    "shoppers": 71,
+    "buyers": 20
+  },
+  {
+    "category": "country_yard.cultivator",
+    "band": 0,
+    "shoppers": 11601,
+    "buyers": 3626
+  },
+  {
+    "category": "country_yard.cultivator",
+    "band": 1,
+    "shoppers": 675,
+    "buyers": 253
+  },
+  {
+    "category": "country_yard.cultivator",
+    "band": 2,
+    "shoppers": 175,
+    "buyers": 70
+  },
+  {
+    "category": "country_yard.cultivator",
+    "band": 3,
+    "shoppers": 78,
+    "buyers": 13
+  },
+  {
+    "category": "country_yard.cultivator",
+    "band": 4,
+    "shoppers": 2,
+    "buyers": 1
+  },
+  {
+    "category": "country_yard.cultivator",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.bench",
+    "band": 0,
+    "shoppers": 143,
+    "buyers": 63
+  },
+  {
+    "category": "country_yard.furniture.bench",
+    "band": 1,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.bench",
+    "band": 2,
+    "shoppers": 2,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.bench",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.bench",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.bench",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.hammok",
+    "band": 0,
+    "shoppers": 2145,
+    "buyers": 753
+  },
+  {
+    "category": "country_yard.furniture.hammok",
+    "band": 1,
+    "shoppers": 529,
+    "buyers": 223
+  },
+  {
+    "category": "country_yard.furniture.hammok",
+    "band": 2,
+    "shoppers": 80,
+    "buyers": 21
+  },
+  {
+    "category": "country_yard.furniture.hammok",
+    "band": 3,
+    "shoppers": 19,
+    "buyers": 5
+  },
+  {
+    "category": "country_yard.furniture.hammok",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.furniture.hammok",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.lawn_mower",
+    "band": 0,
+    "shoppers": 937,
+    "buyers": 344
+  },
+  {
+    "category": "country_yard.lawn_mower",
+    "band": 1,
+    "shoppers": 107,
+    "buyers": 36
+  },
+  {
+    "category": "country_yard.lawn_mower",
+    "band": 2,
+    "shoppers": 64,
+    "buyers": 20
+  },
+  {
+    "category": "country_yard.lawn_mower",
+    "band": 3,
+    "shoppers": 498,
+    "buyers": 257
+  },
+  {
+    "category": "country_yard.lawn_mower",
+    "band": 4,
+    "shoppers": 29,
+    "buyers": 2
+  },
+  {
+    "category": "country_yard.lawn_mower",
+    "band": 5,
+    "shoppers": 3,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.watering",
+    "band": 0,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.watering",
+    "band": 1,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.watering",
+    "band": 2,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.watering",
+    "band": 3,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.watering",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "country_yard.watering",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.acoustic",
+    "band": 0,
+    "shoppers": 2808,
+    "buyers": 999
+  },
+  {
+    "category": "electronics.audio.acoustic",
+    "band": 1,
+    "shoppers": 4392,
+    "buyers": 1809
+  },
+  {
+    "category": "electronics.audio.acoustic",
+    "band": 2,
+    "shoppers": 7028,
+    "buyers": 2880
+  },
+  {
+    "category": "electronics.audio.acoustic",
+    "band": 3,
+    "shoppers": 821,
+    "buyers": 282
+  },
+  {
+    "category": "electronics.audio.acoustic",
+    "band": 4,
+    "shoppers": 232,
+    "buyers": 86
+  },
+  {
+    "category": "electronics.audio.acoustic",
+    "band": 5,
+    "shoppers": 84,
+    "buyers": 24
+  },
+  {
+    "category": "electronics.audio.dictaphone",
+    "band": 0,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.dictaphone",
+    "band": 1,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.dictaphone",
+    "band": 2,
+    "shoppers": 2,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.dictaphone",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.dictaphone",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.dictaphone",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "electronics.audio.headphone",
+    "band": 0,
+    "shoppers": 22699,
+    "buyers": 8355
+  },
+  {
+    "category": "electronics.audio.headphone",
+    "band": 1,
+    "shoppers": 6599,
+    "buyers": 1477
+  },
+  {
+    "category": "electronics.audio.headphone",
+    "band": 2,
+    "shoppers": 57079,
+    "buyers": 27016
+  },
+  {
+    "category": "electronics.audio.headphone",
+    "band": 3,
+    "shoppers": 61038,
+    "buyers": 27844
+  },
+  {
+    "category": "electronics.audio.headphone",
+    "band": 4,
+    "shoppers": 34211,
+    "buyers": 14630
+  },
+  {
+    "category": "electronics.audio.headphone",
+    "band": 5,
+    "shoppers": 14246,
+    "buyers": 5288
+  },
+  {
+    "category": "electronics.audio.microphone",
+    "band": 0,
+    "shoppers": 3893,
+    "buyers": 1269
+  },
+  {
+    "category": "electronics.audio.microphone",
+    "band": 1,
+    "shoppers": 3445,
+    "buyers": 1467
+  },
+  {
+    "category": "electronics.audio.microphone",
+    "band": 2,
+    "shoppers": 1555,
+    "buyers": 677
+  },
+  {
+    "category": "electronics.audio.microphone",
+    "band": 3,
+    "shoppers": 159,
+    "buyers": 62
+  },
+  {
+    "category": "electronics.audio.microphone",
+    "band": 4,
+    "shoppers": 375,
+    "buyers": 134
+  },
+  {
+    "category": "electronics.audio.microphone",
+    "band": 5,
+    "shoppers": 216,
+    "buyers": 37
+  },
+  {
+    "category": "electronics.audio.music_tools.piano",
+    "band": 0,
+    "shoppers": 4690,
+    "buyers": 1344
+  },
+  {
+    "category": "electronics.audio.music_tools.piano",
+    "band": 1,
+    "shoppers": 933,
+    "buyers": 345
+  },
+  {
+    "category": "electronics.audio.music_tools.piano",
+    "band": 2,
+    "shoppers": 718,
+    "buyers": 287
+  },
+  {
+    "category": "electronics.audio.music_tools.piano",
+    "band": 3,
+    "shoppers": 141,
+    "buyers": 49
+  },
+  {
+    "category": "electronics.audio.music_tools.piano",
+    "band": 4,
+    "shoppers": 89,
+    "buyers": 24
+  },
+  {
+    "category": "electronics.audio.music_tools.piano",
+    "band": 5,
+    "shoppers": 22,
+    "buyers": 2
+  },
+  {
+    "category": "electronics.audio.subwoofer",
+    "band": 0,
+    "shoppers": 9273,
+    "buyers": 2657
+  },
+  {
+    "category": "electronics.audio.subwoofer",
+    "band": 1,
+    "shoppers": 7348,
+    "buyers": 2717
+  },
+  {
+    "category": "electronics.audio.subwoofer",
+    "band": 2,
+    "shoppers": 9314,
+    "buyers": 4574
+  },
+  {
+    "category": "electronics.audio.subwoofer",
+    "band": 3,
+    "shoppers": 281,
+    "buyers": 126
+  },
+  {
+    "category": "electronics.audio.subwoofer",
+    "band": 4,
+    "shoppers": 22,
+    "buyers": 4
+  },
+  {
+    "category": "electronics.audio.subwoofer",
+    "band": 5,
+    "shoppers": 12,
+    "buyers": 4
+  },
+  {
+    "category": "electronics.camera.photo",
+    "band": 0,
+    "shoppers": 23394,
+    "buyers": 9746
+  },
+  {
+    "category": "electronics.camera.photo",
+    "band": 1,
+    "shoppers": 3200,
+    "buyers": 1557
+  },
+  {
+    "category": "electronics.camera.photo",
+    "band": 2,
+    "shoppers": 990,
+    "buyers": 431
+  },
+  {
+    "category": "electronics.camera.photo",
+    "band": 3,
+    "shoppers": 122,
+    "buyers": 48
+  },
+  {
+    "category": "electronics.camera.photo",
+    "band": 4,
+    "shoppers": 112,
+    "buyers": 39
+  },
+  {
+    "category": "electronics.camera.photo",
+    "band": 5,
+    "shoppers": 67,
+    "buyers": 15
+  },
+  {
+    "category": "electronics.camera.video",
+    "band": 0,
+    "shoppers": 19534,
+    "buyers": 7455
+  },
+  {
+    "category": "electronics.camera.video",
+    "band": 1,
+    "shoppers": 5301,
+    "buyers": 2550
+  },
+  {
+    "category": "electronics.camera.video",
+    "band": 2,
+    "shoppers": 1704,
+    "buyers": 741
+  },
+  {
+    "category": "electronics.camera.video",
+    "band": 3,
+    "shoppers": 880,
+    "buyers": 363
+  },
+  {
+    "category": "electronics.camera.video",
+    "band": 4,
+    "shoppers": 218,
+    "buyers": 68
+  },
+  {
+    "category": "electronics.camera.video",
+    "band": 5,
+    "shoppers": 32,
+    "buyers": 10
+  },
+  {
+    "category": "electronics.clocks",
+    "band": 0,
+    "shoppers": 27769,
+    "buyers": 9704
+  },
+  {
+    "category": "electronics.clocks",
+    "band": 1,
+    "shoppers": 30964,
+    "buyers": 13169
+  },
+  {
+    "category": "electronics.clocks",
+    "band": 2,
+    "shoppers": 34948,
+    "buyers": 14982
+  },
+  {
+    "category": "electronics.clocks",
+    "band": 3,
+    "shoppers": 49216,
+    "buyers": 22622
+  },
+  {
+    "category": "electronics.clocks",
+    "band": 4,
+    "shoppers": 18871,
+    "buyers": 8384
+  },
+  {
+    "category": "electronics.clocks",
+    "band": 5,
+    "shoppers": 1595,
+    "buyers": 483
+  },
+  {
+    "category": "electronics.smartphone",
+    "band": 0,
+    "shoppers": 1449,
+    "buyers": 431
+  },
+  {
+    "category": "electronics.smartphone",
+    "band": 1,
+    "shoppers": 17120,
+    "buyers": 7403
+  },
+  {
+    "category": "electronics.smartphone",
+    "band": 2,
+    "shoppers": 229584,
+    "buyers": 106144
+  },
+  {
+    "category": "electronics.smartphone",
+    "band": 3,
+    "shoppers": 114721,
+    "buyers": 50419
+  },
+  {
+    "category": "electronics.smartphone",
+    "band": 4,
+    "shoppers": 105891,
+    "buyers": 42444
+  },
+  {
+    "category": "electronics.smartphone",
+    "band": 5,
+    "shoppers": 55850,
+    "buyers": 23095
+  },
+  {
+    "category": "electronics.tablet",
+    "band": 0,
+    "shoppers": 7410,
+    "buyers": 2201
+  },
+  {
+    "category": "electronics.tablet",
+    "band": 1,
+    "shoppers": 5148,
+    "buyers": 1936
+  },
+  {
+    "category": "electronics.tablet",
+    "band": 2,
+    "shoppers": 10934,
+    "buyers": 4546
+  },
+  {
+    "category": "electronics.tablet",
+    "band": 3,
+    "shoppers": 3231,
+    "buyers": 1148
+  },
+  {
+    "category": "electronics.tablet",
+    "band": 4,
+    "shoppers": 1284,
+    "buyers": 392
+  },
+  {
+    "category": "electronics.tablet",
+    "band": 5,
+    "shoppers": 519,
+    "buyers": 160
+  },
+  {
+    "category": "electronics.telephone",
+    "band": 0,
+    "shoppers": 9843,
+    "buyers": 3509
+  },
+  {
+    "category": "electronics.telephone",
+    "band": 1,
+    "shoppers": 4019,
+    "buyers": 1730
+  },
+  {
+    "category": "electronics.telephone",
+    "band": 2,
+    "shoppers": 895,
+    "buyers": 397
+  },
+  {
+    "category": "electronics.telephone",
+    "band": 3,
+    "shoppers": 726,
+    "buyers": 264
+  },
+  {
+    "category": "electronics.telephone",
+    "band": 4,
+    "shoppers": 222,
+    "buyers": 82
+  },
+  {
+    "category": "electronics.telephone",
+    "band": 5,
+    "shoppers": 57,
+    "buyers": 14
+  },
+  {
+    "category": "electronics.video.projector",
+    "band": 0,
+    "shoppers": 44,
+    "buyers": 18
+  },
+  {
+    "category": "electronics.video.projector",
+    "band": 1,
+    "shoppers": 345,
+    "buyers": 134
+  },
+  {
+    "category": "electronics.video.projector",
+    "band": 2,
+    "shoppers": 5947,
+    "buyers": 2263
+  },
+  {
+    "category": "electronics.video.projector",
+    "band": 3,
+    "shoppers": 3090,
+    "buyers": 1068
+  },
+  {
+    "category": "electronics.video.projector",
+    "band": 4,
+    "shoppers": 584,
+    "buyers": 197
+  },
+  {
+    "category": "electronics.video.projector",
+    "band": 5,
+    "shoppers": 99,
+    "buyers": 21
+  },
+  {
+    "category": "electronics.video.tv",
+    "band": 0,
+    "shoppers": 5535,
+    "buyers": 2132
+  },
+  {
+    "category": "electronics.video.tv",
+    "band": 1,
+    "shoppers": 7255,
+    "buyers": 3144
+  },
+  {
+    "category": "electronics.video.tv",
+    "band": 2,
+    "shoppers": 24814,
+    "buyers": 10103
+  },
+  {
+    "category": "electronics.video.tv",
+    "band": 3,
+    "shoppers": 30050,
+    "buyers": 11735
+  },
+  {
+    "category": "electronics.video.tv",
+    "band": 4,
+    "shoppers": 13500,
+    "buyers": 4759
+  },
+  {
+    "category": "electronics.video.tv",
+    "band": 5,
+    "shoppers": 2217,
+    "buyers": 739
+  },
+  {
+    "category": "furniture.bathroom.bath",
+    "band": 0,
+    "shoppers": 16392,
+    "buyers": 7575
+  },
+  {
+    "category": "furniture.bathroom.bath",
+    "band": 1,
+    "shoppers": 7139,
+    "buyers": 3555
+  },
+  {
+    "category": "furniture.bathroom.bath",
+    "band": 2,
+    "shoppers": 3503,
+    "buyers": 1540
+  },
+  {
+    "category": "furniture.bathroom.bath",
+    "band": 3,
+    "shoppers": 1150,
+    "buyers": 496
+  },
+  {
+    "category": "furniture.bathroom.bath",
+    "band": 4,
+    "shoppers": 162,
+    "buyers": 49
+  },
+  {
+    "category": "furniture.bathroom.bath",
+    "band": 5,
+    "shoppers": 84,
+    "buyers": 29
+  },
+  {
+    "category": "furniture.bathroom.toilet",
+    "band": 0,
+    "shoppers": 676,
+    "buyers": 172
+  },
+  {
+    "category": "furniture.bathroom.toilet",
+    "band": 1,
+    "shoppers": 589,
+    "buyers": 164
+  },
+  {
+    "category": "furniture.bathroom.toilet",
+    "band": 2,
+    "shoppers": 305,
+    "buyers": 90
+  },
+  {
+    "category": "furniture.bathroom.toilet",
+    "band": 3,
+    "shoppers": 32,
+    "buyers": 9
+  },
+  {
+    "category": "furniture.bathroom.toilet",
+    "band": 4,
+    "shoppers": 14,
+    "buyers": 3
+  },
+  {
+    "category": "furniture.bathroom.toilet",
+    "band": 5,
+    "shoppers": 2,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.bedroom.bed",
+    "band": 0,
+    "shoppers": 7375,
+    "buyers": 2828
+  },
+  {
+    "category": "furniture.bedroom.bed",
+    "band": 1,
+    "shoppers": 11661,
+    "buyers": 4455
+  },
+  {
+    "category": "furniture.bedroom.bed",
+    "band": 2,
+    "shoppers": 13690,
+    "buyers": 4777
+  },
+  {
+    "category": "furniture.bedroom.bed",
+    "band": 3,
+    "shoppers": 3246,
+    "buyers": 1025
+  },
+  {
+    "category": "furniture.bedroom.bed",
+    "band": 4,
+    "shoppers": 613,
+    "buyers": 153
+  },
+  {
+    "category": "furniture.bedroom.bed",
+    "band": 5,
+    "shoppers": 26,
+    "buyers": 4
+  },
+  {
+    "category": "furniture.bedroom.blanket",
+    "band": 0,
+    "shoppers": 17718,
+    "buyers": 7154
+  },
+  {
+    "category": "furniture.bedroom.blanket",
+    "band": 1,
+    "shoppers": 21506,
+    "buyers": 11123
+  },
+  {
+    "category": "furniture.bedroom.blanket",
+    "band": 2,
+    "shoppers": 10499,
+    "buyers": 5290
+  },
+  {
+    "category": "furniture.bedroom.blanket",
+    "band": 3,
+    "shoppers": 2334,
+    "buyers": 1059
+  },
+  {
+    "category": "furniture.bedroom.blanket",
+    "band": 4,
+    "shoppers": 1332,
+    "buyers": 555
+  },
+  {
+    "category": "furniture.bedroom.blanket",
+    "band": 5,
+    "shoppers": 1504,
+    "buyers": 613
+  },
+  {
+    "category": "furniture.bedroom.pillow",
+    "band": 0,
+    "shoppers": 1798,
+    "buyers": 466
+  },
+  {
+    "category": "furniture.bedroom.pillow",
+    "band": 1,
+    "shoppers": 127,
+    "buyers": 39
+  },
+  {
+    "category": "furniture.bedroom.pillow",
+    "band": 2,
+    "shoppers": 46,
+    "buyers": 13
+  },
+  {
+    "category": "furniture.bedroom.pillow",
+    "band": 3,
+    "shoppers": 11,
+    "buyers": 3
+  },
+  {
+    "category": "furniture.bedroom.pillow",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.bedroom.pillow",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.kitchen.chair",
+    "band": 0,
+    "shoppers": 23752,
+    "buyers": 8296
+  },
+  {
+    "category": "furniture.kitchen.chair",
+    "band": 1,
+    "shoppers": 2606,
+    "buyers": 730
+  },
+  {
+    "category": "furniture.kitchen.chair",
+    "band": 2,
+    "shoppers": 1109,
+    "buyers": 418
+  },
+  {
+    "category": "furniture.kitchen.chair",
+    "band": 3,
+    "shoppers": 410,
+    "buyers": 144
+  },
+  {
+    "category": "furniture.kitchen.chair",
+    "band": 4,
+    "shoppers": 11,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.kitchen.chair",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.kitchen.table",
+    "band": 0,
+    "shoppers": 40177,
+    "buyers": 14301
+  },
+  {
+    "category": "furniture.kitchen.table",
+    "band": 1,
+    "shoppers": 5564,
+    "buyers": 2174
+  },
+  {
+    "category": "furniture.kitchen.table",
+    "band": 2,
+    "shoppers": 4478,
+    "buyers": 1805
+  },
+  {
+    "category": "furniture.kitchen.table",
+    "band": 3,
+    "shoppers": 520,
+    "buyers": 168
+  },
+  {
+    "category": "furniture.kitchen.table",
+    "band": 4,
+    "shoppers": 434,
+    "buyers": 181
+  },
+  {
+    "category": "furniture.kitchen.table",
+    "band": 5,
+    "shoppers": 655,
+    "buyers": 246
+  },
+  {
+    "category": "furniture.living_room.cabinet",
+    "band": 0,
+    "shoppers": 5296,
+    "buyers": 1951
+  },
+  {
+    "category": "furniture.living_room.cabinet",
+    "band": 1,
+    "shoppers": 2455,
+    "buyers": 939
+  },
+  {
+    "category": "furniture.living_room.cabinet",
+    "band": 2,
+    "shoppers": 6384,
+    "buyers": 2490
+  },
+  {
+    "category": "furniture.living_room.cabinet",
+    "band": 3,
+    "shoppers": 1533,
+    "buyers": 457
+  },
+  {
+    "category": "furniture.living_room.cabinet",
+    "band": 4,
+    "shoppers": 239,
+    "buyers": 53
+  },
+  {
+    "category": "furniture.living_room.cabinet",
+    "band": 5,
+    "shoppers": 27,
+    "buyers": 11
+  },
+  {
+    "category": "furniture.living_room.chair",
+    "band": 0,
+    "shoppers": 8777,
+    "buyers": 2504
+  },
+  {
+    "category": "furniture.living_room.chair",
+    "band": 1,
+    "shoppers": 2484,
+    "buyers": 847
+  },
+  {
+    "category": "furniture.living_room.chair",
+    "band": 2,
+    "shoppers": 1669,
+    "buyers": 552
+  },
+  {
+    "category": "furniture.living_room.chair",
+    "band": 3,
+    "shoppers": 297,
+    "buyers": 98
+  },
+  {
+    "category": "furniture.living_room.chair",
+    "band": 4,
+    "shoppers": 33,
+    "buyers": 9
+  },
+  {
+    "category": "furniture.living_room.chair",
+    "band": 5,
+    "shoppers": 47,
+    "buyers": 24
+  },
+  {
+    "category": "furniture.living_room.shelving",
+    "band": 0,
+    "shoppers": 302,
+    "buyers": 98
+  },
+  {
+    "category": "furniture.living_room.shelving",
+    "band": 1,
+    "shoppers": 309,
+    "buyers": 84
+  },
+  {
+    "category": "furniture.living_room.shelving",
+    "band": 2,
+    "shoppers": 91,
+    "buyers": 27
+  },
+  {
+    "category": "furniture.living_room.shelving",
+    "band": 3,
+    "shoppers": 1,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.living_room.shelving",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.living_room.shelving",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "furniture.living_room.sofa",
+    "band": 0,
+    "shoppers": 6274,
+    "buyers": 1732
+  },
+  {
+    "category": "furniture.living_room.sofa",
+    "band": 1,
+    "shoppers": 326,
+    "buyers": 100
+  },
+  {
+    "category": "furniture.living_room.sofa",
+    "band": 2,
+    "shoppers": 1578,
+    "buyers": 529
+  },
+  {
+    "category": "furniture.living_room.sofa",
+    "band": 3,
+    "shoppers": 5955,
+    "buyers": 1876
+  },
+  {
+    "category": "furniture.living_room.sofa",
+    "band": 4,
+    "shoppers": 4280,
+    "buyers": 1146
+  },
+  {
+    "category": "furniture.living_room.sofa",
+    "band": 5,
+    "shoppers": 738,
+    "buyers": 137
+  },
+  {
+    "category": "furniture.universal.light",
+    "band": 0,
+    "shoppers": 11761,
+    "buyers": 3585
+  },
+  {
+    "category": "furniture.universal.light",
+    "band": 1,
+    "shoppers": 308,
+    "buyers": 105
+  },
+  {
+    "category": "furniture.universal.light",
+    "band": 2,
+    "shoppers": 97,
+    "buyers": 34
+  },
+  {
+    "category": "furniture.universal.light",
+    "band": 3,
+    "shoppers": 111,
+    "buyers": 19
+  },
+  {
+    "category": "furniture.universal.light",
+    "band": 4,
+    "shoppers": 36,
+    "buyers": 6
+  },
+  {
+    "category": "furniture.universal.light",
+    "band": 5,
+    "shoppers": 36,
+    "buyers": 12
+  },
+  {
+    "category": "kids.carriage",
+    "band": 0,
+    "shoppers": 102,
+    "buyers": 29
+  },
+  {
+    "category": "kids.carriage",
+    "band": 1,
+    "shoppers": 1772,
+    "buyers": 634
+  },
+  {
+    "category": "kids.carriage",
+    "band": 2,
+    "shoppers": 2801,
+    "buyers": 1116
+  },
+  {
+    "category": "kids.carriage",
+    "band": 3,
+    "shoppers": 1760,
+    "buyers": 650
+  },
+  {
+    "category": "kids.carriage",
+    "band": 4,
+    "shoppers": 540,
+    "buyers": 174
+  },
+  {
+    "category": "kids.carriage",
+    "band": 5,
+    "shoppers": 86,
+    "buyers": 27
+  },
+  {
+    "category": "kids.dolls",
+    "band": 0,
+    "shoppers": 5263,
+    "buyers": 1425
+  },
+  {
+    "category": "kids.dolls",
+    "band": 1,
+    "shoppers": 3273,
+    "buyers": 1248
+  },
+  {
+    "category": "kids.dolls",
+    "band": 2,
+    "shoppers": 1242,
+    "buyers": 484
+  },
+  {
+    "category": "kids.dolls",
+    "band": 3,
+    "shoppers": 411,
+    "buyers": 109
+  },
+  {
+    "category": "kids.dolls",
+    "band": 4,
+    "shoppers": 82,
+    "buyers": 39
+  },
+  {
+    "category": "kids.dolls",
+    "band": 5,
+    "shoppers": 2,
+    "buyers": 0
+  },
+  {
+    "category": "kids.fmcg.diapers",
+    "band": 0,
+    "shoppers": 1947,
+    "buyers": 656
+  },
+  {
+    "category": "kids.fmcg.diapers",
+    "band": 1,
+    "shoppers": 526,
+    "buyers": 201
+  },
+  {
+    "category": "kids.fmcg.diapers",
+    "band": 2,
+    "shoppers": 124,
+    "buyers": 47
+  },
+  {
+    "category": "kids.fmcg.diapers",
+    "band": 3,
+    "shoppers": 16,
+    "buyers": 4
+  },
+  {
+    "category": "kids.fmcg.diapers",
+    "band": 4,
+    "shoppers": 3,
+    "buyers": 1
+  },
+  {
+    "category": "kids.fmcg.diapers",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "kids.skates",
+    "band": 0,
+    "shoppers": 3241,
+    "buyers": 922
+  },
+  {
+    "category": "kids.skates",
+    "band": 1,
+    "shoppers": 9489,
+    "buyers": 4134
+  },
+  {
+    "category": "kids.skates",
+    "band": 2,
+    "shoppers": 8034,
+    "buyers": 3463
+  },
+  {
+    "category": "kids.skates",
+    "band": 3,
+    "shoppers": 2436,
+    "buyers": 895
+  },
+  {
+    "category": "kids.skates",
+    "band": 4,
+    "shoppers": 1187,
+    "buyers": 370
+  },
+  {
+    "category": "kids.skates",
+    "band": 5,
+    "shoppers": 232,
+    "buyers": 59
+  },
+  {
+    "category": "kids.swing",
+    "band": 0,
+    "shoppers": 18233,
+    "buyers": 7301
+  },
+  {
+    "category": "kids.swing",
+    "band": 1,
+    "shoppers": 6624,
+    "buyers": 2859
+  },
+  {
+    "category": "kids.swing",
+    "band": 2,
+    "shoppers": 1026,
+    "buyers": 416
+  },
+  {
+    "category": "kids.swing",
+    "band": 3,
+    "shoppers": 809,
+    "buyers": 281
+  },
+  {
+    "category": "kids.swing",
+    "band": 4,
+    "shoppers": 396,
+    "buyers": 115
+  },
+  {
+    "category": "kids.swing",
+    "band": 5,
+    "shoppers": 110,
+    "buyers": 30
+  },
+  {
+    "category": "kids.toys",
+    "band": 0,
+    "shoppers": 22135,
+    "buyers": 5794
+  },
+  {
+    "category": "kids.toys",
+    "band": 1,
+    "shoppers": 10170,
+    "buyers": 3969
+  },
+  {
+    "category": "kids.toys",
+    "band": 2,
+    "shoppers": 13314,
+    "buyers": 5822
+  },
+  {
+    "category": "kids.toys",
+    "band": 3,
+    "shoppers": 3120,
+    "buyers": 1498
+  },
+  {
+    "category": "kids.toys",
+    "band": 4,
+    "shoppers": 636,
+    "buyers": 274
+  },
+  {
+    "category": "kids.toys",
+    "band": 5,
+    "shoppers": 93,
+    "buyers": 38
+  },
+  {
+    "category": "medicine.tools.tonometer",
+    "band": 0,
+    "shoppers": 3251,
+    "buyers": 1210
+  },
+  {
+    "category": "medicine.tools.tonometer",
+    "band": 1,
+    "shoppers": 529,
+    "buyers": 203
+  },
+  {
+    "category": "medicine.tools.tonometer",
+    "band": 2,
+    "shoppers": 10,
+    "buyers": 5
+  },
+  {
+    "category": "medicine.tools.tonometer",
+    "band": 3,
+    "shoppers": 11,
+    "buyers": 8
+  },
+  {
+    "category": "medicine.tools.tonometer",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "medicine.tools.tonometer",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "sport.bicycle",
+    "band": 0,
+    "shoppers": 90594,
+    "buyers": 34594
+  },
+  {
+    "category": "sport.bicycle",
+    "band": 1,
+    "shoppers": 21351,
+    "buyers": 9380
+  },
+  {
+    "category": "sport.bicycle",
+    "band": 2,
+    "shoppers": 110744,
+    "buyers": 54338
+  },
+  {
+    "category": "sport.bicycle",
+    "band": 3,
+    "shoppers": 18203,
+    "buyers": 7622
+  },
+  {
+    "category": "sport.bicycle",
+    "band": 4,
+    "shoppers": 340,
+    "buyers": 84
+  },
+  {
+    "category": "sport.bicycle",
+    "band": 5,
+    "shoppers": 90,
+    "buyers": 17
+  },
+  {
+    "category": "sport.diving",
+    "band": 0,
+    "shoppers": 222,
+    "buyers": 91
+  },
+  {
+    "category": "sport.diving",
+    "band": 1,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "sport.diving",
+    "band": 2,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "sport.diving",
+    "band": 3,
+    "shoppers": 76,
+    "buyers": 22
+  },
+  {
+    "category": "sport.diving",
+    "band": 4,
+    "shoppers": 64,
+    "buyers": 19
+  },
+  {
+    "category": "sport.diving",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "sport.ski",
+    "band": 0,
+    "shoppers": 15298,
+    "buyers": 5608
+  },
+  {
+    "category": "sport.ski",
+    "band": 1,
+    "shoppers": 4259,
+    "buyers": 1853
+  },
+  {
+    "category": "sport.ski",
+    "band": 2,
+    "shoppers": 5067,
+    "buyers": 2366
+  },
+  {
+    "category": "sport.ski",
+    "band": 3,
+    "shoppers": 1436,
+    "buyers": 587
+  },
+  {
+    "category": "sport.ski",
+    "band": 4,
+    "shoppers": 189,
+    "buyers": 51
+  },
+  {
+    "category": "sport.ski",
+    "band": 5,
+    "shoppers": 28,
+    "buyers": 7
+  },
+  {
+    "category": "sport.snowboard",
+    "band": 0,
+    "shoppers": 2353,
+    "buyers": 709
+  },
+  {
+    "category": "sport.snowboard",
+    "band": 1,
+    "shoppers": 605,
+    "buyers": 226
+  },
+  {
+    "category": "sport.snowboard",
+    "band": 2,
+    "shoppers": 1069,
+    "buyers": 426
+  },
+  {
+    "category": "sport.snowboard",
+    "band": 3,
+    "shoppers": 471,
+    "buyers": 181
+  },
+  {
+    "category": "sport.snowboard",
+    "band": 4,
+    "shoppers": 90,
+    "buyers": 36
+  },
+  {
+    "category": "sport.snowboard",
+    "band": 5,
+    "shoppers": 37,
+    "buyers": 14
+  },
+  {
+    "category": "sport.tennis",
+    "band": 0,
+    "shoppers": 3390,
+    "buyers": 1067
+  },
+  {
+    "category": "sport.tennis",
+    "band": 1,
+    "shoppers": 530,
+    "buyers": 251
+  },
+  {
+    "category": "sport.tennis",
+    "band": 2,
+    "shoppers": 235,
+    "buyers": 96
+  },
+  {
+    "category": "sport.tennis",
+    "band": 3,
+    "shoppers": 17,
+    "buyers": 6
+  },
+  {
+    "category": "sport.tennis",
+    "band": 4,
+    "shoppers": 30,
+    "buyers": 10
+  },
+  {
+    "category": "sport.tennis",
+    "band": 5,
+    "shoppers": 91,
+    "buyers": 36
+  },
+  {
+    "category": "sport.trainer",
+    "band": 0,
+    "shoppers": 9394,
+    "buyers": 3223
+  },
+  {
+    "category": "sport.trainer",
+    "band": 1,
+    "shoppers": 5096,
+    "buyers": 1845
+  },
+  {
+    "category": "sport.trainer",
+    "band": 2,
+    "shoppers": 17763,
+    "buyers": 5414
+  },
+  {
+    "category": "sport.trainer",
+    "band": 3,
+    "shoppers": 9069,
+    "buyers": 2248
+  },
+  {
+    "category": "sport.trainer",
+    "band": 4,
+    "shoppers": 1629,
+    "buyers": 623
+  },
+  {
+    "category": "sport.trainer",
+    "band": 5,
+    "shoppers": 486,
+    "buyers": 189
+  },
+  {
+    "category": "stationery.cartrige",
+    "band": 0,
+    "shoppers": 2141,
+    "buyers": 541
+  },
+  {
+    "category": "stationery.cartrige",
+    "band": 1,
+    "shoppers": 475,
+    "buyers": 172
+  },
+  {
+    "category": "stationery.cartrige",
+    "band": 2,
+    "shoppers": 264,
+    "buyers": 110
+  },
+  {
+    "category": "stationery.cartrige",
+    "band": 3,
+    "shoppers": 250,
+    "buyers": 111
+  },
+  {
+    "category": "stationery.cartrige",
+    "band": 4,
+    "shoppers": 9,
+    "buyers": 3
+  },
+  {
+    "category": "stationery.cartrige",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "stationery.paper",
+    "band": 0,
+    "shoppers": 3,
+    "buyers": 0
+  },
+  {
+    "category": "stationery.paper",
+    "band": 1,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "stationery.paper",
+    "band": 2,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "stationery.paper",
+    "band": 3,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "stationery.paper",
+    "band": 4,
+    "shoppers": 0,
+    "buyers": 0
+  },
+  {
+    "category": "stationery.paper",
+    "band": 5,
+    "shoppers": 0,
+    "buyers": 0
+  }
+]
