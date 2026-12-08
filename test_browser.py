@@ -428,6 +428,9 @@ def enhanced_controls(page):
         basis.get_by_text('Parent step',exact=True).click()
         choose('price-departments','electronics',keyboard=True)
         expect(page.locator('#department-legend')).to_have_text('Electronics')
+        host('price-departments').locator('.ant-select-selection-item-remove').click(timeout=5000)
+        expect(page.locator('#department-legend')).to_have_text('All departments')
+        expect(host('price-departments').get_by_role('combobox')).to_have_attribute('aria-expanded','false')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),width
         page.reload()
         expect(host('sales-cat').get_by_role('combobox')).to_be_visible()
