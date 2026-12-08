@@ -53,7 +53,10 @@
 <p class="sf-direct"><strong>Purchased without a preceding cart</strong><span id="sf-bypass" aria-live="polite"></span></p>
 </div>
 <div id="sf-sankey-panel" hidden>
-  <p class="scope">Band thickness shows how many shoppers followed each path.</p>
+  <div class="sf-sankey-options">
+    <p class="scope" id="sf-sankey-scope">Band thickness shows how many shoppers followed each path.</p>
+    <label class="sf-drop-option"><input type="checkbox" id="sf-show-dropoffs" checked> Show no-purchase paths</label>
+  </div>
   <div class="price-scroll" tabindex="0" role="region" aria-label="Shopping path Sankey">
     <div id="sf-sankey-chart"></div>
   </div>

@@ -348,3 +348,8 @@ caption {text-align:left; color:var(--muted); padding:8px 0}
 .sf-path-table tbody th { font-weight: 500; }
 .sf-path-table th:not(:first-child), .sf-path-table td { text-align: right; }
 .sf-path-swatch { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 2px; }
+
+.sf-sankey-options { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 4px; }
+.sf-sankey-options .scope { margin: 0; }
+.sf-drop-option { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; font-weight: 650; cursor: pointer; }
+.sf-drop-option input { width: 16px; height: 16px; margin: 0; accent-color: #2453a6; }

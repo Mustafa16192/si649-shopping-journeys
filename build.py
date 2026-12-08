@@ -35,7 +35,7 @@ def render(root=ROOT):
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
                 for (const select of document.querySelectorAll('select'))
                     for (const option of select.options) option.toggleAttribute('selected', option.selected);
-                document.querySelectorAll('button,select').forEach(el => el.disabled = true);
+                document.querySelectorAll('button,select,input[type=checkbox]').forEach(el => el.disabled = true);
                 delete document.documentElement.dataset.ready;
             }""")
             result = page.content()

@@ -78,6 +78,18 @@ def shopping_funnel(page):
         check(counts.purchase+counts.lost+bypass===counts.views,'All shoppers accounted for');
     }
     change(selector,'');
+    $('#sf-view-sankey').click();
+    const showDropoffs = $('#sf-show-dropoffs');
+    check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths visible');
+    showDropoffs.click();
+    check(all('#sf-sankey-chart .sf-ribbon').length===3,'Purchase paths only');
+    check(!$('#sf-sankey-chart').textContent.includes('No purchase in 7 days'),'No-purchase node hidden');
+    check($('#sf-sankey-scope').textContent.includes('993,068 purchasers shown'),'Purchase-only cohort announced');
+    check(all('#sf-sankey-paths tr').map(row=>row.cells[1].textContent).join('/')==='821,169/821,169/171,899',
+        'Buyer-only link counts');
+    showDropoffs.click();
+    check(all('#sf-sankey-chart .sf-ribbon').length===5,'All paths restored');
+    $('#sf-view-funnel').click();
     return selector.options.length+' category selections';
     """)
 
