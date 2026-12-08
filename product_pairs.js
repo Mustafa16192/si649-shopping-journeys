@@ -32,7 +32,7 @@ window.renderProductPairs = function renderProductPairs(data) {
   const label = element('label','Product category ');
   label.append(selector);
   for (const key of ['All', ...data.categories]) {
-    selector.add(new Option(key === 'All' ? 'All categories' : key,key));
+    selector.add(new Option(key === 'All' ? 'All categories' : key === 'Unknown' ? 'Missing category' : key[0].toUpperCase()+key.slice(1).replaceAll('_',' '),key));
   }
   const intro = element('p','Select a pair to see how often shoppers purchased the two products together. Pairs are ranked by purchasing sessions. Either product can belong to the selected category.');
   const grid = element('div',undefined,'pp-grid');
@@ -45,8 +45,8 @@ window.renderProductPairs = function renderProductPairs(data) {
 
   function productName(id) {
     const product = data.products[id];
-    const type = product.category?.split('.').pop()?.replaceAll('_',' ') || 'Unclassified product';
-    return [product.brand,type,'#'+id].filter(Boolean).join(' ');
+    const brand = product.brand ? product.brand[0].toUpperCase()+product.brand.slice(1) : 'Product';
+    return brand+' #'+id;
   }
   function draw() {
     const scope = selector.value;
@@ -68,7 +68,9 @@ window.renderProductPairs = function renderProductPairs(data) {
       detail.replaceChildren(heading,
         element('p',`Of ${number.format(data.products[a].baskets)} purchase sessions containing ${productName(a)}, ${percent.format(conditional)} also contained ${productName(b)}.`),
         element('p',`Across all purchase sessions, ${percent.format(baseline)} contained ${productName(b)}.`),
-        element('strong',`${number.format(pair.baskets)} shared baskets · ${number.format(pair.shoppers)} distinct shoppers`));
+        element('strong',`${number.format(pair.baskets)} shared baskets · ${number.format(pair.shoppers)} distinct shoppers`),
+        element('p',[a,b].map(id=>productName(id)+' ('+(data.products[id].category || 'missing category')+')').join(' + ')),
+        element('small','These are recorded category labels. The dataset has no product titles or model names.'));
       buttons.forEach((button,i) => button.setAttribute('aria-pressed',String(i === index)));
     }
     pairs.forEach((pair,index) => {
