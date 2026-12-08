@@ -27,3 +27,5 @@
   #price-chart .pc-chart { min-width:0 }
   #price-chart .pc-band .pc-hit { fill:transparent }
 }
+#price-chart .pc-toolbar label {min-width:0;grid-template-columns:minmax(0,1fr)}
+#price-category {min-width:0}

@@ -42,7 +42,31 @@ def exercise(page, source, script):
     return page.evaluate("data => {" + HELPERS + script + "}", source)
 
 
+def show_appendix(page, show=True):
+    appendix = page.locator('details#more-analyses')
+    if appendix.evaluate('el=>el.open') != show:
+        appendix.locator(':scope > summary').click()
+
+
+def main_figures(page):
+    hosts = ['#sales-chart', '#audience-chart', '#journey-flow', '#price-chart']
+    actual = page.locator('figure').evaluate_all("""
+        figures=>figures.filter(f=>!f.closest('#more-analyses')).map(f=>[
+          f.querySelector('.figure-num')?.textContent.trim(),
+          [...f.querySelectorAll('[id]')].map(el=>'#'+el.id)
+        ])
+    """)
+    assert len(actual) == len(hosts), actual
+    for i, ((number, ids), host) in enumerate(zip(actual, hosts), 1):
+        assert number == f'Figure {i}' and host in ids, (number, ids, host)
+    appendix = page.locator('details#more-analyses')
+    assert not appendix.evaluate('el=>el.open'), 'Additional analyses must start collapsed'
+    for selector in ('#session-rows', '#brand-pairs', '#timing-chart'):
+        assert appendix.locator(selector).count() == 1, selector
+
+
 def session_outcomes(page):
+    show_appendix(page)
     source=load('data/session_outcomes.json')
     atlas={r['outcome']:r['n'] for r in load('eda/data/eda.json')['sessionOutcomes'] if r['period']=='All'}
     assert {k:n for k,n in source['All'].items() if n}==atlas
@@ -94,6 +118,92 @@ def sales(page):
     $('#monthly-sales').click();
     all('#sales-chart button')[0].click();
     check($('#sales-note').textContent.includes('Oct 2019'),'month label');
+    """)
+
+
+def audience(page):
+    atlas = load('eda/data/eda.json')['summary']
+    rows = [r for r in atlas if r['period']=='All' and r['category']!='All']
+    return exercise(page, {'rows':rows, 'paths':load('data/full_flow.json')['rows']}, """
+    const select=$('#audience-category'), tree=$('#tree-category'), month=$('#tree-month');
+    const pct=n=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(n);
+    sameOptions(select,['',...data.rows.map(r=>r.category)]);
+    check(select.value==='' && tree.value==='','default audience');
+    const marks=all('#audience-chart .aud-mark'), table=all('#audience-chart tbody tr');
+    check(marks.length===data.rows.length && table.length===marks.length,'mark/table coverage');
+    for(const r of data.rows){
+      const mark=marks.find(el=>el.dataset.category===r.category);
+      const name=Array.from(select.options).find(o=>o.value===r.category).text;
+      const tr=table.find(tr=>tr.cells[0].textContent===name);
+      check(tr && Array.from(tr.cells,td=>td.textContent).join('|')===
+            [name,num(r.users),num(r.buyers),pct(r.buyers/r.users)].join('|'),r.category+' audience counts');
+      change(month,'2019-10');
+      mark.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      const n=data.paths.filter(p=>p.category===r.category).reduce((a,p)=>a+p.n,0);
+      check(select.value===r.category && tree.value===r.category && month.value==='' &&
+            $('#journey-flow [data-node="view"] .jt-count').textContent===num(n),r.category+' linked tree');
+      check(mark.getAttribute('aria-pressed')==='true' &&
+            $('#audience-chart [role=status]').textContent.includes(pct(r.buyers/r.users)),r.category+' selection');
+    }
+    change(select,'');
+    check(tree.value==='' && marks.every(m=>m.getAttribute('aria-pressed')==='false'),'reset linked audience');
+    return marks.length;
+    """)
+
+
+def price_rows():
+    rows = load('data/price_followthrough.json')
+    by_category = {}
+    for row in rows:
+        bins = by_category.setdefault(row['category'], {})
+        assert row['band'] not in bins, (row['category'], row['band'])
+        assert isinstance(row['shoppers'], int) and isinstance(row['buyers'], int)
+        assert 0 <= row['buyers'] <= row['shoppers']
+        bins[row['band']] = row
+    for category, bins in by_category.items():
+        assert set(bins) == set(range(6)), category
+    assert 'electronics.smartphone' in by_category
+    return by_category
+
+
+def price(page):
+    groups = price_rows()
+    selector = page.locator('#price-category')
+    assert selector.input_value()=='electronics.smartphone'
+    return exercise(page,groups,"""
+    const select=$('#price-category'), categories=Object.keys(data);
+    sameOptions(select,categories);
+    const pct=n=>new Intl.NumberFormat('en-US',{style:'percent',maximumFractionDigits:2}).format(n);
+    let tested=0;
+    for(const c of categories){
+      change(select,c);
+      const bands=Object.values(data[c]), marks=all('#price-chart .pc-band');
+      const rows=all('#price-table tbody tr');
+      check(marks.length===6 && rows.length===6,c+' six intervals');
+      const shoppers=bands.reduce((n,r)=>n+r.shoppers,0), buyers=bands.reduce((n,r)=>n+r.buyers,0);
+      const avg=$('#price-chart .pc-average'), legend=$('#price-chart .pc-legend').textContent;
+      check(shoppers ? avg && legend.endsWith(': '+pct(buyers/shoppers)) :
+                       !avg && legend.toLowerCase().includes('unavailable'),c+' weighted baseline');
+      let weightedY=0;
+      bands.forEach((r,i)=>{
+        const mark=marks[i], cells=Array.from(rows[i].cells,td=>td.textContent);
+        const rate=r.shoppers?pct(r.buyers/r.shoppers):'Unavailable';
+        check(cells.slice(1).join('|')===[num(r.shoppers),num(r.buyers),rate].join('|'),c+' table '+i);
+        check(Number(mark.dataset.band)===r.band && mark.querySelector('.pc-band-label').textContent===cells[0],c+' interval');
+        const dot=mark.querySelector('circle');
+        check(!!dot===!!r.shoppers,c+' zero-denominator mark');
+        if(dot) weightedY+=Number(dot.getAttribute('cy'))*r.shoppers;
+        mark.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+        const note=$('#price-detail').textContent;
+        check(mark.getAttribute('aria-pressed')==='true' && note.includes(cells[0]) &&
+              note.includes(r.shoppers ? num(r.buyers)+' of '+num(r.shoppers)+' shoppers bought ('+rate+')' :
+                            '0 shoppers and 0 buyers'),c+' detail '+i);
+        tested++;
+      });
+      if(shoppers) check(Math.abs(Number(avg.getAttribute('y1'))-weightedY/shoppers)<1e-7,c+' weighted line position');
+    }
+    change(select,'electronics.smartphone');
+    return categories.length+' subcategories, '+tested+' bands';
     """)
 
 
@@ -290,7 +400,7 @@ def journey_layout(page):
 
 
 def brand_pairs(page):
-    """Check the primary Figure 3 against the exported department and cross-category ranks."""
+    """Check the category-and-brand supplement against its exported ranks."""
     data = load('data/brand_pairs.json')
     assert data['baskets'] == next(r['orders'] for r in load('data/sales.json')
                                    if r['cat'] == r['month'] == 'All')
@@ -338,6 +448,7 @@ def brand_pairs(page):
 
 
 def check_brand_controls(page, data):
+    show_appendix(page)
     host = page.locator('#brand-pairs')
     assert host.is_visible() and not page.locator('#product-pairs select').is_visible()
     assert host.get_by_label('Department').input_value() == 'All'
@@ -402,6 +513,7 @@ def check_brand_controls(page, data):
 
 
 def open_sku_details(page):
+    show_appendix(page)
     disclosure = page.locator('#product-pairs').locator('xpath=ancestor::details[1]')
     if disclosure.get_attribute('open') is None:
         disclosure.locator('summary').first.click()
@@ -439,6 +551,7 @@ def pairs(page):
 
 
 def timing(page):
+    show_appendix(page)
     source = [r for r in load('eda/data/journeys.json')['curves'] if r['period']=='All']
     return exercise(page, source, """
     const cat=$('#timing-cat'), cutoff=$('#cutoff'), times=[3600,86400,172800,259200,345600,432000,518400,604800];
@@ -498,9 +611,10 @@ def check(url=None):
             page.goto(target)
             def ready():
                 page.wait_for_selector('html[data-ready=true]',timeout=8000)
-                assert page.locator('figure').count()==5
+                main_figures(page)
             run(label+' hydration',ready)
-            for test in (sales,session_outcomes,journey,journey_layout,journey_interactions,journey_downloads,brand_pairs,pairs,timing):
+            for test in (sales, audience, journey, journey_layout, journey_interactions,
+                         journey_downloads, price, session_outcomes, brand_pairs, pairs, timing):
                 run(label+' '+test.__name__,lambda test=test:test(page))
             page.reload()
             page.add_script_tag(path=str(ROOT/'qa/axe.min.js'))
@@ -516,10 +630,13 @@ def check(url=None):
                     run(f'{label} axe {width}',audit)
                     def expanded():
                         open_sku_details(page)
-                        layout(width)
-                        audit()
-                        page.locator('#product-pairs').locator('xpath=ancestor::details[1]/summary').click()
-                    run(f'{label} expanded SKU layout and axe {width}',expanded)
+                        try:
+                            run(f'{label} expanded SKU layout {width}', lambda: layout(width))
+                            run(f'{label} expanded SKU axe {width}', audit)
+                        finally:
+                            page.locator('#product-pairs').locator('xpath=ancestor::details[1]/summary').click()
+                            show_appendix(page, False)
+                    run(f'{label} SKU disclosure {width}',expanded)
             if errors:
                 failures.append(f'{label} browser errors: {errors}')
             context.close()
@@ -528,6 +645,11 @@ def check(url=None):
             page.goto(target)
             def fallback():
                 assert page.locator('#sales-value').inner_text()==f"{next(r['sales'] for r in load('data/sales.json') if r['cat']==r['month']=='All'):,.2f}"
+                main_figures(page)
+                assert page.locator('#audience-chart .aud-mark').count()==14
+                assert page.locator('#price-category').input_value()=='electronics.smartphone'
+                assert page.locator('#price-table tbody tr').count()==6
+                show_appendix(page)
                 assert page.locator('#brand-pairs .bp-row').first.is_visible()
                 assert page.locator('#brand-pairs .bp-detail').is_visible()
                 assert not page.locator('#product-pairs select').is_visible()
