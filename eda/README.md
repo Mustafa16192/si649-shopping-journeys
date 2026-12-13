@@ -1,6 +1,6 @@
 # Shopping behavior: exploratory dashboard
 
-A separate exploratory companion to the narrative article. The article follows furniture and electronics carts across the same seven months.
+A separate exploratory companion to the narrative article. The article covers store visits, sales and seven-day shopping outcomes across all recorded departments over the same seven months.
 
 ## Scope
 

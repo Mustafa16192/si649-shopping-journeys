@@ -164,7 +164,7 @@ window.registerJourneyViews = function (api) {
         ["share", "Cumulative share", pct],
       ]);
     },
-    { scope, wide: true },
+    { scope },
   );
 
   add(
@@ -230,7 +230,6 @@ window.registerJourneyViews = function (api) {
     {
       scope: () =>
         `Seven first-view cohorts · ${title(state.category)} · buyers within seven days`,
-      wide: true,
     },
   );
 
@@ -310,7 +309,7 @@ window.registerJourneyViews = function (api) {
         .attr("x2", (r) => x(r.week))
         .attr("y1", (r) => y(r.label) + y.bandwidth() / 2)
         .attr("y2", (r) => y(r.label) + y.bandwidth() / 2)
-        .attr("stroke", "#a8bcb0")
+        .attr("stroke", "#98a6bb")
         .attr("stroke-width", 4);
       for (const [key, color] of [
         ["initial", colors[0]],
@@ -362,7 +361,7 @@ window.registerJourneyViews = function (api) {
         ["missed", "Share of seven-day buyers missed", pct],
       ]);
     },
-    { scope, wide: true },
+    { scope },
   );
 
   add(
@@ -412,7 +411,7 @@ window.registerJourneyViews = function (api) {
         ["share", "Share of included buyers", pct],
       ]);
     },
-    { scope, wide: true },
+    { scope },
   );
 
   add(
@@ -494,7 +493,7 @@ window.registerJourneyViews = function (api) {
         ["share", "Row share", pct],
       ]);
     },
-    { scope, wide: true },
+    { scope },
   );
 
   add(
@@ -531,7 +530,7 @@ window.registerJourneyViews = function (api) {
           .map((r) => ({
             label: r.label,
             value: r.rate,
-            color: r.viewers < 100 ? "#79848a" : colors[0],
+            color: r.viewers < 100 ? colors[8] : colors[0],
           })),
         "Same-product buyers / first-product exposures",
         { formatValue: pct },
@@ -551,7 +550,7 @@ window.registerJourneyViews = function (api) {
         ["rate", "Observed same-product purchase rate", pct],
       ]);
     },
-    { scope, wide: true },
+    { scope },
   );
 
   add(
@@ -651,6 +650,6 @@ window.registerJourneyViews = function (api) {
         ["missed", "Share of comparable buyers missed", pct],
       ]);
     },
-    { scope, wide: true },
+    { scope },
   );
 };

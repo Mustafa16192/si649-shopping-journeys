@@ -1,186 +1,89 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Shopping behavior | Exploratory atlas</title>
-    <meta
-      name="description"
-      content="Explore seven months of recorded shopping behavior through activity, products, prices, sessions, cohorts and data-quality views."
-    />
-    <link rel="icon" href="../assets/favicon.svg" />
-    <link rel="stylesheet" href="../assets/source-sans.css" />
-    <link rel="stylesheet" href="../assets/newsreader.css" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <a class="skip" href="#main">Skip to charts</a>
-    <header class="masthead">
-      <a href="../index.html" class="brand"
-        >SHOPPING JOURNEYS <span>Exploratory atlas</span></a
-      ><a href="../index.html">Read the article ↗</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inside the marketplace | Shopping journeys</title>
+  <meta name="description" content="Explore the data behind Shopping journeys. Compare product views, cart additions and purchases across seven months of marketplace records.">
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/newsreader.css">
+  <link rel="stylesheet" href="../assets/source-sans.css">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to charts</a>
+  <nav class="mast" aria-label="Article navigation">
+    <a class="brand" href="../index.html">Shopping journeys</a>
+    <a href="../index.html">Read the article <span aria-hidden="true">↗</span></a>
+  </nav>
+  <main>
+    <header class="lead">
+      <h1>Inside the marketplace</h1>
+      <p class="deck">One visit can include dozens of product views. A purchase may come days later. Compare departments, follow shoppers for a week or <a href="baskets.html">see which categories sell together</a>.</p>
+      <p class="byline">Team 13 · Exploratory data analysis</p>
+      <p class="article-period">One online marketplace · October 2019 to April 2020</p>
     </header>
-    <div class="hero">
-      <div>
-        <p class="eyebrow">TEAM 13 · SI 649 · EXPLORATORY DATA ANALYSIS</p>
-        <h1>A wider view of<br /><em>the shopping journey.</em></h1>
-        <p class="intro">
-          Start with what happened. Compare the people, products and patterns
-          behind it. <a href="baskets.html">Explore which categories sell together.</a>
-        </p>
-      </div>
-      <aside class="coverage">
-        <span class="eyebrow">THE FULL AVAILABLE PERIOD</span
-        ><strong>Oct 2019<br />to Apr 2020</strong>
-        <p>
-          Seven months, spanning two calendar years. The source does not provide
-          a full year.
-        </p>
-        <span class="coverage-bottom"
-          >38 exploratory views · no row sampling</span
-        >
-      </aside>
-    </div>
-    <section class="filters" aria-label="Explore the data">
-      <div>
-        <label for="period">Focus month</label
-        ><select id="period">
-          <option value="All">All seven months</option>
-        </select>
-      </div>
-      <div>
-        <label for="category">Product category</label
-        ><select id="category">
-          <option value="All">All categories</option>
-        </select>
-      </div>
-      <div>
-        <label for="activity">Traffic measure</label
-        ><select id="activity">
-          <option value="events">All events</option>
-          <option value="views">Product views</option>
-          <option value="carts">Add-to-cart events</option>
-          <option value="purchases">Purchase events</option>
-        </select>
-      </div>
-      <button id="reset" class="quiet">Reset filters</button>
-    </section>
-    <p class="filter-note">
-      Each chart states its filter scope. Traffic measure changes daily activity
-      and calendar charts. Monthly comparisons show all seven months; session
-      and cohort views use all categories.
-    </p>
-    <section
-      id="metrics"
-      class="metrics"
-      aria-label="Selected data summary"
-    ></section>
-    <div class="workspace">
+
+    <div class="explorer">
       <nav id="sections" aria-label="Analysis sections"></nav>
-      <main id="main" tabindex="-1">
-        <div class="section-top">
-          <div>
-            <p class="eyebrow" id="section-count"></p>
-            <h2 id="section-title"></h2>
-            <p id="section-intro"></p>
-          </div>
-          <button id="print" class="quiet">Print this view</button>
-        </div>
-        <div id="charts" aria-live="polite"></div>
-        <p id="status" role="status">Loading verified aggregates…</p>
-      </main>
-    </div>
-    <section class="methods">
-      <p class="eyebrow">READ THE MEASURE BEFORE THE MESSAGE</p>
-      <h2>What the records can tell us.</h2>
-      <div class="method-grid">
-        <div>
-          <h3>Events, people and sessions</h3>
-          <p>
-            One row is a product event. People are recorded user IDs. Sessions
-            are user-and-session-ID pairs. Repeated events remain recorded
-            events; they are not silently treated as additional people or
-            orders.
-          </p>
-        </div>
-        <div>
-          <h3>Prices are recorded values</h3>
-          <p>
-            Purchase-event value sums recorded prices. It is not verified
-            revenue: order IDs, quantities, refunds and costs are unavailable.
-            Currency is not clearly documented, so charts use recorded price
-            units.
-          </p>
-        </div>
-        <div>
-          <h3>Observed does not mean first-ever</h3>
-          <p>
-            A cohort starts when a user ID first appears in these files. Session
-            duration is elapsed recorded time, not active browsing. Future
-            months outside the files are unobserved, never zero retention.
-          </p>
-        </div>
-        <div>
-          <h3>Explore, then investigate</h3>
-          <p>
-            Differences may reflect product mix, logging changes or missing
-            labels. Associations do not establish causes. Seven months cannot
-            establish recurring annual seasonality or represent every online
-            store.
-          </p>
-        </div>
+      <div class="filters" role="group" aria-label="Explore the data">
+        <label>Focus month
+          <select id="period"><option value="All">All seven months</option></select>
+        </label>
+        <label>Product category
+          <select id="category"><option value="All">All categories</option></select>
+        </label>
+        <label>Traffic measure
+          <select id="activity">
+            <option value="events">All events</option>
+            <option value="views">Product views</option>
+            <option value="carts">Add-to-cart events</option>
+            <option value="purchases">Purchase events</option>
+          </select>
+        </label>
+        <button id="reset" class="quiet" type="button">Reset filters</button>
       </div>
+      <p class="filter-note" id="filter-note"></p>
+      <div id="metrics" class="metrics" role="group" aria-label="Selected data summary"></div>
+      <div id="main" tabindex="-1">
+        <div class="section-top">
+          <h2 id="section-title"></h2>
+          <button id="print" class="quiet" type="button">Print this view</button>
+          <p id="section-intro"></p>
+        </div>
+        <div id="charts"></div>
+        <p id="status" role="status">Loading the charts…</p>
+      </div>
+    </div>
+
+    <footer class="methods">
       <details>
-        <summary>Method, source provenance and reproducibility</summary>
-        <div id="source-detail"></div>
-        <p>
-          Seven-day journey views use first recorded view cohorts with seven
-          complete days of follow-up. Their month filter means entry month.
-          Prices come from the entry view; exact-product purchases are tracked
-          separately from category-level outcomes. Same-second ordering remains
-          unresolved. Sensitivity comparisons restrict these original cohorts
-          without shifting entry times. See the analysis code for full
-          definitions.
-        </p>
-        <p>
-          Design framework: Munzner (2014),
-          <em>Visualization Analysis and Design</em>. Every card identifies what
-          is represented, why the comparison matters and how the encoding
-          supports it. These are analytical design rationales, not claims of
-          usability testing.
-        </p>
-        <p>
-          Sources: Kechinov (n.d.),
-          <a
-            href="https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store"
-            >eCommerce behavior data from multi category store</a
-          >; <a href="https://rees46.com/">REES46</a>. The author links the
-          seven monthly archives.
-          <a
-            href="https://github.com/Mustafa16192/si649-shopping-journeys/tree/main/eda"
-            >Analysis code and definitions</a
-          >.
-        </p>
+        <summary>How we count shoppers and visits</summary>
+        <p>Each row records an action on a product. We count distinct user IDs for shoppers and distinct pairs of user and session IDs for visits. A shopper can visit several times. The time between the first and last events in a visit includes any breaks.</p>
+        <p>We add the prices on purchase events to measure purchase value. The files omit quantities, order IDs, refunds and costs. They don’t identify the currency.</p>
+        <p>For cohorts, the first month is when an ID first appears in these files. A blank month beyond April means the data ends before we could observe a return. Seven months of records cannot establish an annual pattern.</p>
       </details>
-    </section>
-    <footer>
-      Christopher Lee · Mustafa Mirza · Issaram Laouan
-      <span
-        >Analysis and implementation developed with AI assistance. Raw user and
-        session identifiers are not published.</span
-      >
+      <details>
+        <summary>How the seven-day analysis differs from the article</summary>
+        <p>Here we follow each shopper from their first recorded product view in the selected category. We count purchases in that category for seven days. With all categories selected, each shopper enters once at their first view anywhere in the store.</p>
+        <p>Figure 2 in the article starts with a shopper’s first view across the store, then groups shoppers by that product’s department. A later purchase in any department counts. It also excludes ambiguous first views. The two analyses can therefore include different shoppers.</p>
+        <p>We require a full week of follow-up. Events recorded in the same second have no reliable order. The transition chart groups them together. The price analysis here uses the first viewed product’s price. Figures 3 and 4 in the article use the price when the shopper added the product to the cart.</p>
+      </details>
+      <details>
+        <summary>Sources, data files and analysis code</summary>
+        <p>Open CDP collected the marketplace records. REES46 provided the dataset. We used all seven monthly files listed by Michael Kechinov on <a href="https://www.kaggle.com/datasets/mkechinov/ecommerce-behavior-data-from-multi-category-store">Kaggle</a>. See the <a href="https://rees46.com/">REES46 Marketing Platform</a> and our <a href="https://github.com/Mustafa16192/si649-shopping-journeys/tree/main/eda">analysis code and definitions</a>.</p>
+        <div id="source-detail"></div>
+        <p>Each chart’s explanation of the data, task and design follows Tamara Munzner’s <a href="https://www.cs.ubc.ca/~tmm/vadbook/"><em>Visualization Analysis and Design</em></a> (2014).</p>
+        <p>Exploratory analysis by Christopher Lee, Mustafa Mirza and Issaram Laouan. We used AI tools for analysis and implementation. Only aggregates are public.</p>
+      </details>
     </footer>
-    <noscript
-      ><p class="error">
-        This exploratory dashboard requires JavaScript. The
-        <a href="../index.html">narrative article</a> has readable default charts without
-        it.
-      </p></noscript
-    >
-    <script src="../assets/d3.v7.9.0.min.js"></script>
-    <script src="data/eda.js"></script>
-    <script src="data/journeys.js"></script>
-    <script src="journey-views.js"></script>
-    <script src="app.js"></script>
-  </body>
+    <noscript><p class="error">The exploratory charts require JavaScript. The <a href="../index.html">article</a> also works with JavaScript turned off.</p></noscript>
+  </main>
+  <script src="../assets/d3.v7.9.0.min.js"></script>
+  <script src="data/eda.js"></script>
+  <script src="data/journeys.js"></script>
+  <script src="journey-views.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>

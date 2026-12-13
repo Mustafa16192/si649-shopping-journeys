@@ -23,23 +23,19 @@
     journeyTransitions: "share",
     journeySensitivity: "reach",
   };
+  // Keep the main series and comparisons consistent with the article.
+  const theme = getComputedStyle(document.documentElement);
+  const palette = (name) => theme.getPropertyValue(name).trim();
   const colors = [
-    "#286b76",
-    "#af533b",
-    "#688552",
-    "#667da3",
-    "#9a7296",
-    "#b28b39",
-    "#4c8c83",
-    "#90806a",
-    "#79848a",
+    palette("--fern"), palette("--clay"), "#7853a5", "#386690",
+    "#9c3e60", "#885f24", "#405880", "#6f485c", "#586372",
   ];
   const eventColors = {
-    views: "#286b76",
-    carts: "#b28b39",
-    purchases: "#af533b",
-    removes: "#9a7296",
-    other: "#79848a",
+    views: colors[0],
+    carts: colors[2],
+    purchases: colors[1],
+    removes: colors[4],
+    other: colors[8],
   };
   const names = {
     events: "All events",
@@ -72,7 +68,7 @@
       : d3.utcFormat("%b %Y")(new Date(s + "-01T00:00:00Z"));
   const catColor = (c) =>
     c === "Unknown"
-      ? "#79848a"
+      ? colors[8]
       : colors[Math.max(0, D.categories.indexOf(c)) % colors.length];
   const ratio = (a, b) => (b > 0 ? a / b : null);
   const selected = (key, category = true) =>
@@ -146,10 +142,10 @@
   const sections = [
     {
       id: "overview",
-      title: "The activity behind the visits",
+      title: "When did shoppers buy?",
       label: "Overview",
       intro:
-        "Separate event volume, active people and recorded purchases before interpreting a change.",
+        "Did the busiest days also have the highest share of buyers? Compare the daily traffic chart with the buyer rate in View 3.",
     },
     {
       id: "calendar",
@@ -160,7 +156,7 @@
     },
     {
       id: "products",
-      title: "What people interact with",
+      title: "Which categories drew shoppers?",
       label: "Products",
       intro:
         "Compare category volume, buyer reach and the recorded product hierarchy. People can appear in multiple categories.",
@@ -188,7 +184,7 @@
     },
     {
       id: "quality",
-      title: "Where the evidence is limited",
+      title: "Gaps in the records",
       label: "Data quality",
       intro:
         "Inspect missing labels, recording differences and identifiers before turning patterns into claims.",
@@ -199,7 +195,7 @@
     title: "What happens after the first view?",
     label: "Seven-day journeys",
     intro:
-      "Compare journeys with seven full days of follow-up. Focus month means the month of first observed view. These are recorded journeys, not confirmed first-ever visits.",
+      "Some shoppers buy during the first visit. Others return later. View 34 compares those two ways of counting buyers over the same week.",
   });
   const cards = [];
   function el(tag, cls, text) {
@@ -276,7 +272,7 @@
   function renderTable(c) {
     const details = el("details");
     details.append(
-      el("summary", "", `Read values as a table (${n(c.records.length)} rows)`),
+      el("summary", "", `Exact values and CSV (${n(c.records.length)} rows)`),
     );
     const wrap = el("div", "table-wrap"),
       t = el("table");
@@ -312,7 +308,7 @@
     t.append(body);
     wrap.append(t);
     details.append(wrap);
-    const b = el("button", "download", "Download chart data");
+    const b = el("button", "download", "Download CSV");
     b.addEventListener("click", () =>
       save(
         "eda-" + c.id + "-" + state.period + ".csv",
@@ -442,7 +438,7 @@
       .join("text")
       .attr("x", (d) => x(d.value) + 7)
       .attr("y", (d) => y(d.label) + y.bandwidth() / 2 + 4)
-      .style("font-size", "11px")
+      .style("font-size", "13px")
       .text((d) => formatValue(d.value));
     axText(s, (left + width - right) / 2, height - 4, xLabel);
   }
@@ -467,7 +463,7 @@
       return;
     }
     const { s, width } = svg(c, height, 300);
-    const m = { left: 58, right: 24, top: 26, bottom: 54 };
+    const m = { left: 58, right: date ? 31 : 22, top: 26, bottom: 54 };
     const extent = d3.extent(values, (d) => d.x);
     if (+extent[0] === +extent[1]) {
       extent[0] = date ? new Date(+extent[0] - 86400000) : extent[0] - 1;
@@ -496,6 +492,7 @@
       .call(
         d3
           .axisBottom(x)
+          .tickPadding(10)
           .ticks(Math.max(3, Math.floor(width / 120)))
           .tickFormat(date ? d3.utcFormat(dateFormat) : d3.format("~g")),
       );
@@ -519,7 +516,7 @@
         .attr("class", "mark")
         .attr("cx", (d) => x(d.x))
         .attr("cy", (d) => y(d.y))
-        .attr("r", srs.values.length > 40 ? 2 : 3.5)
+        .attr("r", srs.values.length > 40 ? 1.9 : 4)
         .attr("fill", col)
         .append("title")
         .text(
@@ -649,6 +646,12 @@
       .domain(data.map((d) => d.label))
       .range([m.top, height - m.bottom])
       .padding(0.3);
+    // A logarithmic axis crowds long duration labels on narrow screens.
+    const logTicks = [];
+    for (const v of [0, 1, 5, 15, 60, 240, 1440, 10080, 43200, 144000]) {
+      if (v <= x.domain()[1] && (!logTicks.length || x(v) - x(logTicks.at(-1)) >= 44))
+        logTicks.push(v);
+    }
     s.append("g")
       .attr("class", "grid")
       .attr("transform", `translate(0,${height - m.bottom})`)
@@ -656,13 +659,7 @@
         d3
           .axisBottom(x)
           .ticks(4)
-          .tickValues(
-            log
-              ? [0, 1, 5, 15, 60, 240, 1440, 10080, 43200, 144000].filter(
-                  (v) => v <= x.domain()[1],
-                )
-              : null,
-          )
+          .tickValues(log ? logTicks : null)
           .tickSize(-(height - m.bottom - m.top))
           .tickFormat(short),
       );
@@ -682,7 +679,7 @@
       .attr("x2", (d) => x(d.p90))
       .attr("y1", (d) => y(d.label) + y.bandwidth() / 2)
       .attr("y2", (d) => y(d.label) + y.bandwidth() / 2)
-      .attr("stroke", "#8daba5")
+      .attr("stroke", "#8293ae")
       .attr("stroke-width", 1.6);
     g.append("line")
       .attr("x1", (d) => x(d.q25))
@@ -706,7 +703,7 @@
     legend(c, [
       ["25th–75th percentile", colors[0]],
       ["Median", colors[1]],
-      ["Thin line reaches the 90th percentile", "#8daba5"],
+      ["Thin line reaches the 90th percentile", "#8293ae"],
     ]);
   }
   function heat(
@@ -741,7 +738,7 @@
         .padding(0.065);
     const largest = max ?? d3.max(data, (d) => d.value) ?? 1;
     const col = d3
-      .scaleSequential(d3.interpolateRgb("#edf4ed", "#205766"))
+      .scaleSequential(d3.interpolateRgb("#f1f5fc", "#183e81"))
       .domain([0, largest || 1]);
     s.append("g")
       .attr("transform", `translate(${m.left},0)`)
@@ -768,7 +765,7 @@
       .attr("width", x.bandwidth())
       .attr("height", y.bandwidth())
       .attr("rx", 2)
-      .attr("fill", (d) => (d.value == null ? "#e3e6e2" : col(d.value)))
+      .attr("fill", (d) => (d.value == null ? "#dedede" : col(d.value)))
       .append("title")
       .text(
         (d) =>
@@ -778,12 +775,13 @@
       s.selectAll(".cell-text")
         .data(data.filter((d) => d.value != null))
         .join("text")
+        .attr("class", "cell-text")
         .attr("x", (d) => x(d.col) + x.bandwidth() / 2)
         .attr("y", (d) => y(d.row) + y.bandwidth() / 2 + 4)
         .attr("text-anchor", "middle")
-        .style("font-size", "11px")
+        .style("font-size", "13px")
         .style("fill", (d) =>
-          d.value / (largest || 1) > 0.52 ? "white" : "#183b38",
+          d.value / (largest || 1) >= 0.62 ? "white" : "#0b1321",
         )
         .text((d) => (percent ? pct(d.value) : short(d.value)));
     axText(s, m.left, height - 27, xLabel, "start");
@@ -845,7 +843,7 @@
       );
     s.append("g")
       .attr("transform", `translate(0,${height - m.bottom})`)
-      .call(d3.axisBottom(x).ticks(5, "~s"));
+      .call(d3.axisBottom(x).tickPadding(10).ticks(5, "~s"));
     s.selectAll("circle")
       .data(data)
       .join("circle")
@@ -884,7 +882,7 @@
     );
   }
   function controls(c, label, options, current, change) {
-    const div = el("div", "card-tools"),
+    const div = c.body.querySelector(".card-tools") || el("div", "card-tools"),
       lab = el("label", "", label),
       select = el("select");
     select.setAttribute("aria-label", label);
@@ -897,7 +895,7 @@
     select.addEventListener("change", () => change(select.value));
     lab.append(select);
     div.append(lab);
-    c.plot.before(div);
+    if (!div.isConnected) c.plot.before(div);
   }
   function focusCategory(category) {
     state.category = category;
@@ -905,12 +903,12 @@
     render();
   }
   function createCard(def) {
-    const body = el("article", "card" + (def.wide ? " wide" : ""));
+    const body = el("article", "card");
     body.id = def.id;
     const heading = el("div", "card-heading");
     heading.append(
+      el("span", "card-number", "View " + Number(def.id.slice(1))),
       el("h3", "", def.heading),
-      el("span", "card-number", def.id.replace("v", "")),
     );
     body.append(
       heading,
@@ -952,7 +950,7 @@
     "overview",
     "v01",
     "Daily activity",
-    "Does the volume change gradually, or concentrate on particular dates?",
+    "Which days saw the most activity?",
     "One day-category aggregate; UTC dates are temporal and event counts quantitative.",
     "Discover trends and locate unusual dates.",
     "A common zero-based scale preserves magnitude; the traffic control changes the event measure.",
@@ -978,7 +976,9 @@
       if (peak)
         readout(
           c,
-          `The highest daily ${names[state.activity].toLowerCase()} count is ${n(peak[state.activity])}, on ${peak.date}.`,
+          peak[state.activity]
+            ? `Daily peak · ${d3.utcFormat("%B %-d, %Y")(new Date(peak.date))} · ${n(peak[state.activity])} ${state.activity === "events" ? "events" : names[state.activity].toLowerCase()}`
+            : `No ${names[state.activity].toLowerCase()} in this selection.`,
         );
       caveat(
         c,
@@ -991,13 +991,12 @@
         ["buyers", "Distinct buyers"],
       ]);
     },
-    { wide: true },
   );
   add(
     "overview",
     "v02",
-    "The mix of recorded events",
-    "Are changes in overall activity accompanied by changes in event composition?",
+    "Monthly activity by event type",
+    "How much of each month’s activity came from views, cart additions and purchases?",
     "Month-category counts of event types.",
     "Compare the composition and magnitude of recorded activity.",
     "Stacked columns show totals or shares; a shared legend keeps event meanings stable.",
@@ -1042,8 +1041,8 @@
   add(
     "overview",
     "v03",
-    "Buyer reach, day by day",
-    "On each day, what share of active recorded users also purchased?",
+    "Daily buyer rate",
+    "What share of active shoppers bought something each day?",
     "Distinct active users and purchasers on the same UTC day and in the same category.",
     "Compare activity-adjusted purchase reach over time.",
     "A line of daily proportions uses an explicit, matching denominator.",
@@ -1094,7 +1093,7 @@
   add(
     "overview",
     "v04",
-    "Recorded purchase-event value",
+    "Daily purchase value",
     "Does the sum of recorded purchase prices move with event volume?",
     "Daily sums of finite nonnegative prices on purchase-event rows.",
     "Identify trends and extremes in recorded purchase value.",
@@ -1191,7 +1190,6 @@
         ["mean", "Events per occurrence", dec],
       ]);
     },
-    { wide: true },
   );
   add(
     "calendar",
@@ -1367,7 +1365,7 @@
       });
       stacked(c, data, [...top, "Other"], "Calendar month", {
         percent: true,
-        palette: [...top.map(catColor), "#a2aaa5"],
+        palette: [...top.map(catColor), "#a7b1c2"],
       });
       const changed = D.productConsistency.find(
         (r) => r.field === "category" && r.labels === 2,
@@ -1386,7 +1384,7 @@
         ["Other", "Other categories"],
       ]);
     },
-    { scope: () => "Seven-month comparison · all categories", wide: true },
+    { scope: () => "Seven-month comparison · all categories" },
   );
   add(
     "products",
@@ -1465,7 +1463,7 @@
         .attr("width", (d) => d.x1 - d.x0)
         .attr("height", (d) => d.y1 - d.y0)
         .attr("fill", (d) => catColor(d.data.category))
-        .attr("opacity", 0.85)
+        .attr("opacity", 1)
         .append("title")
         .text((d) => d.data.name + ": " + n(d.value) + " events");
       g.filter((d) => d.x1 - d.x0 > 100 && d.y1 - d.y0 > 35)
@@ -1501,7 +1499,6 @@
         ],
       );
     },
-    { wide: true },
   );
 
   add(
@@ -1534,7 +1531,7 @@
         data.slice(0, 15).map((r) => ({
           label: r.brand === "Unknown" ? "Unlabeled brand" : r.brand,
           value: r[state.brand] || 0,
-          color: r.brand === "Unknown" ? "#79848a" : colors[0],
+          color: r.brand === "Unknown" ? colors[8] : colors[0],
         })),
         state.brand === "purchases"
           ? "Recorded purchase events"
@@ -1585,7 +1582,6 @@
         ["p90", "90th percentile", dec],
       ]);
     },
-    { wide: true },
   );
   add(
     "prices",
@@ -1795,7 +1791,7 @@
         ["share", "Share of sessions", pct],
       ]);
     },
-    { scope: populationScope, wide: true },
+    { scope: populationScope },
   );
   add(
     "sessions",
@@ -1850,7 +1846,7 @@
         ["longer_day", "Longer than 24 hours"],
       ]);
     },
-    { scope: populationScope, wide: true },
+    { scope: populationScope },
   );
   add(
     "sessions",
@@ -1991,7 +1987,7 @@
         ["value", "Observed retention", pct],
       ]);
     },
-    { scope: () => "All seven months · all categories", wide: true },
+    { scope: () => "All seven months · all categories" },
   );
   add(
     "cohorts",
@@ -2082,7 +2078,7 @@
         ["value", "Cumulative buyer reach", pct],
       ]);
     },
-    { scope: () => "All seven months · all categories", wide: true },
+    { scope: () => "All seven months · all categories" },
   );
 
   const fields = [
@@ -2141,7 +2137,7 @@
         ["value", "Missing share", pct],
       ]);
     },
-    { scope: () => "All source rows · all seven files", wide: true },
+    { scope: () => "All source rows · all seven files" },
   );
   add(
     "quality",
@@ -2193,7 +2189,7 @@
         ...keys.map((k) => [k, k]),
       ]);
     },
-    { scope: () => "All source rows · all seven files", wide: true },
+    { scope: () => "All source rows · all seven files" },
   );
   add(
     "quality",
@@ -2252,7 +2248,7 @@
       }));
       stacked(c, data, keys, "Product-label field", {
         percent: true,
-        palette: ["#929b94", colors[0], colors[1]],
+        palette: ["#9ba6ba", colors[0], colors[1]],
       });
       caveat(
         c,
@@ -2310,7 +2306,7 @@
         ["categoryShare", "Missing category share", pct],
       ]);
     },
-    { scope: () => month(state.period) + " · all categories", wide: true },
+    { scope: () => month(state.period) + " · all categories" },
   );
 
   window.registerJourneyViews({
@@ -2388,7 +2384,7 @@
               "Distinct IDs with a purchase event",
             ],
             [
-              "Buyer reach",
+              "Buyer rate",
               pct(ratio(s.buyers, s.users)),
               "Buyers / active users",
             ],
@@ -2405,14 +2401,24 @@
     }
     const active = sections.find((s) => s.id === state.section);
     $("#section-title").textContent =
-      active?.title || "The complete exploratory atlas";
+      active?.title || "All " + cards.length + " views";
     $("#section-intro").textContent =
       active?.intro ||
-      "All views, with their measurement definitions, design rationale and data tables. Each view states its filter scope.";
-    $("#section-count").textContent =
-      state.section === "all"
-        ? `${cards.length} VIEWS · WHAT / WHY / HOW`
-        : `${String(sections.indexOf(active) + 1).padStart(2, "0")} / ${String(sections.length).padStart(2, "0")} · ${cards.filter((c) => c.section === state.section).length} VIEWS`;
+      "Each chart includes a description of the calculation and a table you can download.";
+    const notes = {
+      overview: "Traffic measure changes the daily activity chart. Monthly comparisons always show all seven months.",
+      calendar: "Traffic measure applies to all three charts. Times are in UTC.",
+      products: "Select a bar to focus the totals and product hierarchy on one category. Rankings still show every category.",
+      prices: "Choose a category to compare prices for similar products. Monthly trends span all seven months.",
+      sessions: "Session charts include every category, grouped by the month the visit began. The summary below reflects your filters.",
+      cohorts: "Cohort charts include every category. The purchase frequency chart uses the selected month.",
+      quality: "The audit covers the full dataset. The last chart uses the selected month across all categories.",
+      journeys: "Focus month refers to the first product view. Only shoppers with seven full days of follow-up are included.",
+    };
+    $("#filter-note").textContent = notes[state.section] ||
+      "Each chart identifies its month and category. Traffic measure changes daily activity and the calendar charts.";
+    $("#activity").parentElement.hidden =
+      !["overview", "calendar", "all"].includes(state.section);
     $("#sections")
       .querySelectorAll("button")
       .forEach((b) =>
@@ -2452,28 +2458,39 @@
   for (const section of [...sections, { id: "all", label: "All views" }]) {
     const b = el("button");
     b.dataset.section = section.id;
-    b.append(
-      document.createTextNode(section.label),
-      el(
-        "span",
-        "",
-        section.id === "all"
-          ? String(cards.length)
-          : String(cards.filter((c) => c.section === section.id).length),
-      ),
-    );
+    b.textContent = section.id === "all" ? `All views (${cards.length})` : section.label;
     b.addEventListener("click", () => {
-      state.section = section.id;
-      location.hash = section.id;
-      render();
+      if (state.section !== section.id) {
+        state.section = section.id;
+        location.hash = section.id;
+        render();
+      }
+      revealSection(b);
     });
     $("#sections").append(b);
   }
-  if (
-    sections.some((s) => s.id === location.hash.slice(1)) ||
-    location.hash === "#all"
-  )
-    state.section = location.hash.slice(1);
+  function revealSection(button) {
+    const strip = $("#sections");
+    if (strip.getBoundingClientRect().top <= 0)
+      strip.parentElement.scrollIntoView({ block: "start" });
+    // Only move the horizontal strip when a tab lies beyond its edges.
+    const left = button.offsetLeft;
+    if (left < strip.scrollLeft || left + button.offsetWidth > strip.scrollLeft + strip.clientWidth)
+      strip.scrollLeft = left - (strip.clientWidth - button.offsetWidth) / 2;
+  }
+  function sectionFromHash() {
+    const id = location.hash.slice(1);
+    return id === "all" || sections.some((s) => s.id === id) ? id : "overview";
+  }
+  state.section = sectionFromHash();
+  window.addEventListener("hashchange", () => {
+    const section = sectionFromHash();
+    if (section !== state.section) {
+      state.section = section;
+      render();
+      revealSection($('#sections [aria-current="true"]'));
+    }
+  });
   for (const k of ["period", "category", "activity"])
     $("#" + k).addEventListener("change", (e) => {
       state[k] = e.target.value;
@@ -2522,4 +2539,5 @@
     timer = setTimeout(render, 150);
   });
   render();
+  if (location.hash) revealSection($('#sections [aria-current="true"]'));
 })();

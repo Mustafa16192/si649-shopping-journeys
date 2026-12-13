@@ -1,13 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>What sells together? | Shopping journeys</title>
-<style>body{font:1.05rem/1.55 system-ui;color:#18352e;background:#fcfbf7;max-width:68rem;margin:auto;padding:2rem 4vw}
-h1,h2{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(2rem,6vw,3.5rem)}p{max-width:75ch}
-a{color:#105d50}section{border-top:1px solid #aabdb3;margin-top:2rem}section div{overflow:auto}
-table{border-collapse:collapse;font-size:.92rem;font-variant-numeric:tabular-nums;width:100%}
-th,td{text-align:right;padding:.5rem;border-bottom:1px solid #ced8d0}th:first-child{text-align:left}
-code{overflow-wrap:anywhere}</style><main><nav><a href="index.html">Exploratory atlas</a> · <a href="../index.html">Article</a></nav>
-<h1>What sells together?</h1><p>Across 5,449,934 purchase sessions, 477,391 contained two or more distinct products.
-Of 46 category pairs frequent enough to study, 2 met the replication criteria.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What sells together? | Shopping journeys</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/newsreader.css">
+<link rel="stylesheet" href="../assets/source-sans.css">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#pairs">Skip to results</a>
+<nav class="mast" aria-label="Article navigation">
+  <a class="brand" href="../index.html">Shopping journeys</a>
+  <a href="index.html">Explore the data <span aria-hidden="true">↗</span></a>
+</nav>
+<main class="pairs">
+<header class="lead">
+  <h1>What sells together?</h1>
+  <p class="deck">Of 5,449,934 purchasing sessions, 477,391 included at least two different products.
+  Of the 46 category pairs we studied, <strong>2 met our criteria</strong> in every period we checked.</p>
+  <p class="byline">Team 13 · Exploratory data analysis</p>
+  <p class="article-period">One online marketplace · October 2019 to April 2020</p>
+</header>
+<div class="prose">
+<p>Compare “B given A” with “B overall.” If the first percentage is twice the second, shoppers bought B twice as often in sessions that included A as they did across all purchasing sessions. We call that a lift of 2.</p>
+<div class="methods"><details>
+<summary>How we counted purchases and checked each pair</summary>
 <p>One basket groups purchases by recorded shopper and session, dated by its first purchase. Repeated product IDs count once.
 An ambiguous product label contributes no category. Single-product and unlabeled sessions count toward the baseline.
 A session can include multiple checkouts.</p>
@@ -17,7 +37,9 @@ including discovery and both holdout months restricted to sessions with at most 
 <p>Support is the share of sessions containing both categories. “B given A” is the share of A sessions containing B.
 Lift divides that percentage by B’s ordinary purchase-session frequency. The letters specify the denominator. Both items can be bought at the same time.
 A recurring association can motivate a merchandising test. Compatibility and shopper intent require separate evidence.</p>
-<section><h2>Light and bicycle</h2>
+</details></div></div>
+<div id="pairs"><section><span class="card-number">Pair 1</span>
+        <h2>Light and bicycle</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>sport.bicycle</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and sport.bicycle"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -36,7 +58,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>5.54%</td><td>0.13×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>33,252</td><td>1,084</td>
                 <td>0.139%</td><td>0.37%</td>
-                <td>4.27%</td><td>0.09×</td></tr></tbody></table></div></section><section><h2>Refrigerators and light</h2>
+                <td>4.27%</td><td>0.09×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 2</span>
+        <h2>Refrigerators and light</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -55,7 +78,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.06×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,839</td><td>295,590</td><td>301</td>
                 <td>0.039%</td><td>1.52%</td>
-                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Light and clocks</h2>
+                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 3</span>
+        <h2>Light and clocks</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.clocks</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.clocks"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -74,7 +98,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>2.91%</td><td>0.12×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>16,194</td><td>517</td>
                 <td>0.066%</td><td>0.17%</td>
-                <td>2.08%</td><td>0.08×</td></tr></tbody></table></div></section><section><h2>Massager and light</h2>
+                <td>2.08%</td><td>0.08×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 4</span>
+        <h2>Massager and light</h2>
         <p>Below the replication criteria. A = <code>appliances.personal.massager</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.personal.massager and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -93,7 +118,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.08×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>31,652</td><td>295,590</td><td>715</td>
                 <td>0.092%</td><td>2.26%</td>
-                <td>37.95%</td><td>0.06×</td></tr></tbody></table></div></section><section><h2>Shoes and light</h2>
+                <td>37.95%</td><td>0.06×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 5</span>
+        <h2>Shoes and light</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -112,7 +138,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,483</td><td>295,590</td><td>647</td>
                 <td>0.083%</td><td>3.32%</td>
-                <td>37.95%</td><td>0.09×</td></tr></tbody></table></div></section><section><h2>Headphone and smartphone</h2>
+                <td>37.95%</td><td>0.09×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 6</span>
+        <h2>Headphone and smartphone</h2>
         <p>Below the replication criteria. A = <code>electronics.audio.headphone</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.audio.headphone and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -131,7 +158,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.10×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>31,241</td><td>282</td><td>2</td>
                 <td>0.000%</td><td>0.01%</td>
-                <td>0.04%</td><td>0.18×</td></tr></tbody></table></div></section><section><h2>Light and headphone</h2>
+                <td>0.04%</td><td>0.18×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 7</span>
+        <h2>Light and headphone</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.audio.headphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.audio.headphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -150,7 +178,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>3.67%</td><td>0.09×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>31,241</td><td>824</td>
                 <td>0.106%</td><td>0.28%</td>
-                <td>4.01%</td><td>0.07×</td></tr></tbody></table></div></section><section><h2>Light and smartphone</h2>
+                <td>4.01%</td><td>0.07×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 8</span>
+        <h2>Light and smartphone</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -169,7 +198,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.35×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>282</td><td>42</td>
                 <td>0.005%</td><td>0.01%</td>
-                <td>0.04%</td><td>0.39×</td></tr></tbody></table></div></section><section><h2>Clocks and smartphone</h2>
+                <td>0.04%</td><td>0.39×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 9</span>
+        <h2>Clocks and smartphone</h2>
         <p>Below the replication criteria. A = <code>electronics.clocks</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.clocks and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -188,7 +218,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.13×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>16,194</td><td>282</td><td>1</td>
                 <td>0.000%</td><td>0.01%</td>
-                <td>0.04%</td><td>0.17×</td></tr></tbody></table></div></section><section><h2>Smartphone and tv</h2>
+                <td>0.04%</td><td>0.17×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 10</span>
+        <h2>Smartphone and tv</h2>
         <p>Below the replication criteria. A = <code>electronics.smartphone</code>. B = <code>electronics.video.tv</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.smartphone and electronics.video.tv"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -207,7 +238,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.47%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>282</td><td>3,186</td><td>0</td>
                 <td>0.000%</td><td>0.00%</td>
-                <td>0.41%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Clocks and bicycle</h2>
+                <td>0.41%</td><td>0.00×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 11</span>
+        <h2>Clocks and bicycle</h2>
         <p>Below the replication criteria. A = <code>electronics.clocks</code>. B = <code>sport.bicycle</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.clocks and sport.bicycle"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -226,7 +258,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>5.54%</td><td>0.35×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>16,194</td><td>33,252</td><td>158</td>
                 <td>0.020%</td><td>0.98%</td>
-                <td>4.27%</td><td>0.23×</td></tr></tbody></table></div></section><section><h2>Refrigerators and washer</h2>
+                <td>4.27%</td><td>0.23×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 12</span>
+        <h2>Refrigerators and washer</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>appliances.kitchen.washer</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and appliances.kitchen.washer"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -245,7 +278,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>1.61%</td><td>1.35×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,839</td><td>11,159</td><td>231</td>
                 <td>0.030%</td><td>1.16%</td>
-                <td>1.43%</td><td>0.81×</td></tr></tbody></table></div></section><section><h2>Slipons and light</h2>
+                <td>1.43%</td><td>0.81×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 13</span>
+        <h2>Slipons and light</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes.slipons</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes.slipons and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -264,7 +298,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.10×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>9,617</td><td>295,590</td><td>318</td>
                 <td>0.041%</td><td>3.31%</td>
-                <td>37.95%</td><td>0.09×</td></tr></tbody></table></div></section><section><h2>Coffee_grinder and light</h2>
+                <td>37.95%</td><td>0.09×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 14</span>
+        <h2>Coffee grinder and light</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.coffee_grinder</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.coffee_grinder and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -283,7 +318,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.13×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>2,164</td><td>295,590</td><td>97</td>
                 <td>0.012%</td><td>4.48%</td>
-                <td>37.95%</td><td>0.12×</td></tr></tbody></table></div></section><section><h2>Notebook and smartphone</h2>
+                <td>37.95%</td><td>0.12×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 15</span>
+        <h2>Notebook and smartphone</h2>
         <p>Below the replication criteria. A = <code>computers.notebook</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for computers.notebook and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -302,7 +338,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>765</td><td>282</td><td>0</td>
                 <td>0.000%</td><td>0.00%</td>
-                <td>0.04%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Washer and light</h2>
+                <td>0.04%</td><td>0.00×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 16</span>
+        <h2>Washer and light</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -321,7 +358,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.06×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>11,159</td><td>295,590</td><td>217</td>
                 <td>0.028%</td><td>1.94%</td>
-                <td>37.95%</td><td>0.05×</td></tr></tbody></table></div></section><section><h2>Printer and light</h2>
+                <td>37.95%</td><td>0.05×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 17</span>
+        <h2>Printer and light</h2>
         <p>Below the replication criteria. A = <code>computers.peripherals.printer</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for computers.peripherals.printer and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -340,7 +378,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.08×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>5,822</td><td>295,590</td><td>167</td>
                 <td>0.021%</td><td>2.87%</td>
-                <td>37.95%</td><td>0.08×</td></tr></tbody></table></div></section><section><h2>Vacuum and light</h2>
+                <td>37.95%</td><td>0.08×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 18</span>
+        <h2>Vacuum and light</h2>
         <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -359,7 +398,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.05×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,076</td><td>295,590</td><td>276</td>
                 <td>0.035%</td><td>1.45%</td>
-                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Shoes and bicycle</h2>
+                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 19</span>
+        <h2>Shoes and bicycle</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>sport.bicycle</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and sport.bicycle"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -378,7 +418,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>5.54%</td><td>0.24×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,483</td><td>33,252</td><td>159</td>
                 <td>0.020%</td><td>0.82%</td>
-                <td>4.27%</td><td>0.19×</td></tr></tbody></table></div></section><section><h2>Faucet and light</h2>
+                <td>4.27%</td><td>0.19×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 20</span>
+        <h2>Faucet and light</h2>
         <p>Below the replication criteria. A = <code>construction.components.faucet</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.components.faucet and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -397,7 +438,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>3,180</td><td>295,590</td><td>170</td>
                 <td>0.022%</td><td>5.35%</td>
-                <td>37.95%</td><td>0.14×</td></tr></tbody></table></div></section><section><h2>Headphone and clocks</h2>
+                <td>37.95%</td><td>0.14×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 21</span>
+        <h2>Headphone and clocks</h2>
         <p>Below the replication criteria. A = <code>electronics.audio.headphone</code>. B = <code>electronics.clocks</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.audio.headphone and electronics.clocks"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -416,7 +458,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>2.91%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>31,241</td><td>16,194</td><td>52</td>
                 <td>0.007%</td><td>0.17%</td>
-                <td>2.08%</td><td>0.08×</td></tr></tbody></table></div></section><section><h2>Light and video</h2>
+                <td>2.08%</td><td>0.08×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 22</span>
+        <h2>Light and video</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.camera.video</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.camera.video"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -435,7 +478,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.39%</td><td>0.19×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>3,687</td><td>209</td>
                 <td>0.027%</td><td>0.07%</td>
-                <td>0.47%</td><td>0.15×</td></tr></tbody></table></div></section><section><h2>Washer and smartphone</h2>
+                <td>0.47%</td><td>0.15×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 23</span>
+        <h2>Washer and smartphone</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -454,7 +498,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>11,159</td><td>282</td><td>1</td>
                 <td>0.000%</td><td>0.01%</td>
-                <td>0.04%</td><td>0.25×</td></tr></tbody></table></div></section><section><h2>Coffee_grinder and printer</h2>
+                <td>0.04%</td><td>0.25×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 24</span>
+        <h2>Coffee grinder and printer</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.coffee_grinder</code>. B = <code>computers.peripherals.printer</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.coffee_grinder and computers.peripherals.printer"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -473,7 +518,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>1.71%</td><td>2.14×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>2,164</td><td>5,822</td><td>65</td>
                 <td>0.008%</td><td>3.00%</td>
-                <td>0.75%</td><td>4.02×</td></tr></tbody></table></div></section><section><h2>Printer and faucet</h2>
+                <td>0.75%</td><td>4.02×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 25</span>
+        <h2>Printer and faucet</h2>
         <p>Met the replication criteria. A = <code>computers.peripherals.printer</code>. B = <code>construction.components.faucet</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for computers.peripherals.printer and construction.components.faucet"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -492,7 +538,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>1.22%</td><td>2.70×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>5,822</td><td>3,180</td><td>118</td>
                 <td>0.015%</td><td>2.03%</td>
-                <td>0.41%</td><td>4.96×</td></tr></tbody></table></div></section><section><h2>Refrigerators and massager</h2>
+                <td>0.41%</td><td>4.96×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 26</span>
+        <h2>Refrigerators and massager</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>appliances.personal.massager</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and appliances.personal.massager"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -511,7 +558,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>3.72%</td><td>0.51×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,839</td><td>31,652</td><td>251</td>
                 <td>0.032%</td><td>1.27%</td>
-                <td>4.06%</td><td>0.31×</td></tr></tbody></table></div></section><section><h2>Vacuum and washer</h2>
+                <td>4.06%</td><td>0.31×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 27</span>
+        <h2>Vacuum and washer</h2>
         <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>appliances.kitchen.washer</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and appliances.kitchen.washer"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -530,7 +578,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>1.61%</td><td>0.50×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,076</td><td>11,159</td><td>88</td>
                 <td>0.011%</td><td>0.46%</td>
-                <td>1.43%</td><td>0.32×</td></tr></tbody></table></div></section><section><h2>Light and blanket</h2>
+                <td>1.43%</td><td>0.32×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 28</span>
+        <h2>Light and blanket</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>furniture.bedroom.blanket</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and furniture.bedroom.blanket"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -549,7 +598,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.99%</td><td>0.07×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>8,749</td><td>136</td>
                 <td>0.017%</td><td>0.05%</td>
-                <td>1.12%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Sandals and light</h2>
+                <td>1.12%</td><td>0.04×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 29</span>
+        <h2>Sandals and light</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes.sandals</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes.sandals and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -568,7 +618,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.06×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>6,487</td><td>295,590</td><td>124</td>
                 <td>0.016%</td><td>1.91%</td>
-                <td>37.95%</td><td>0.05×</td></tr></tbody></table></div></section><section><h2>Shoes and clocks</h2>
+                <td>37.95%</td><td>0.05×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 30</span>
+        <h2>Shoes and clocks</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>electronics.clocks</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and electronics.clocks"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -587,7 +638,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>2.91%</td><td>0.25×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,483</td><td>16,194</td><td>72</td>
                 <td>0.009%</td><td>0.37%</td>
-                <td>2.08%</td><td>0.18×</td></tr></tbody></table></div></section><section><h2>Coffee_grinder and faucet</h2>
+                <td>2.08%</td><td>0.18×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 31</span>
+        <h2>Coffee grinder and faucet</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.coffee_grinder</code>. B = <code>construction.components.faucet</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.coffee_grinder and construction.components.faucet"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -606,7 +658,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>1.22%</td><td>2.57×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>2,164</td><td>3,180</td><td>56</td>
                 <td>0.007%</td><td>2.59%</td>
-                <td>0.41%</td><td>6.34×</td></tr></tbody></table></div></section><section><h2>Vacuum and smartphone</h2>
+                <td>0.41%</td><td>6.34×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 32</span>
+        <h2>Vacuum and smartphone</h2>
         <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -625,7 +678,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,076</td><td>282</td><td>1</td>
                 <td>0.000%</td><td>0.01%</td>
-                <td>0.04%</td><td>0.14×</td></tr></tbody></table></div></section><section><h2>Refrigerators and smartphone</h2>
+                <td>0.04%</td><td>0.14×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 33</span>
+        <h2>Refrigerators and smartphone</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.refrigerators</code>. B = <code>electronics.smartphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.refrigerators and electronics.smartphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -644,7 +698,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.03%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,839</td><td>282</td><td>1</td>
                 <td>0.000%</td><td>0.01%</td>
-                <td>0.04%</td><td>0.14×</td></tr></tbody></table></div></section><section><h2>Washer and massager</h2>
+                <td>0.04%</td><td>0.14×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 34</span>
+        <h2>Washer and massager</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>appliances.personal.massager</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and appliances.personal.massager"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -663,7 +718,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>3.72%</td><td>0.45×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>11,159</td><td>31,652</td><td>124</td>
                 <td>0.016%</td><td>1.11%</td>
-                <td>4.06%</td><td>0.27×</td></tr></tbody></table></div></section><section><h2>Headphone and bicycle</h2>
+                <td>4.06%</td><td>0.27×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 35</span>
+        <h2>Headphone and bicycle</h2>
         <p>Below the replication criteria. A = <code>electronics.audio.headphone</code>. B = <code>sport.bicycle</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.audio.headphone and sport.bicycle"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -682,7 +738,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>5.54%</td><td>0.11×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>31,241</td><td>33,252</td><td>127</td>
                 <td>0.016%</td><td>0.41%</td>
-                <td>4.27%</td><td>0.10×</td></tr></tbody></table></div></section><section><h2>Notebook and headphone</h2>
+                <td>4.27%</td><td>0.10×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 36</span>
+        <h2>Notebook and headphone</h2>
         <p>Below the replication criteria. A = <code>computers.notebook</code>. B = <code>electronics.audio.headphone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for computers.notebook and electronics.audio.headphone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -701,7 +758,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>3.67%</td><td>1.41×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>765</td><td>31,241</td><td>17</td>
                 <td>0.002%</td><td>2.22%</td>
-                <td>4.01%</td><td>0.55×</td></tr></tbody></table></div></section><section><h2>Hob and oven</h2>
+                <td>4.01%</td><td>0.55×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 37</span>
+        <h2>Hob and oven</h2>
         <p>Met the replication criteria. A = <code>appliances.kitchen.hob</code>. B = <code>appliances.kitchen.oven</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.hob and appliances.kitchen.oven"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -720,7 +778,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.44%</td><td>34.47×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>1,142</td><td>7,272</td><td>149</td>
                 <td>0.019%</td><td>13.05%</td>
-                <td>0.93%</td><td>13.98×</td></tr></tbody></table></div></section><section><h2>Smartphone and tablet</h2>
+                <td>0.93%</td><td>13.98×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 38</span>
+        <h2>Smartphone and tablet</h2>
         <p>Below the replication criteria. A = <code>electronics.smartphone</code>. B = <code>electronics.tablet</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.smartphone and electronics.tablet"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -739,7 +798,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.18%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>282</td><td>1,884</td><td>0</td>
                 <td>0.000%</td><td>0.00%</td>
-                <td>0.24%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Light and subwoofer</h2>
+                <td>0.24%</td><td>0.00×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 39</span>
+        <h2>Light and subwoofer</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>electronics.audio.subwoofer</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and electronics.audio.subwoofer"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -758,7 +818,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.51%</td><td>0.10×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>2,870</td><td>104</td>
                 <td>0.013%</td><td>0.04%</td>
-                <td>0.37%</td><td>0.10×</td></tr></tbody></table></div></section><section><h2>Shoes and massager</h2>
+                <td>0.37%</td><td>0.10×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 40</span>
+        <h2>Shoes and massager</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes</code>. B = <code>appliances.personal.massager</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes and appliances.personal.massager"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -777,7 +838,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>3.72%</td><td>0.19×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,483</td><td>31,652</td><td>173</td>
                 <td>0.022%</td><td>0.89%</td>
-                <td>4.06%</td><td>0.22×</td></tr></tbody></table></div></section><section><h2>Washer and tv</h2>
+                <td>4.06%</td><td>0.22×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 41</span>
+        <h2>Washer and tv</h2>
         <p>Below the replication criteria. A = <code>appliances.kitchen.washer</code>. B = <code>electronics.video.tv</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.kitchen.washer and electronics.video.tv"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -796,7 +858,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.47%</td><td>0.02×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>11,159</td><td>3,186</td><td>5</td>
                 <td>0.001%</td><td>0.04%</td>
-                <td>0.41%</td><td>0.11×</td></tr></tbody></table></div></section><section><h2>Keds and light</h2>
+                <td>0.41%</td><td>0.11×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 42</span>
+        <h2>Keds and light</h2>
         <p>Below the replication criteria. A = <code>apparel.shoes.keds</code>. B = <code>construction.tools.light</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for apparel.shoes.keds and construction.tools.light"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -815,7 +878,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>43.09%</td><td>0.05×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>5,761</td><td>295,590</td><td>91</td>
                 <td>0.012%</td><td>1.58%</td>
-                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><h2>Smartphone and telephone</h2>
+                <td>37.95%</td><td>0.04×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 43</span>
+        <h2>Smartphone and telephone</h2>
         <p>Below the replication criteria. A = <code>electronics.smartphone</code>. B = <code>electronics.telephone</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for electronics.smartphone and electronics.telephone"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -834,7 +898,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.08%</td><td>0.00×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>282</td><td>567</td><td>0</td>
                 <td>0.000%</td><td>0.00%</td>
-                <td>0.07%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Light and toys</h2>
+                <td>0.07%</td><td>0.00×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 44</span>
+        <h2>Light and toys</h2>
         <p>Below the replication criteria. A = <code>construction.tools.light</code>. B = <code>kids.toys</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.tools.light and kids.toys"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -853,7 +918,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.64%</td><td>0.08×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>295,590</td><td>4,969</td><td>64</td>
                 <td>0.008%</td><td>0.02%</td>
-                <td>0.64%</td><td>0.03×</td></tr></tbody></table></div></section><section><h2>Faucet and ski</h2>
+                <td>0.64%</td><td>0.03×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 45</span>
+        <h2>Faucet and ski</h2>
         <p>Below the replication criteria. A = <code>construction.components.faucet</code>. B = <code>sport.ski</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for construction.components.faucet and sport.ski"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -872,7 +938,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>0.22%</td><td>0.18×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>3,180</td><td>2,089</td><td>0</td>
                 <td>0.000%</td><td>0.00%</td>
-                <td>0.27%</td><td>0.00×</td></tr></tbody></table></div></section><section><h2>Vacuum and refrigerators</h2>
+                <td>0.27%</td><td>0.00×</td></tr></tbody></table></div></section><section><span class="card-number">Pair 46</span>
+        <h2>Vacuum and refrigerators</h2>
         <p>Below the replication criteria. A = <code>appliances.environment.vacuum</code>. B = <code>appliances.kitchen.refrigerators</code>.</p>
         <div tabindex="0" role="region" aria-label="Scrollable results for appliances.environment.vacuum and appliances.kitchen.refrigerators"><table>
         <thead><tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">With A</th><th scope="col">With B</th><th scope="col">With both</th><th scope="col">Support</th><th scope="col">B given A</th><th scope="col">B overall</th><th scope="col">Lift</th></tr></thead>
@@ -891,4 +958,8 @@ A recurring association can motivate a merchandising test. Compatibility and sho
                 <td>2.00%</td><td>0.28×</td></tr><tr><th scope="row">April, short sessions</th><td>778,917</td>
                 <td>19,076</td><td>19,839</td><td>80</td>
                 <td>0.010%</td><td>0.42%</td>
-                <td>2.55%</td><td>0.16×</td></tr></tbody></table></div></section><p><a href="../data/store.json">Download the aggregate data</a></p></main></html>
+                <td>2.55%</td><td>0.16×</td></tr></tbody></table></div></section></div>
+<footer class="methods"><p><a href="../data/store.json" download>Download the aggregate data</a> · <a href="index.html">Back to the exploratory charts</a></p></footer>
+</main>
+</body>
+</html>
